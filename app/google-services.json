@@ -1,0 +1,71 @@
+{
+  "project_info": {
+    "project_number": "307842729495",
+    "project_id": "rfoof-9fa15",
+    "storage_bucket": "rfoof-9fa15.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:307842729495:android:58e31d2788cd8f4d40be52",
+        "android_client_info": {
+          "package_name": "app.rofoof"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "307842729495-l04u4d79j40mam17n2m907frq4n8e56j.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "app.rofoof",
+            "certificate_hash": "e4773d75bbf8fae132609f516cc628a81cb1fc9c"
+          }
+        },
+        {
+          "client_id": "307842729495-li85drcvl0fimc1jnfi98sespudgkfn4.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "app.rofoof",
+            "certificate_hash": "6378fe726de46e704a330fb1e2c576402e547c85"
+          }
+        },
+        {
+          "client_id": "307842729495-s8qnkaj1ihqf3e7a8nmb5983u2kae1vf.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "app.rofoof",
+            "certificate_hash": "ba2b48686010fe4d4c413b5c5beef9e8ab41eaa0"
+          }
+        },
+        {
+          "client_id": "307842729495-h14t5g1jaam7qkocai1bvl2qke27dn4c.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDyL0rJtfD6L_R4XFKATGhK0a5MOL1CgVc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "307842729495-h14t5g1jaam7qkocai1bvl2qke27dn4c.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "307842729495-ueu08hd9u2mipfb7j11de98tlu2jaj1h.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.app.rfoof.ios",
+                "app_store_id": "6822040508"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

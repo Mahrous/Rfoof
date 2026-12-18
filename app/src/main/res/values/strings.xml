@@ -1,0 +1,26 @@
+<resources>
+    <string name="app_name">Rofoof</string>
+    <string name="name" translatable="false">Rofoof</string>
+    <string name="all_stores_in_one_app">All stores in one app</string>
+    <string name="onboarding_a_description_str">Browse websites, Instagram shops, and WhatsApp stores in one place</string>
+    <string name="find_deals_offers">Find deals &amp; offers</string>
+    <string name="onboarding_b_description_str">Highlight discounts, coupons, and featured stores</string>
+    <string name="shop_your_way">Shop your way</string>
+    <string name="onboarding_c_description_str">Order via website or chat directly on WhatsApp</string>
+    <string name="get_started_str">Get Started with your phone number</string>
+    <string name="continue_str">Continue</string>
+    <string name="skip_for_now_str">Skip for now</string>
+    <string name="enter_6_the_6_digit_code_str">Enter 6 the 6-digit code</string>
+    <string name="code_sended_message_str">Please enter the code we sent to your phone number ending with %1$s</string>
+    <string name="resend_code_str">Resend code %1$s</string>
+    <string name="sending_code_str">Sending code…</string>
+    <string name="resend_code_option_str">Resend code</string>
+    <string name="complete_your_profile_str">Complete your profile</string>
+    <string name="start_using_rofoof_by_filling_info_below_str">Start using Rofoof by filling info below</string>
+    <string name="full_name_str">"Full name "</string>
+    <string name="your_full_name_str">your full name</string>
+    <string name="email_str">"Email "</string>
+    <string name="get_started_option_str">Get Started</string>
+    <string name="about_rfoof_title_str">About Rfoof</string>
+
+</resources>
