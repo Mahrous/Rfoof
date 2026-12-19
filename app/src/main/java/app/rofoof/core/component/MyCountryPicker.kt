@@ -210,7 +210,7 @@ class MyCountryPicker {
                 singleLine = true,
                 leadingIcon = {
                     Icon(
-                        painter = painterResource(R.drawable.ic_search),
+                        painter = painterResource(R.drawable.ic_timer_icon),
                         contentDescription = null,
                         tint = Color.Black.copy(0.2f)
                     )

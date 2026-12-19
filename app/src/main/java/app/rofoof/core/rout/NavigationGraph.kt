@@ -9,11 +9,11 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import app.rofoof.core.app.AppPreferences
 import app.rofoof.features.auth.presentation.signin.view.SignInScreen
-import app.rofoof.features.categories.presentation.view.CategoriesScreen
+import app.rofoof.features.stores.presentation.view.StoresScreen
 import app.rofoof.features.home.presentation.view.HomeScreen
 import app.rofoof.features.main.MainViewModel
 import app.rofoof.features.profile.presentation.view.ProfileScreen
-import app.rofoof.features.rx_upload.presentation.view.RxUploadScreen
+import app.rofoof.features.search.presentation.view.SearchScreen
 
 import kotlinx.coroutines.CoroutineScope
 
@@ -54,8 +54,8 @@ fun NavigationGraph(
         }
 
 
-   composable(route = AppScreen.RxUploadScreen.route) {
-            RxUploadScreen(
+   composable(route = AppScreen.SearchScreen.route) {
+       SearchScreen(
                 navController = navHostController,
                 paddingValues = paddingValues,
                 mainViewModel = mainViewModel,
@@ -76,8 +76,8 @@ fun NavigationGraph(
         }
 
 
-   composable(route = AppScreen.CategoriesScreen.route) {
-            CategoriesScreen(
+   composable(route = AppScreen.StoresScreen.route) {
+            StoresScreen(
                 navController = navHostController,
                 paddingValues = paddingValues,
                 mainViewModel = mainViewModel,

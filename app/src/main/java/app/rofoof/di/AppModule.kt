@@ -1,15 +1,15 @@
 package app.rofoof.di
-import app.rofoof.api.DemoAppApi
+import app.rofoof.api.RfoofApi
 
 import app.rofoof.core.network.CheckInternet
 import app.rofoof.features.auth.data.data_source.AuthRemoteDataSource
 import app.rofoof.features.auth.data.data_source.AuthRemoteDataSourceImpl
 import app.rofoof.features.auth.data.repository.AuthRepositoryImpl
 import app.rofoof.features.auth.domain.repository.AuthRepository
-import app.rofoof.features.categories.data.data_source.CategoriesRemoteDataSource
-import app.rofoof.features.categories.data.data_source.CategoriesRemoteDataSourceImpl
-import app.rofoof.features.categories.data.repository.CategoriesRepositoryImpl
-import app.rofoof.features.categories.domain.repository.CategoriesRepository
+import app.rofoof.features.stores.data.data_source.CategoriesRemoteDataSource
+import app.rofoof.features.stores.data.data_source.CategoriesRemoteDataSourceImpl
+import app.rofoof.features.stores.data.repository.CategoriesRepositoryImpl
+import app.rofoof.features.stores.domain.repository.CategoriesRepository
 import app.rofoof.features.home.data.data_source.HomeRemoteDataSource
 import app.rofoof.features.home.data.data_source.HomeRemoteDataSourceImpl
 import app.rofoof.features.home.data.repository.HomeRepositoryImpl
@@ -18,10 +18,10 @@ import app.rofoof.features.profile.data.data_source.ProfileRemoteDataSource
 import app.rofoof.features.profile.data.data_source.ProfileRemoteDataSourceImpl
 import app.rofoof.features.profile.data.repository.ProfileRepositoryImpl
 import app.rofoof.features.profile.domain.repository.ProfileRepository
-import app.rofoof.features.rx_upload.data.data_source.RxUploadRemoteDataSource
-import app.rofoof.features.rx_upload.data.data_source.RxUploadRemoteDataSourceImpl
-import app.rofoof.features.rx_upload.data.repository.RxUploadRepositoryImpl
-import app.rofoof.features.rx_upload.domain.repository.RxUploadRepository
+import app.rofoof.features.search.data.data_source.RxUploadRemoteDataSource
+import app.rofoof.features.search.data.data_source.RxUploadRemoteDataSourceImpl
+import app.rofoof.features.search.data.repository.RxUploadRepositoryImpl
+import app.rofoof.features.search.domain.repository.RxUploadRepository
 
 import dagger.Module
 import dagger.Provides
@@ -35,7 +35,7 @@ object AuthModule {
     @Singleton
     @Provides
     fun providesAuthRemoteDataSource(
-        api: DemoAppApi,
+        api: RfoofApi,
     ): AuthRemoteDataSource {
         return AuthRemoteDataSourceImpl(api)
     }
@@ -63,7 +63,7 @@ object HomeModule {
     @Singleton
     @Provides
     fun providesHomeRemoteDataSource(
-        api: DemoAppApi,
+        api: RfoofApi,
     ): HomeRemoteDataSource {
         return HomeRemoteDataSourceImpl(api)
     }
@@ -88,7 +88,7 @@ object CategoriesModule {
     @Singleton
     @Provides
     fun providesCategoriesRemoteDataSource(
-        api: DemoAppApi,
+        api: RfoofApi,
     ): CategoriesRemoteDataSource {
         return CategoriesRemoteDataSourceImpl(api)
     }
@@ -113,7 +113,7 @@ object RxUploadModule {
     @Singleton
     @Provides
     fun providesRxUploadRemoteDataSource(
-        api: DemoAppApi,
+        api: RfoofApi,
     ): RxUploadRemoteDataSource {
         return RxUploadRemoteDataSourceImpl(api)
     }
@@ -138,7 +138,7 @@ object ProfileModule {
     @Singleton
     @Provides
     fun providesProfileRemoteDataSource(
-        api: DemoAppApi,
+        api: RfoofApi,
     ): ProfileRemoteDataSource {
         return ProfileRemoteDataSourceImpl(api)
     }

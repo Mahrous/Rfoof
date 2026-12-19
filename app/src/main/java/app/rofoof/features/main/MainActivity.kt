@@ -16,14 +16,12 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.annotation.RequiresApi
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.BottomAppBar
 import androidx.compose.material3.FabPosition
@@ -39,7 +37,6 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
@@ -131,29 +128,30 @@ class MainActivity : ComponentActivity() {
                                             }
                                         },
 
-                                        onClickCategories = {
+                                        onClickStores = {
                                             if (viewModel.formState.currentIndexBottomNavigation != 1) {
                                                 navController.navigate(
-                                                    AppScreen.CategoriesScreen.route
-                                                )
-                                            }
-                                        },
-
-                                        onClickRxUpload = {
-                                            if (viewModel.formState.currentIndexBottomNavigation != 2) {
-                                                navController.navigate(
-                                                    AppScreen.RxUploadScreen.route
+                                                    AppScreen.StoresScreen.route
                                                 )
                                             }
                                         },
 
                                         onClickProfile = {
-                                            if (viewModel.formState.currentIndexBottomNavigation != 3) {
+                                            if (viewModel.formState.currentIndexBottomNavigation != 2) {
                                                 navController.navigate(
                                                     AppScreen.ProfileScreen.route
                                                 )
                                             }
-                                        }
+                                        },
+                                        onClickSearch = {
+                                            if (viewModel.formState.currentIndexBottomNavigation != 3) {
+                                                navController.navigate(
+                                                    AppScreen.SearchScreen.route
+                                                )
+                                            }
+                                        },
+
+
                                     )
                                 }
                             }

@@ -23,4 +23,29 @@
     <string name="email_str">"Email "</string>
     <string name="get_started_option_str">Get Started</string>
     <string name="about_rfoof_title_str">About Rfoof</string>
+
+
+    <string name="strThereIsNoInternetConnection">لا يوجد اتصال بالإنترنت</string>
+    <string name="strThereWasProblemConnecting">حدثت مشكلة في الاتصال بالخادم</string>
+    <string name="strThePhoneCanNotBeBlank">لا يمكن أن يكون رقم الهاتف فارغًا</string>
+    <string name="strThePhoneNumberShouldBeContentJustDigit">يجب أن يتكون رقم الهاتف من أرقام فقط</string>
+    <string name="phone_number_not_valid_with_country_code">رقم الهاتف غير متوافق مع رمز البلد</string>
+    <string name="error">خطأ</string>
+    <string name="strTheEmailCanNotBeBlank">لا يمكن أن يكون البريد الإلكتروني فارغًا</string>
+    <string name="strTheFieldCanNotBeBlank">لا يمكن أن يكون الحقل فارغًا</string>
+    <string name="strThatsNotAValidEmail">هذا ليس بريدًا إلكترونيًا صالحًا</string>
+    <string name="strTheNameCanContainDigitsAndLettersOnly">يجب أن يحتوي الحقل على حروف فقط</string>
+    <string name="strTheNameCanNotBeBlank">لا يمكن ترك الاسم فارغًا</string>
+    <string name="strNoData">لا توجد بيانات</string>
+    <string name="strCancel">إلغاء</string>
+    <string name="strYes">نعم</string>
+    <string name="strOkay">موافق</string>
+    <string name="strOrders">الطلبات</string>
+    <string name="strHome">الرئيسية</string>
+    <string name="strRewards">المكافئات</string>
+    <string name="strProfile">الملف الشخصي</string>
+    <string name="strCart">السلة</string>
+    <string name="strNoNetwork">لا يوجد اتصال بالشبكة</string>
+    <string name="strTryAgain">حاول مرة أخرى</string>
+    <string name="strStores">Stores</string>
 </resources>

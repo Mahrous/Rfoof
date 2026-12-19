@@ -27,7 +27,7 @@ fun ProfileScreen(
 ) {
     val context = LocalContext.current
     mainViewModel.onEvent(MainEvent.VisibleBottomNavigationChange(true))
-    mainViewModel.onEvent(MainEvent.IndexBottomNavigationChange(3))
+    mainViewModel.onEvent(MainEvent.IndexBottomNavigationChange(2))
 
 
     ComposableLifecycle { source, event ->

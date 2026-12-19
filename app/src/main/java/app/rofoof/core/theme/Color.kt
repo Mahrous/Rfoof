@@ -6,8 +6,9 @@ import androidx.compose.ui.graphics.Color
 //Primary color
 val colorPrimary = Color(0xFF54A800)
 val colorPrimaryBold = Color(0xFF025A07)
-val colorSecondary = Color(0xFFFFC980) // Golden - Yellow
+val colorSecondary = Color(0xFF5C00BF) // Golden - Yellow
 val colorSecondaryBold = Color(0xFFFF9947) // GoldenBold - YellowBold
+val RfoofDarkGray = Color(0xD3535353)
 
 
 //TextColors

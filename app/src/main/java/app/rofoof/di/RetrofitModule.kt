@@ -1,7 +1,7 @@
 package app.rofoof.di
 
 import android.annotation.SuppressLint
-import app.rofoof.api.DemoAppApi
+import app.rofoof.api.RfoofApi
 import app.rofoof.core.app.AppPreferences
 import app.rofoof.core.app.Constants
 import com.squareup.moshi.Moshi
@@ -68,8 +68,8 @@ object RetrofitModule {
 
     @Singleton
     @Provides
-    fun providesIntegrateApi(@Named("App") retrofit: Retrofit): DemoAppApi =
-        retrofit.create(DemoAppApi::class.java)
+    fun providesIntegrateApi(@Named("App") retrofit: Retrofit): RfoofApi =
+        retrofit.create(RfoofApi::class.java)
 
 
 
@@ -78,12 +78,12 @@ object RetrofitModule {
 
 
 class AuthInterceptor @Inject constructor(
-    private val DemoAppApiProvider: Provider<DemoAppApi>
+    private val rfoofApiProvider: Provider<RfoofApi>
 ) : Interceptor {
     @SuppressLint("SuspiciousIndentation")
     override fun intercept(chain: Interceptor.Chain): Response {
 
-        val api = DemoAppApiProvider.get()
+        val api = rfoofApiProvider.get()
         val language = AppPreferences.getLocale()
         val originalRequest = chain.request()
         val accessToken = "AppPreferences.getCurrentToken()"
