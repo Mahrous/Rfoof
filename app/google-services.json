@@ -38,6 +38,14 @@
           }
         },
         {
+          "client_id": "307842729495-v1h8lmj5m4ueir1mhk84p78eqb924anh.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "app.rofoof",
+            "certificate_hash": "04087b215787fa214af833159a6c67abb780c5c3"
+          }
+        },
+        {
           "client_id": "307842729495-h14t5g1jaam7qkocai1bvl2qke27dn4c.apps.googleusercontent.com",
           "client_type": 3
         }

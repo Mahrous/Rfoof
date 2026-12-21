@@ -27,7 +27,7 @@ class HomeRepositoryImpl @Inject constructor(
             try {
                 val response = homeRemoteDataSource.updateFCMToken(
                     model = UpdateFCMTokenRequestDto(),
-                    token = AppPreferences.getCurrentToken()
+                    token = AppPreferences.getAccessToken()
                 )
                 if (response.code == Constants.SUCCESS) {
                     emit(DataState.Success(Unit))

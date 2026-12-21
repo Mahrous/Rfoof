@@ -4,48 +4,27 @@ import com.google.gson.annotations.SerializedName
 
 data class UserResponseDto(
 
-    val id: Int,
+    @SerializedName("id") val id: Int,
 
-    val email: String,
+    @SerializedName("firebase_uid") val firebaseUid: String,
 
-    @SerializedName("full_name")
-    val fullName: String,
+    @SerializedName("phone_number") val phoneNumber: String,
 
-    val phoneNumber: String?,
+    @SerializedName("full_name") val fullName: String,
 
-    val avatar: String?,
+    @SerializedName("email") val email: String?,
 
-    val language: String,
+    @SerializedName("avatar") val avatar: String?,
 
-    val role: String,
+    @SerializedName("language") val language: String,
 
-    @SerializedName("notifications_enabled")
-    val notificationsEnabled: Boolean,
+    @SerializedName("customer_type") val customerType: String,
 
-    @SerializedName("is_active")
-    val isActive: Boolean,
+    @SerializedName("notifications_enabled") val notificationsEnabled: Boolean,
 
-    @SerializedName("date_joined")
-    val dateJoined: String,
+    @SerializedName("has_reviewed_app") val hasReviewedApp: Boolean,
 
-    @SerializedName("created_at")
-    val createdAt: String,
+    @SerializedName("is_guest") val isGuest: Boolean,
 
-    @SerializedName("updated_at")
-    val updatedAt: String,
-
-    @SerializedName("access_token")
-    val accessToken: String,
-
-    @SerializedName("token_type")
-    val tokenType: String,
-
-    @SerializedName("expires_at")
-    val expiresAt: String,
-
-    @SerializedName("refresh_token")
-    val refreshToken: String,
-
-    @SerializedName("refresh_expires_at")
-    val refreshExpiresAt: String
+    @SerializedName("date_joined") val dateJoined: String
 )

@@ -2,7 +2,11 @@ package app.rofoof.api
 
 import app.rofoof.core.generic.dto.ResponseDto
 import app.rofoof.features.auth.data.request.LoginRequestDto
-import app.rofoof.features.auth.data.response.UserResponseDto
+import app.rofoof.features.auth.data.request.RefreshRequestDto
+import app.rofoof.features.profile.data.request.UpdateProfileRequestDto
+import app.rofoof.features.auth.data.response.LoginResponseDto
+import app.rofoof.features.auth.data.response.RefreshResponseDto
+import app.rofoof.features.profile.data.response.UpdateProfileResponseDto
 
 import retrofit2.http.*
 
@@ -10,32 +14,27 @@ interface RfoofApi {
 
 
 
-    @POST("auth/jwt/create/")
+    //Auth
+    @POST("auth/firebase/")
     suspend fun login(
         @Body model: LoginRequestDto
-    ): ResponseDto<UserResponseDto>
+    ): ResponseDto<LoginResponseDto>
+
+    @POST("auth/refresh/")
+    suspend fun refreshToken(
+        @Body model: RefreshRequestDto
+    ): ResponseDto<RefreshResponseDto>
+
+    @PATCH("auth/me/")
+    suspend fun updateProfile(
+        @Header("Authorization") token: String,
+        @Body model: UpdateProfileRequestDto
+    ): ResponseDto<UpdateProfileResponseDto>
 
 
 
 
 
-//    //Auth
-//    @POST("auth/firebase/")
-//    suspend fun login(
-//        @Body request: LoginRequest
-//    ): ResponseDto<LoginResponse>
-//
-//    @POST("auth/refresh/")
-//    suspend fun refreshToken(
-//        @Body request: RefreshRequest
-//    ): ResponseDto<RefreshResponse>
-//
-//    @PATCH("auth/me/")
-//    suspend fun updateProfile(
-//        @Body request: UpdateProfileRequest
-//    ): ResponseDto<UpdateUserResponse>
-//
-//
 //    //Home
 //    @GET("home/")
 //    suspend fun getHome(): HomeResponseDto
@@ -57,9 +56,8 @@ interface RfoofApi {
 //    //Profile
 //    @POST("auth/logout/")
 //    suspend fun logOut(
-//        @Body request: RefreshRequest
+//        @Body model: RefreshRequest
 //    ): ResponseDto<String>
-//
 //
 //
 //    //Refere
@@ -68,9 +66,8 @@ interface RfoofApi {
 //
 //    @POST("referrals/apply/")
 //    suspend fun applyCode(
-//        @Body request: ApplyCodeRequest
+//        @Body model: ApplyCodeRequest
 //    ): ResponseDto<String>
-//
 //
 //
 //    //Search
@@ -78,8 +75,6 @@ interface RfoofApi {
 //    suspend fun search(
 //        @Query("q") query: String? = null
 //    ): ResponseDto<SearchResponseDto>
-//
-//
 //
 //
 //    //Stores
@@ -104,6 +99,6 @@ interface RfoofApi {
 //
 //    @GET("stores/mine/")
 //    suspend fun getRegisteredStores(): ResponseDto<List<StoreDto>>
-    
-    
+
+
 }

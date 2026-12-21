@@ -1,14 +1,16 @@
 package app.rofoof.di
 
-import android.annotation.SuppressLint
+import android.util.Log
 import app.rofoof.api.RfoofApi
 import app.rofoof.core.app.AppPreferences
 import app.rofoof.core.app.Constants
-import com.squareup.moshi.Moshi
+import app.rofoof.core.app.GlobalAppState
+import app.rofoof.features.auth.data.request.RefreshRequestDto
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
+import kotlinx.coroutines.runBlocking
 import okhttp3.Interceptor
 import okhttp3.OkHttpClient
 import okhttp3.Response
@@ -21,143 +23,223 @@ import javax.inject.Named
 import javax.inject.Singleton
 import javax.inject.Provider
 import kotlin.jvm.java
+import kotlin.math.log
 
 @Module
 @InstallIn(SingletonComponent::class)
 object RetrofitModule {
 
-    @Singleton
     @Provides
-    fun providesMoshi(): Moshi = Moshi.Builder().build()
-
     @Singleton
-    @Provides
-    fun providesOkHttpClient(authInterceptor: AuthInterceptor): OkHttpClient {
-        val httpLoggingInterceptor = HttpLoggingInterceptor()
-        httpLoggingInterceptor.level = HttpLoggingInterceptor.Level.BODY
+    @Named("AppClient")
+    fun provideAppClient(
+        authInterceptor: AuthInterceptor
+    ): OkHttpClient {
+        val logging = HttpLoggingInterceptor().apply {
+            level = HttpLoggingInterceptor.Level.BODY
+        }
 
+        val languageInterceptor = Interceptor { chain ->
+            val request = chain.request()
+                .newBuilder()
+                .header(
+                    "Accept-Language",
+                    AppPreferences.getLocale()
+                )
+                .build()
+
+            chain.proceed(request)
+        }
 
         return OkHttpClient.Builder()
-            .addInterceptor(httpLoggingInterceptor)
-            .addInterceptor(
-                Interceptor { chain ->
-                    val builder = chain.request().newBuilder()
-                    val language = AppPreferences.getLocale()
-                    builder.header("Accept-Language", language)
-                    return@Interceptor chain.proceed(builder.build())
-                }
-            )
-//            .addInterceptor(authInterceptor)
-            .readTimeout(60, TimeUnit.SECONDS)
+            .addInterceptor(authInterceptor)
+            .addInterceptor(languageInterceptor)
+            .addInterceptor(logging)
             .connectTimeout(60, TimeUnit.SECONDS)
+            .readTimeout(60, TimeUnit.SECONDS)
             .writeTimeout(60, TimeUnit.SECONDS)
             .build()
     }
 
-    @Singleton
+    // Client منفصل تمامًا لطلب Refresh Token
+    // لا يحتوي على AuthInterceptor
     @Provides
-    @Named("App")
-    fun providesRetrofit(okHttpClient: OkHttpClient): Retrofit =
-        Retrofit.Builder()
-            .baseUrl(Constants.API_URL)
-            //.addConverterFactory(.create(moshi))
-            .addConverterFactory(GsonConverterFactory.create())
-//            .addConverterFactory(MoshiConverterFactory.create(moshi))
-            .client(okHttpClient)
+    @Singleton
+    @Named("RefreshClient")
+    fun provideRefreshClient(): OkHttpClient {
+        val logging = HttpLoggingInterceptor().apply {
+            level = HttpLoggingInterceptor.Level.BODY
+        }
+
+        val languageInterceptor = Interceptor { chain ->
+            val request = chain.request()
+                .newBuilder()
+                .header(
+                    "Accept-Language",
+                    AppPreferences.getLocale()
+                )
+                .build()
+
+            chain.proceed(request)
+        }
+
+        return OkHttpClient.Builder()
+            .addInterceptor(languageInterceptor)
+            .addInterceptor(logging)
+            .connectTimeout(60, TimeUnit.SECONDS)
+            .readTimeout(60, TimeUnit.SECONDS)
+            .writeTimeout(60, TimeUnit.SECONDS)
             .build()
+    }
 
-    @Singleton
     @Provides
-    fun providesIntegrateApi(@Named("App") retrofit: Retrofit): RfoofApi =
-        retrofit.create(RfoofApi::class.java)
+    @Singleton
+    @Named("App")
+    fun provideAppRetrofit(
+        @Named("AppClient") client: OkHttpClient
+    ): Retrofit {
+        return Retrofit.Builder()
+            .baseUrl(Constants.API_URL)
+            .addConverterFactory(GsonConverterFactory.create())
+            .client(client)
+            .build()
+    }
 
+    @Provides
+    @Singleton
+    @Named("Refresh")
+    fun provideRefreshRetrofit(
+        @Named("RefreshClient") client: OkHttpClient
+    ): Retrofit {
+        return Retrofit.Builder()
+            .baseUrl(Constants.API_URL)
+            .addConverterFactory(GsonConverterFactory.create())
+            .client(client)
+            .build()
+    }
 
+    @Provides
+    @Singleton
+    fun provideRfoofApi(
+        @Named("App") retrofit: Retrofit
+    ): RfoofApi {
+        return retrofit.create(RfoofApi::class.java)
+    }
 
-
-}
-
-
-class AuthInterceptor @Inject constructor(
-    private val rfoofApiProvider: Provider<RfoofApi>
-) : Interceptor {
-    @SuppressLint("SuspiciousIndentation")
-    override fun intercept(chain: Interceptor.Chain): Response {
-
-        val api = rfoofApiProvider.get()
-        val language = AppPreferences.getLocale()
-        val originalRequest = chain.request()
-        val accessToken = "AppPreferences.getCurrentToken()"
-        originalRequest.url
-
-
-        val response = chain.proceed(originalRequest)
-
-//        if (response.code == 401 &&  AppPreferences.getCurrentUser()!=null ) {
-//            Log.e("TAG22", "${response.code}")
-//            val refreshToken = AppPreferences.getCurrentUser()!!.refreshToken
-//            I_AM_IN_REFRESH_TOKEN = true
-//            // Make the token refresh request
-//            val refreshedToken = runBlocking {
-//                val response = api.refreshTokenChecker(RefreshTokenRequestDto(refreshToken))
-//                // Update the refreshed access token and its expiration time in the session
-//                if (response.data != null) {
-//                    AppPreferences.storeCurrentToken(response.data.token)
-//                    AppPreferences.getCurrentUser()!!.copy(token = response.data.token)
-//                    response.data.token
-//                } else {
-//                    null
-//                }
-//            }
-//
-//            response.close()
-//
-//
-//
-//            if (refreshedToken == null){
-//                GlobalAppState.setForcedLogout(true)
-//                Log.e("TAG", "intercept: refreshedToken = null and $${IS_FORCED_LOGE_OUT} ", )
-//
-//            } else {
-//                GlobalAppState.reset()
-//                Log.e("TAG", "intercept: refreshedToken = ${refreshedToken} & \n $${IS_FORCED_LOGE_OUT} ", )
-//
-//            }
-//
-//            Log.e("TAG", "intercept: iam before new request ", )
-//            if (refreshedToken != null) {
-//                Log.e("TAG", "intercept: iam at new request before bug ", )
-//                // Create a new request with the refreshed access token
-//                val newRequest = originalRequest.newBuilder()
-//                    .header("Authorization", "Bearer $refreshedToken")
-//                    .header("Accept-Language", language)
-//                    .build()
-//
-//                return chain.proceed(newRequest)
-//
-//            }
-//
-//
-//        // Add the access token to the request header
-//        val authorizedRequest = originalRequest.newBuilder()
-//            .header("Authorization", "Bearer $accessToken")
-//            .build()
-//
-//            //builder.header("Accept-Language", language)
-//
-//        return chain.proceed(authorizedRequest)
-//        }
-//        else {
-////            I_AM_IN_REFRESH_TOKEN = false
-//            Log.e("TAG111111111", "2")
-            return response
-//        }
+    @Provides
+    @Singleton
+    @Named("RefreshApi")
+    fun provideRefreshApi(
+        @Named("Refresh") retrofit: Retrofit
+    ): RfoofApi {
+        return retrofit.create(RfoofApi::class.java)
     }
 }
 
+class AuthInterceptor @Inject constructor(
+    @Named("RefreshApi")
+    private val refreshApiProvider: Provider<RfoofApi>
+) : Interceptor {
+
+    override fun intercept(chain: Interceptor.Chain): Response {
+        val originalRequest = chain.request()
+        val path = originalRequest.url.encodedPath
 
 
+        if (path.endsWith("/auth/refresh/")) {
+            return chain.proceed(originalRequest)
+        }
 
 
+        val authorizedRequest = originalRequest.newBuilder()
+            .apply {
+                header(
+                    "Accept-Language",
+                    AppPreferences.getLocale()
+                )
+            }
+            .build()
+
+        val response = chain.proceed(authorizedRequest)
+
+//        if ( AppPreferences.getCurrentUser() == null) GlobalAppState.setForcedLogout(true)
+        if (
+            response.code != 401 ||
+            AppPreferences.getCurrentUser() == null
+        ) {
+            return response
+        }
+
+        synchronized(this) {
+            val latestAccessToken = AppPreferences.getAccessToken()
+            val tokenUsed = authorizedRequest.header("Authorization")
+
+            if (
+                !tokenUsed.isNullOrBlank() &&
+                latestAccessToken.isNotBlank() &&
+                latestAccessToken != tokenUsed
+            )
+            {
+                response.close()
+
+                val retryRequest = authorizedRequest.newBuilder()
+                    .header("Authorization", latestAccessToken)
+                    .build()
+
+                return chain.proceed(retryRequest)
+            }
+
+            val refreshToken = AppPreferences.getRefreshToken()
+
+            Log.e("TAG", "intercept: refreshToken= $refreshToken ", )
+            if (refreshToken.isBlank()) {
+                GlobalAppState.setForcedLogout(true)
+                return response
+            }
+
+            val newAccessToken = try {
+                runBlocking {
+                    Log.d("REFRESH_DEBUG", "Starting refresh request")
+
+                    val refreshResponse =
+                        refreshApiProvider.get().refreshToken(
+                            RefreshRequestDto(refreshToken)
+                        )
+
+                    val data = refreshResponse.data
+                        ?: throw IllegalStateException(
+                            "Refresh response data is null"
+                        )
+
+                    AppPreferences.storeAccessToken(data.accessToken)
+                    AppPreferences.storeRefreshToken(data.refreshToken ?:"")
+
+                    Log.d("REFRESH_DEBUG", "Refresh succeeded")
+                    data.accessToken
+                }
+            } catch (e: Exception) {
+                Log.e("REFRESH_DEBUG", "Refresh failed", e)
+                null
+            }
+
+            if (newAccessToken.isNullOrBlank()) {
+                GlobalAppState.setForcedLogout(true)
+                return response
+            }
+
+            response.close()
+
+            GlobalAppState.reset()
+
+            val retryRequest = authorizedRequest.newBuilder()
+                .header("Authorization", "Bearer $newAccessToken")
+                .build()
+
+            // إعادة الطلب مرة واحدة بالتوكن الجديد.
+            return chain.proceed(retryRequest)
+        }
+    }
+}
 
 
 

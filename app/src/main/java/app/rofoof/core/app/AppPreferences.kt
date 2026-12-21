@@ -10,32 +10,60 @@ import java.util.*
 
 object AppPreferences {
 
-    //region First Use
-    //key
-    const val FIRST_USE = "FirstUse"
-
-    fun setFirstUse(isFirstUse: Boolean) {
-        Paper.book().write(FIRST_USE, isFirstUse)
-    }
-
-    fun isFirstUse(): Boolean? {
-        return Paper.book().read(FIRST_USE, true)
-    }
 
     const val ACCESS_TOKEN = "AccessToken"
-    fun storeCurrentToken(token: String) {
-        Log.e("TAG", "storeCurrentToken: $token", )
+    fun storeAccessToken(token: String) {
         Paper.book().write(ACCESS_TOKEN, token)
     }
 
-    fun getCurrentToken(): String {
+    fun getAccessToken(): String {
         val token = Paper.book().read(ACCESS_TOKEN, "")
         return "Bearer $token"
     }
 
+
+//    const val APP_INFO = "AppInfo"
+//    fun storeAppInfo(appInfo: AppInfo) {
+//        Paper.book().write(APP_INFO, appInfo)
+//    }
+//
+//    fun getAppInfo(): AppInfo? {
+//        return Paper.book().read(APP_INFO, null)
+//    }
+
+
+    const val IS_NOTIFICATIONS_ENABLED = "IsNotificationsEnabled"
+    fun storeIsNotificationsEnabled(enabled: Boolean) {
+        Paper.book().write(IS_NOTIFICATIONS_ENABLED, enabled)
+    }
+
+    fun getIsNotificationsEnabled(): Boolean {
+        return Paper.book().read(IS_NOTIFICATIONS_ENABLED, false)!!
+    }
+
+
+    const val REFRESH_TOKEN = "RefreshToken"
+    fun storeRefreshToken(token: String) {
+        Paper.book().write(REFRESH_TOKEN, token)
+    }
+
+    fun getRefreshToken(): String {
+        val token = Paper.book().read(REFRESH_TOKEN, "")
+        return "$token"
+    }
+
+    const val FIREBASE_TOKEN = "FirebaseToken"
+    fun storeFireBaseToken(token: String) {
+        Paper.book().write(FIREBASE_TOKEN, token)
+    }
+
+    fun getFireBaseToken(): String {
+        val token = Paper.book().read(FIREBASE_TOKEN, "")
+        return "$token"
+    }
+
     const val FCM_TOKEN = "FCMToken"
     fun storeCurrentFCMToken(token: String) {
-        Log.e("TAG", "storeCurrentFCM_TOKEN: $token", )
         Paper.book().write(FCM_TOKEN, token)
     }
 
@@ -45,10 +73,11 @@ object AppPreferences {
     }
 
 
-    //User region
+//User region
 
     const val CURRENT_PHONE = "CurrentPhone"
     fun storeCurrentPhone(phoneNumber: String) {
+        Log.e("TAG", "storeCurrentPhone: $phoneNumber")
         Paper.book().write(CURRENT_PHONE, phoneNumber)
     }
 
@@ -61,7 +90,7 @@ object AppPreferences {
     const val CURRENT_USER = "CurrentUser"
     const val REMEMBER_ME = "RememberMe"
 
-    fun storeCurrentUser(user: User,  isRememberMe: Boolean) {
+    fun storeCurrentUser(user: User, isRememberMe: Boolean) {
         Paper.book().write(CURRENT_USER, user)
         Paper.book().write(REMEMBER_ME, isRememberMe)
     }
@@ -70,19 +99,21 @@ object AppPreferences {
         return Paper.book().read(CURRENT_USER, null)
     }
 
- fun getRememberMe(): Boolean? {
-        return Paper.book().read(REMEMBER_ME, false)
+    fun getRememberMe(): Boolean {
+        Log.e("TAG", "getRememberMe: ${Paper.book().read(REMEMBER_ME, false)!!} ")
+        return Paper.book().read(REMEMBER_ME, false)!!
     }
 
 
-    //endregion
+//endregion
 
     //region Country
-    //key
+//key
     private const val CURRENT_COUNTRY = "CurrentCountry"
     fun storeCurrentCountry(country: String) {
         Paper.book().write(CURRENT_COUNTRY, country)
     }
+
     fun getCurrentCountry(): String {
         return Paper.book().read(CURRENT_COUNTRY, "")!!
     }
@@ -93,6 +124,7 @@ object AppPreferences {
             "Saudi Arabia" -> {
                 "+966"
             }
+
             "السعودية" -> {
                 "+966"
             }
@@ -100,6 +132,7 @@ object AppPreferences {
             "UAE" -> {
                 "+971"
             }
+
             "الامارات" -> {
                 "+971"
             }
@@ -119,17 +152,15 @@ object AppPreferences {
 
     }
 
-    //endregion
+//endregion
 
 
+//endregion
 
-
-    //endregion
-
-    //endregion
+//endregion
 
     //region LanguageConfig
-    //key
+//key
     const val APP_LANG = "AppLang"
 
     fun setLocale(lang: String) {
@@ -157,14 +188,13 @@ object AppPreferences {
     }
 
 
-
     fun getSelectedLanguage(): String {
         return Paper.book().read(APP_LANG, Constants.DEFAULT_SYSTEM_LOCALE_LANG)!!
     }
 
-    //endregion
+//endregion
 
-    //region Theme
+//region Theme
 
     const val APP_THEME = "AppTheme"
 
@@ -178,8 +208,7 @@ object AppPreferences {
 
 
 
-
-    //endregion
+//endregion
 //----------------------------------------------------------------------------------------
 
 
@@ -187,6 +216,9 @@ object AppPreferences {
         Paper.book().delete(CURRENT_USER)
         Paper.book().delete(REMEMBER_ME)
         Paper.book().delete(ACCESS_TOKEN)
+        Paper.book().delete(REFRESH_TOKEN)
+        Paper.book().delete(FIREBASE_TOKEN)
+        Paper.book().delete(CURRENT_PHONE)
 
     }
 

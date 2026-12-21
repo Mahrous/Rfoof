@@ -25,6 +25,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.rofoof.core.app.AppPreferences
@@ -36,140 +37,17 @@ import com.utkuglsvn.countrycodepicker.libData.utils.getLibCountries
 import kotlin.collections.single
 import kotlin.text.isEmpty
 
-@Composable
-fun CustomTextFieldApp1(
-    placeholder: String,
-    onValueChange: (String) -> Unit = {},
-    padding: Dp = AppMargin.dim16,
-    errorMessage: UiText? = null,
-    text: String = "",
-    isError: Boolean = false,
-    isPassword: Boolean = false,
-    isEmail: Boolean = false,
-    isText: Boolean = false,
-    isPhone: Boolean = false,
-    isNumber: Boolean = false,
-    isDone: Boolean = false,
-    isVisible: Boolean = false,
-    leadingIcon: @Composable (() -> Unit)? = null,
-    trailingIcon: @Composable (() -> Unit)? = null,
-    singleLine: Boolean = false,
-    maxLine: Int = 1,
-    height: Dp = AppSize.size50,
-) {
-    val context = LocalContext.current
-    val interactionSource = remember { MutableInteractionSource() }
-    val isFocused by interactionSource.collectIsFocusedAsState()
-
-    val focusRequester = remember {
-        FocusRequester()
-    }
-
-    Column {
-        TextField(
-            value = if (isPhone || isNumber) {
-                if (isNumber(text)) text else ""
-            } else text,
-            onValueChange = {
-                if (isPhone || isNumber) {
-                    if (isNumber(it)) onValueChange(it)
-                } else onValueChange(it)
-            },
-            placeholder = {
-                Text(
-                    text = placeholder,
-                    style = MaterialTheme.typography.bodySmall,
-                )
-            },
-            textStyle = MaterialTheme.typography.bodySmall,
-            singleLine = singleLine,
-            maxLines = maxLine,
-            leadingIcon = leadingIcon, //Start
-            trailingIcon = trailingIcon, //End
-            interactionSource = interactionSource,
-            visualTransformation =
-            if (isPassword) {
-                if (isVisible) VisualTransformation.None else PasswordVisualTransformation()
-            } else {
-                VisualTransformation.None
-            },
-            keyboardOptions = KeyboardOptions(
-                keyboardType =
-                if (isPassword) KeyboardType.Password
-                else if (isEmail) KeyboardType.Email
-                else if (isText) KeyboardType.Text
-                else if (isPhone) KeyboardType.Phone
-                else if (isNumber) KeyboardType.Number
-                else KeyboardType.Text,
-                imeAction = if (isDone) ImeAction.Done else ImeAction.Next
-            ),
-            colors = TextFieldDefaults.colors(
-                focusedTextColor = MaterialTheme.colorScheme.onBackground,
-                unfocusedTextColor = MaterialTheme.colorScheme.onBackground,
-
-                focusedContainerColor = MaterialTheme.colorScheme.surface,
-                unfocusedContainerColor = MaterialTheme.colorScheme.surface,
-
-                focusedIndicatorColor = Color.Transparent,
-                unfocusedIndicatorColor = Color.Transparent
-            ),
-            shape = RoundedCornerShape(AppCornerShape.corner8),
-            modifier =
-            if (isFocused) {
-                Modifier
-                    .padding(horizontal = padding)
-                    .border(
-                        width = 1.dp,
-                        shape = RoundedCornerShape(AppCornerShape.corner8),
-                        color = MaterialTheme.colorScheme.primary
-                    )
-                    .height(height)
-                    .fillMaxWidth()
-                    .focusRequester(focusRequester)
-            } else if (isError) {
-                Modifier
-                    .padding(horizontal = padding)
-                    .border(
-                        width = 1.dp,
-                        shape = RoundedCornerShape(AppCornerShape.corner8),
-                        color = MaterialTheme.colorScheme.error
-                    )
-                    .height(height)
-                    .fillMaxWidth()
-                    .focusRequester(focusRequester)
-            } else {
-                Modifier
-                    .padding(horizontal = padding)
-                    .border(
-                        width = 1.dp,
-                        shape = RoundedCornerShape(AppCornerShape.corner8),
-                        color = MaterialTheme.colorScheme.primary.copy(alpha = 0.3f)
-                    )
-                    .height(height)
-                    .fillMaxWidth()
-                    .focusRequester(focusRequester)
-            },
-        )
-        Text(
-            text = if (isError) errorMessage!!.asString(context) else "",
-            color = MaterialTheme.colorScheme.error,
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = padding)
-        )
-    }
-}
-
 @SuppressLint("SuspiciousIndentation")
 @Composable
 fun CustomTextFieldApp(
     hint: String,
     onValueChange: (String) -> Unit = {},
-    padding: Dp = AppMargin.dim16,
     errorMessage: UiText? = null,
     text: String = "",
+    padding: Dp = AppMargin.dim16,
     isError: Boolean = false,
     isPassword: Boolean = false,
+    isEnabled: Boolean = true,
     isEmail: Boolean = false,
     isText: Boolean = false,
     isPhone: Boolean = false,
@@ -180,7 +58,7 @@ fun CustomTextFieldApp(
     trailingIcon: @Composable (() -> Unit)? = null,
     singleLine: Boolean = false,
     maxLine: Int = 1,
-    height: Dp = AppSize.size50,
+    height: Dp = AppSize.size55,
     onCountryCodeChanged: (String) -> Unit = {},
     countryCode: String = AppPreferences.getCountryCode()
 ) {
@@ -195,6 +73,7 @@ fun CustomTextFieldApp(
     Column {
 
         BasicTextField(
+            enabled = isEnabled,
             value = if (isPhone || isNumber) {
                 if (isNumber(text)) text else ""
             } else text,
@@ -204,80 +83,81 @@ fun CustomTextFieldApp(
                     if (isNumber(it)) onValueChange(it)
                 } else onValueChange(it)
             },
-            textStyle = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurface),
+            textStyle = MaterialTheme.typography.titleLarge.copy(color = MaterialTheme.colorScheme.onSurface),
             maxLines = maxLine,
             singleLine = singleLine,
             interactionSource = interactionSource,
             visualTransformation =
-            if (isPassword) {
-                if (isVisible) VisualTransformation.None else PasswordVisualTransformation()
-            } else {
-                VisualTransformation.None
-            },
+                if (isPassword) {
+                    if (isVisible) VisualTransformation.None else PasswordVisualTransformation()
+                } else {
+                    VisualTransformation.None
+                },
             keyboardOptions = KeyboardOptions(
                 keyboardType =
-                if (isPassword) KeyboardType.Password
-                else if (isEmail) KeyboardType.Email
-                else if (isText) KeyboardType.Text
-                else if (isPhone) KeyboardType.Phone
-                else if (isNumber) KeyboardType.Number
-                else KeyboardType.Text,
+                    if (isPassword) KeyboardType.Password
+                    else if (isEmail) KeyboardType.Email
+                    else if (isText) KeyboardType.Text
+                    else if (isPhone) KeyboardType.Phone
+                    else if (isNumber) KeyboardType.Number
+                    else KeyboardType.Text,
                 imeAction = if (isDone) ImeAction.Done else ImeAction.Next
             ),
             cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
             decorationBox = { innerTextField ->
                 Row(
                     modifier =
-                    if (isFocused) {
-                        Modifier
-                            .padding(horizontal = padding)
-                            .border(
-                                width = 1.dp,
-                                shape = RoundedCornerShape(AppCornerShape.corner8),
-                                color = colorSilver
-                            )
-                            .background(
-                                color = MaterialTheme.colorScheme.surface,
-                                shape = RoundedCornerShape(AppCornerShape.corner8)
-                            )
-                            .height(height)
-                            .fillMaxWidth()
-                            .focusRequester(focusRequester)
-                    } else if (isError  ) {
-                        Modifier
-                            .padding(horizontal = padding)
-                            .border(
-                                width = 1.dp,
-                                shape = RoundedCornerShape(AppCornerShape.corner8),
-                                color = MaterialTheme.colorScheme.error
-                            )
-                            .background(
-                                color = MaterialTheme.colorScheme.surface,
-                                shape = RoundedCornerShape(AppCornerShape.corner8)
-                            )
-                            .height(height)
-                            .fillMaxWidth()
-                            .focusRequester(focusRequester)
-                    } else {
-                        Modifier
-                            .padding(horizontal = padding)
-                            .border(
-                                width = 1.dp,
-                                shape = RoundedCornerShape(AppCornerShape.corner8),
-                                color = colorSilver
-                            )
-                            .background(
-                                color = MaterialTheme.colorScheme.surface,
-                                shape = RoundedCornerShape(AppCornerShape.corner8)
-                            )
-                            .height(height)
-                            .fillMaxWidth()
-                            .focusRequester(focusRequester)
-                    },
+                        if (isFocused) {
+                            Modifier
+                                .padding(horizontal = padding)
+                                .border(
+                                    width = 1.dp,
+                                    shape = RoundedCornerShape(AppCornerShape.corner12),
+                                    color = colorSilver
+                                )
+                                .background(
+                                    color = Color.Transparent,
+                                    shape = RoundedCornerShape(AppCornerShape.corner12)
+                                )
+                                .height(height)
+                                .fillMaxWidth()
+                                .focusRequester(focusRequester)
+                        } else if (isError  ) {
+                            Modifier
+                                .padding(horizontal = padding)
+                                .border(
+                                    width = 1.dp,
+                                    shape = RoundedCornerShape(AppCornerShape.corner12),
+                                    color = MaterialTheme.colorScheme.error
+                                )
+                                .background(
+                                    color = Color.Transparent,
+                                    shape = RoundedCornerShape(AppCornerShape.corner12)
+                                )
+                                .height(height)
+                                .fillMaxWidth()
+                                .focusRequester(focusRequester)
+                        } else {
+                            Modifier
+                                .padding(horizontal = padding)
+                                .border(
+                                    width = 1.dp,
+                                    shape = RoundedCornerShape(AppCornerShape.corner12),
+                                    color = colorSilver
+                                )
+                                .background(
+                                    color = Color.Transparent,
+                                    shape = RoundedCornerShape(AppCornerShape.corner12)
+                                )
+                                .height(height)
+                                .fillMaxWidth()
+                                .focusRequester(focusRequester)
+                        },
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     if (isPhone) {
                         countryCodePicker.CountryCodeDialog(
+                            isEnabled = isEnabled,
                             pickedCountry = {
                                 onCountryCodeChanged(it.countryPhoneCode)
                                 isFirstTime=false
@@ -317,42 +197,25 @@ fun CustomTextFieldApp(
                     if (leadingIcon != null) {
                         leadingIcon()
                     } else {
-                        Spacer(modifier = Modifier.padding(AppMargin.dim8))
+                        Spacer(modifier = Modifier.width(AppMargin.dim8))
                     }
 
-                    Box(modifier = Modifier.weight(1.0f)) {
-                        if (height > 50.dp) {
-                            if (text.isEmpty()) {
-                                Text(
-                                    modifier = Modifier
-                                        .fillMaxSize()
-                                        .padding(vertical = 16.dp),
-                                    text = hint,
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = colorSilver,
-                                )
-                            }
-                            Box(
-                                modifier = Modifier
-                                    .fillMaxSize()
-                                    .padding(vertical = 16.dp)
-                            ) {
-                                innerTextField()
-                            }
-                        } else {
-                            if (text.isEmpty()) {
-                                Text(
-                                    text = hint,
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = colorSilver,
-                                )
-                            }
-                            Box(modifier = Modifier.fillMaxWidth()) {
-                                innerTextField()
-                            }
+                    Box(modifier = Modifier.weight(1.0f),contentAlignment = Alignment.CenterStart) {
+
+                        if (text.isEmpty()) {
+                            Text(
+                                text = hint,
+                                style = MaterialTheme.typography.titleLarge,
+                                color = colorGray,
+                                textAlign = TextAlign.Center
+                            )
                         }
-
+                        Box(modifier = Modifier.fillMaxWidth()) {
+                            innerTextField()
+                        }
                     }
+
+
 
                     if (trailingIcon != null) {
                         trailingIcon()

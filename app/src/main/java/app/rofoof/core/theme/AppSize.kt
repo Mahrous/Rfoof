@@ -5,6 +5,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 object AppMargin {
+    val dim0 =0.dp
     val dim1 =1.dp
     val dim2 = 2.dp
     val dim3 = 3.dp
@@ -84,6 +85,7 @@ object AppSize {
     val size100 = 100.dp
     val size110 = 110.dp
     val size115 = 115.dp
+    val size120 = 120.dp
     val size125 = 125.dp
     val size130 = 130.dp
     val size135 = 135.dp

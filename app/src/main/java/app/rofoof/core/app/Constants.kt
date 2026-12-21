@@ -4,7 +4,7 @@ object Constants {
 
 
 
-    const val SERVER_URL = "https://rfoof.io"
+    const val SERVER_URL = " https://api.rfoof.online"
     const val SERVER_SOCKET = ""
 
 
@@ -29,6 +29,10 @@ object Constants {
     const val SUCCESS = 200
     const val SUCCESS_BUT_PENDING = 201
     const val FAILURE = 400
+
+    const val TIME_COUNTDOWN: Int = 90
+
+    const val WEB_CLINT_ID: String = "307842729495-h14t5g1jaam7qkocai1bvl2qke27dn4c.apps.googleusercontent.com"
 
 
 

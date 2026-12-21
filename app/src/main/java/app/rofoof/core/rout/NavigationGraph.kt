@@ -7,8 +7,11 @@ import androidx.compose.runtime.Composable
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
-import app.rofoof.core.app.AppPreferences
-import app.rofoof.features.auth.presentation.signin.view.SignInScreen
+import app.rofoof.features.auth.presentation.complete_info.view.CompleteInfoScreen
+import app.rofoof.features.auth.presentation.on_boarding.view.OnBoardingScreen
+import app.rofoof.features.categories.presentation.signin.view.SignInScreen
+import app.rofoof.features.auth.presentation.splash.view.SplashScreen
+import app.rofoof.features.auth.presentation.verification.view.VerificationScreen
 import app.rofoof.features.stores.presentation.view.StoresScreen
 import app.rofoof.features.home.presentation.view.HomeScreen
 import app.rofoof.features.main.MainViewModel
@@ -29,8 +32,40 @@ fun NavigationGraph(
 ) {
     NavHost(
         navController = navHostController,
-        startDestination = if (AppPreferences.getRememberMe() == true) AppScreen.HomeScreen.route else AppScreen.HomeScreen.route
+        startDestination =AppScreen.SplashScreen.route
     ) {
+
+
+        //Auth
+        composable(route = AppScreen.SplashScreen.route) {
+            SplashScreen(
+                navController = navHostController,
+                mainViewModel = mainViewModel,
+                paddingValues = paddingValues,
+                snackbarHostState = snackbarHostState,
+                coroutineScope = coroutineScope
+            )
+        }
+        composable(route = AppScreen.OnBoardingScreen.route) {
+                OnBoardingScreen(
+                    navController = navHostController,
+                    mainViewModel = mainViewModel,
+                    paddingValues = paddingValues,
+                    snackbarHostState = snackbarHostState,
+                    coroutineScope = coroutineScope
+                )
+        }
+        composable(route = AppScreen.CompleteInfoScreen.route) {
+                CompleteInfoScreen(
+                    navController = navHostController,
+                    mainViewModel = mainViewModel,
+                    paddingValues = paddingValues,
+                    snackbarHostState = snackbarHostState,
+                    coroutineScope = coroutineScope
+                )
+        }
+
+
 
 
         composable(route = AppScreen.HomeScreen.route) {
@@ -43,8 +78,8 @@ fun NavigationGraph(
             )
         }
 
-        composable(route = AppScreen.SignInScreen.route) {
-            SignInScreen(
+        composable(route = AppScreen.VerificationScreen.route) {
+            VerificationScreen(
                 navController = navHostController,
                 paddingValues = paddingValues,
                 mainViewModel = mainViewModel,
@@ -54,7 +89,7 @@ fun NavigationGraph(
         }
 
 
-   composable(route = AppScreen.SearchScreen.route) {
+        composable(route = AppScreen.SearchScreen.route) {
        SearchScreen(
                 navController = navHostController,
                 paddingValues = paddingValues,
@@ -65,7 +100,7 @@ fun NavigationGraph(
         }
 
 
-   composable(route = AppScreen.ProfileScreen.route) {
+        composable(route = AppScreen.ProfileScreen.route) {
             ProfileScreen(
                 navController = navHostController,
                 paddingValues = paddingValues,
@@ -76,7 +111,8 @@ fun NavigationGraph(
         }
 
 
-   composable(route = AppScreen.StoresScreen.route) {
+
+        composable(route = AppScreen.StoresScreen.route) {
             StoresScreen(
                 navController = navHostController,
                 paddingValues = paddingValues,
@@ -85,6 +121,16 @@ fun NavigationGraph(
                 coroutineScope = coroutineScope
             )
         }
+
+
+
+
+
+
+
+
+
+
 
 
 

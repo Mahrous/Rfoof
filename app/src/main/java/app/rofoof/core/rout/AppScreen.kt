@@ -7,7 +7,7 @@ sealed class AppScreen(val route: String) {
     //Auth
     object SplashScreen : AppScreen(ConstantAppScreenName.SPLASH_SCREEN)
     object OnBoardingScreen : AppScreen(ConstantAppScreenName.ON_BOARDING_SCREEN)
-    object SignInScreen : AppScreen(ConstantAppScreenName.SIGN_IN_SCREEN)
+    object CompleteInfoScreen : AppScreen(ConstantAppScreenName.COMPLETE_INFO_SCREEN)
     object VerificationScreen : AppScreen(ConstantAppScreenName.VERIFICATION_SCREEN)
 
     //Categories
@@ -64,7 +64,7 @@ sealed class AppScreen(val route: String) {
 
 object ConstantAppScreenName {
     const val HOME_SCREEN = "home_screen"
-    const val SIGN_IN_SCREEN = "sign_in_screen"
+    const val COMPLETE_INFO_SCREEN = "complete_info_screen"
     const val STORES_SCREEN = "stores_screen"
     const val VERIFICATION_SCREEN = "verification_screen"
     const val ABOUT_SCREEN = "about_screen"

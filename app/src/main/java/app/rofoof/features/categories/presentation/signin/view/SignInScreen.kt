@@ -1,4 +1,4 @@
-package app.rofoof.features.auth.presentation.signin.view
+package app.rofoof.features.categories.presentation.signin.view
 
 import android.app.Activity
 import android.util.Log
@@ -15,8 +15,8 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.navigation.NavController
 import app.rofoof.core.component.ComposableLifecycle
-import app.rofoof.features.auth.presentation.signin.viewmodel.SignInEvent
-import app.rofoof.features.auth.presentation.signin.viewmodel.SignInViewModel
+import app.rofoof.features.categories.presentation.signin.viewmodel.SignInEvent
+import app.rofoof.features.categories.presentation.signin.viewmodel.SignInViewModel
 import app.rofoof.features.main.MainViewModel
 import app.rofoof.core.app.AppPreferences
 import app.rofoof.core.common.DataState
@@ -77,37 +77,37 @@ fun SignInScreen(
         }
     }
 
-    LaunchedEffect(signInState) {
-        when (signInState) {
-            is DataState.Loading -> {
-                hideKeyboard(context)
-            }
-
-            is DataState.Success -> {
-                AppPreferences.storeCurrentUser(signInState.data , true)
-                Log.e("TAG", "SignInScreen: ${signInState.data.accessToken}")
-                AppPreferences.storeCurrentToken(signInState.data.accessToken)
-                navController.navigate(AppScreen.HomeScreen.route) {
-                    popUpTo(AppScreen.SignInScreen.route) {
-                        inclusive = true
-                    }
-                }
-                viewModel.onEvent(SignInEvent.Done)
-
-            }
-
-            is DataState.Failure -> {
-                val message = signInState.message ?: signInState.uiText!!.asString(context)
-                coroutineScope.launch {
-                    snackbarHostState.showSnackbar(message)
-                }
-            }
-
-
-            else -> {}
-
-        }
-    }
+//    LaunchedEffect(signInState) {
+//        when (signInState) {
+//            is DataState.Loading -> {
+//                hideKeyboard(context)
+//            }
+//
+//            is DataState.Success -> {
+//                AppPreferences.storeCurrentUser(signInState.data , true)
+//                Log.e("TAG", "SignInScreen: ${signInState.data.accessToken}")
+//                AppPreferences.storeCurrentToken(signInState.data.accessToken)
+//                navController.navigate(AppScreen.HomeScreen.route) {
+//                    popUpTo(AppScreen.CompleteInfoScreen.route) {
+//                        inclusive = true
+//                    }
+//                }
+//                viewModel.onEvent(SignInEvent.Done)
+//
+//            }
+//
+//            is DataState.Failure -> {
+//                val message = signInState.message ?: signInState.uiText!!.asString(context)
+//                coroutineScope.launch {
+//                    snackbarHostState.showSnackbar(message)
+//                }
+//            }
+//
+//
+//            else -> {}
+//
+//        }
+//    }
 
     Content(
         navController = navController,

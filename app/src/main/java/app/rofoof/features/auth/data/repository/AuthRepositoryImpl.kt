@@ -9,6 +9,7 @@ import app.rofoof.core.network.handleError
 import app.rofoof.features.auth.data.data_source.AuthRemoteDataSource
 import app.rofoof.features.auth.data.mapper.mapFromDomain
 import app.rofoof.features.auth.data.mapper.mapFromModel
+import app.rofoof.features.auth.data.mapper.mapFromModel5
 
 import app.rofoof.features.auth.domain.model.*
 import app.rofoof.features.auth.domain.repository.AuthRepository
@@ -22,7 +23,7 @@ class AuthRepositoryImpl @Inject constructor(
     private val authRemoteDataSource: AuthRemoteDataSource,
     private val checkInternet: CheckInternet,
 ) : AuthRepository {
-    override suspend fun login(domain: Login): Flow<DataState<User>> = flow {
+    override suspend fun login(domain: LoginRequest): Flow<DataState<LoginResponse>> = flow {
         emit(DataState.Loading)
         if (checkInternet.isCheck()) {
             try {
@@ -30,7 +31,7 @@ class AuthRepositoryImpl @Inject constructor(
                     model = domain.mapFromDomain()
                 )
                 if (response.code == Constants.SUCCESS) {
-                    emit(DataState.Success(response.data!!.mapFromModel()))
+                    emit(DataState.Success(response.data!!.mapFromModel5()))
                     Log.e("TAG", "login:response.data ${response.data}", )
 
                 } else {

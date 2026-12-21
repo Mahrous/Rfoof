@@ -11,8 +11,8 @@
     <string name="continue_str">Continue</string>
     <string name="skip_for_now_str">Skip for now</string>
     <string name="enter_6_the_6_digit_code_str">Enter 6 the 6-digit code</string>
-    <string name="code_sended_message_str">Please enter the code we sent to your phone number ending with %1$s</string>
-    <string name="resend_code_str">Resend code %1$s</string>
+    <string name="code_sended_message_str">Please enter the code we sent to your phone number ending with</string>
+    <string name="resend_code_str">Send code again</string>
     <string name="sending_code_str">Sending code…</string>
     <string name="resend_code_option_str">Resend code</string>
     <string name="complete_your_profile_str">Complete your profile</string>
@@ -46,6 +46,8 @@
     <string name="strNoNetwork">No network connection</string>
     <string name="strTryAgain">Try again</string>
     <string name="strStores">Stores</string>
-
+    <string name="strLoginRequired">LOGIN REQUIRED</string>
+    <string name="strLoginRequiredDescription">Please login to your account to access this feature and enjoy the full experience.</string>
+    <string name="strLogin">LOGIN</string>
 
 </resources>

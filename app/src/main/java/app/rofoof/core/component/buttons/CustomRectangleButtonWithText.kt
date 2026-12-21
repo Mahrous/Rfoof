@@ -73,7 +73,7 @@ fun CustomRectangleButtonWithText(
 
             Text(
                 text = text,
-                style = MaterialTheme.typography.bodyMedium,
+                style = MaterialTheme.typography.titleLarge,
                 color = textColor)
         }
 

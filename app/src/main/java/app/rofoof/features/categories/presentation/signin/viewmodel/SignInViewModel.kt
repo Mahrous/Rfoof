@@ -1,4 +1,4 @@
-package app.rofoof.features.auth.presentation.signin.viewmodel
+package app.rofoof.features.categories.presentation.signin.viewmodel
 
 import android.net.Uri
 import androidx.compose.runtime.State
@@ -9,7 +9,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import app.rofoof.core.app.UiText
 import app.rofoof.core.common.DataState
-import app.rofoof.features.auth.domain.model.Login
+import app.rofoof.features.auth.domain.model.LoginRequest
 import app.rofoof.features.auth.domain.model.User
 import app.rofoof.features.auth.domain.usecase.SignInUseCase
 import app.rofoof.features.auth.domain.usecase.ValidateEmailUseCase
@@ -65,16 +65,16 @@ class SignInViewModel @Inject constructor(
 
     private suspend fun login() {
 
-        signInUseCase.execute(
-            Login(
-                email = formState.email,
-                password = formState.password,
-
-            )
-        ).collect {
-            _signInState.value = it
-
-        }
+//        signInUseCase.execute(
+//            LoginRequest(
+//                email = formState.email,
+//                password = formState.password,
+//
+//            )
+//        ).collect {
+//            _signInState.value = it
+//
+//        }
     }
 
     private suspend fun validateEmail(): Boolean {

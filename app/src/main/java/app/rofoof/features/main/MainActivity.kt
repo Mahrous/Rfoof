@@ -34,6 +34,7 @@ import androidx.compose.material3.Text
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
@@ -51,7 +52,10 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
 import app.rofoof.core.app.AppPreferences
 import app.rofoof.core.app.Constants
+import app.rofoof.core.app.GlobalAppState
+import app.rofoof.core.app.GlobalAppState.isForcedLogout
 import app.rofoof.core.component.bottom_navigation.CustomBottomNavigation
+import app.rofoof.core.component.dialog.GuestLoginDialog
 import app.rofoof.core.rout.AppScreen
 
 import app.rofoof.core.rout.NavigationGraph
@@ -101,6 +105,24 @@ class MainActivity : ComponentActivity() {
                     SnackbarHostState()
                 }
 
+
+                if (isForcedLogout.collectAsState().value) {
+                    navController.navigate(AppScreen.OnBoardingScreen.route)
+                    AppPreferences.logout()
+                    GlobalAppState.reset()
+                }
+
+                if (viewModel.formState.isLoginRequiredDialogVisible) {
+                    GuestLoginDialog(
+                        onDismiss = {
+                            viewModel.onEvent(MainEvent.ShowLoginRequiredDialog(false))
+                        },
+                        onLoginClick = {
+                            viewModel.onEvent(MainEvent.ShowLoginRequiredDialog(false))
+                            navController.navigate(AppScreen.OnBoardingScreen.route)
+                        }
+                    )
+                }
 
                 CompositionLocalProvider(layoutDirection) {
                     Scaffold(

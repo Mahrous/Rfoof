@@ -46,8 +46,9 @@ class MainViewModel @Inject constructor(
                         formState.copy(currentIndexBottomNavigation = event.currentIndexBottomNavigation)
                 }
 
-
-
+                is MainEvent.ShowLoginRequiredDialog -> {
+                    formState = formState.copy(isLoginRequiredDialogVisible = event.isLoginRequiredDialogVisible)
+                }
             }
         }
     }
@@ -67,12 +68,14 @@ sealed class MainEvent {
     ) : MainEvent()
 
     data class IndexBottomNavigationChange(val currentIndexBottomNavigation: Int) : MainEvent()
+    data class ShowLoginRequiredDialog(val isLoginRequiredDialogVisible: Boolean) : MainEvent()
 
 
 
 }
 
 data class MainState(
+    val isLoginRequiredDialogVisible: Boolean = false,
 
     val theme: AppTheme = AppPreferences.getTheme(),
     val isBottomNavigationVisible: Boolean = false,

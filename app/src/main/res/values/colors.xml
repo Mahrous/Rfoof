@@ -10,4 +10,7 @@
     <color name="red">#991B1D</color>
 
     <color name="purple">#5C00BF</color>
+    <color name="colorPrimary">#5C00BF</color>
+    <color name="backgroundColor">#5C00BF</color>
+
 </resources>
