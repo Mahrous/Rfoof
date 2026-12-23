@@ -1,8 +1,7 @@
 package app.rofoof.core.rout
 
 sealed class AppScreen(val route: String) {
-    //About
-    object AboutScreen : AppScreen(ConstantAppScreenName.ABOUT_SCREEN)
+   
 
     //Auth
     object SplashScreen : AppScreen(ConstantAppScreenName.SPLASH_SCREEN)
@@ -17,12 +16,8 @@ sealed class AppScreen(val route: String) {
     object HomeScreen : AppScreen(ConstantAppScreenName.HOME_SCREEN)
 
 
-    //info
-    object InfoScreen : AppScreen(ConstantAppScreenName.INFO_SCREEN)
 
 
-    //Notifications
-    object NotificationsScreen : AppScreen(ConstantAppScreenName.NOTIFICATIONS_SCREEN)
 
 
     //Products
@@ -32,7 +27,11 @@ sealed class AppScreen(val route: String) {
     //Profile
     object ProfileScreen : AppScreen(ConstantAppScreenName.PROFILE_SCREEN)
     object PersonalInfoScreen : AppScreen(ConstantAppScreenName.PERSONAL_INFO_SCREEN)
-
+    object NotificationsScreen : AppScreen( ConstantAppScreenName.NOTIFICATIONS_SCREEN)
+    object AboutScreen : AppScreen( ConstantAppScreenName.ABOUT_SCREEN)
+    object SupportScreen : AppScreen( ConstantAppScreenName.SUPPORT_SCREEN)
+    object TermsScreen : AppScreen( ConstantAppScreenName.TERMS_SCREEN)
+    object RecentViewedScreen : AppScreen( ConstantAppScreenName.RECENT_VIEWED_SCREEN)
 
     //refer
     object ReferScreen : AppScreen(ConstantAppScreenName.REFER_SCREEN)
@@ -42,20 +41,14 @@ sealed class AppScreen(val route: String) {
     object SearchScreen : AppScreen(ConstantAppScreenName.SEARCH_SCREEN)
 
 
-    //Shops
-    object ShopsScreen : AppScreen(ConstantAppScreenName.SHOPS_SCREEN)
-    object AddPromotionScreen : AppScreen(ConstantAppScreenName.ADD_PROMOTION_SCREEN)
+    //Stores //Shops
     object RegisteredShopScreen : AppScreen(ConstantAppScreenName.REGISTERED_SHOP_SCREEN)
     object UpdateShopScreen : AppScreen(ConstantAppScreenName.UPDATE_SHOP_SCREEN)
-
-
-
-    //Stores
+    object AddShopScreen : AppScreen(ConstantAppScreenName.ADD_SHOP_SCREEN)
     object StoresScreen : AppScreen(ConstantAppScreenName.STORES_SCREEN)
     object StoreDetailsScreen : AppScreen(ConstantAppScreenName.STORE_DETAILS_SCREEN)
 
-    //Support
-    object SupportScreen : AppScreen(ConstantAppScreenName.SUPPORT_SCREEN)
+
 
 
 
@@ -69,7 +62,7 @@ object ConstantAppScreenName {
     const val STORES_SCREEN = "stores_screen"
     const val VERIFICATION_SCREEN = "verification_screen"
     const val ABOUT_SCREEN = "about_screen"
-    const val INFO_SCREEN = "info_screen"
+
     const val ON_BOARDING_SCREEN = "on_boarding_screen"
     const val SPLASH_SCREEN = "splash_screen"
     const val CATEGORIES_SCREEN = "categories_screen"
@@ -85,6 +78,9 @@ object ConstantAppScreenName {
     const val UPDATE_SHOP_SCREEN = "update_shop_screen"
     const val ADD_PROMOTION_SCREEN = "add_promotion_screen"
     const val PERSONAL_INFO_SCREEN = "personal_info_screen"
+    const val TERMS_SCREEN = "terms_screen"
+    const val ADD_SHOP_SCREEN = "add_shop_screen"
+    const val RECENT_VIEWED_SCREEN = "recent_viewed_screen"
 
 
 

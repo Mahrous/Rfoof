@@ -20,6 +20,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
 import app.rofoof.R
 import app.rofoof.core.theme.AppMargin
 import app.rofoof.core.theme.AppSize
@@ -31,19 +32,20 @@ import app.rofoof.core.theme.colorHint
 fun ErrorScreen(
     modifier: Modifier = Modifier,
     imgResource: Int = R.drawable.wifi_error_img/*wifi_error_img*/,
-    descResource: Int = R.string.strThereIsNoInternetConnection,
-    title: Int = R.string.error
+    descResource: String = stringResource(id = R.string.strThereIsNoInternetConnection),
+    title: Int = R.string.strNoData
 ) {
     Column(
-        modifier = modifier.padding(AppMargin.dim16)
-            .background( color = MaterialTheme.colorScheme.background, shape = RectangleShape)
-        ,
+        modifier = Modifier
+            .padding(AppMargin.dim16)
+            .padding(top = 60.dp)
+            .background(color = MaterialTheme.colorScheme.background, shape = RectangleShape),
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
 
-        Image(painter = painterResource(id = imgResource), contentDescription = "" )
-        Spacer(modifier = modifier.size(AppMargin.dim16))
+        Image(painter = painterResource(id = imgResource), contentDescription = "" , modifier = modifier)
+        Spacer(modifier = Modifier.size(AppMargin.dim16))
         Text(
             text = stringResource(title),
             style = MaterialTheme.typography.bodyMedium,
@@ -52,9 +54,9 @@ fun ErrorScreen(
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
         )
-        Spacer(modifier = modifier.size(AppMargin.dim8))
+        Spacer(modifier = Modifier.size(AppMargin.dim8))
         Text(
-            text = stringResource(descResource),
+            text = descResource,
             style = MaterialTheme.typography.bodySmall,
             color = colorHint,
             textAlign = TextAlign.Center,
@@ -65,15 +67,13 @@ fun ErrorScreen(
 }
 
 
-
 @Composable
 fun EmptyData(
     modifier: Modifier,
     painter: Painter,
     text: String,
     text2: String
-)
-{
+) {
     Column(
         modifier = modifier,
         horizontalAlignment = Alignment.CenterHorizontally,

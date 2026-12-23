@@ -52,8 +52,6 @@ fun Category.mapFromDomain2() = CategoryDto(
 )
 
 
-
-
 //Payment
 fun PaymentMethodDto.mapFromModel3() = PaymentMethod(
     id = this.id,
@@ -67,8 +65,6 @@ fun PaymentMethod.mapFromDomain3() = PaymentMethodDto(
     name = this.name,
     icon = this.icon,
 )
-
-
 
 
 //Store
@@ -99,7 +95,7 @@ fun StoreDto.mapFromModel4() = Store(
     hasDeals = this.hasDeals,
     supportsInstallments = this.supportsInstallments,
     branches = this.branches?.map { it.mapFromModel() },
-    categories = this.categories.map { it.mapFromModel2() },
+    categories = if (this.categories != null) this.categories.map { it.mapFromModel2() } else emptyList(),
     paymentMethods = this.paymentMethods?.map { it.mapFromModel3() },
     isFavorited = this.isFavorited,
     isPromoted = this.isPromoted,
@@ -158,10 +154,6 @@ fun Stores.mapFromDomain5() = StoresResponseDto(
 )
 
 
-
-
-
-
 fun StoresFilterRequestDto.mapFromModel6() = StoresFilter(
     isTop = this.isTop,
     isRecommended = this.isRecommended,
@@ -177,7 +169,6 @@ fun StoresFilter.mapFromDomain6() = StoresFilterRequestDto(
     isTrending = this.isTrending,
     isOffers = this.isOffers,
 )
-
 
 
 //Map List

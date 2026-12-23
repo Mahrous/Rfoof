@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -18,9 +19,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.rofoof.R
 import app.rofoof.core.theme.AppCornerShape
+import app.rofoof.core.theme.AppMargin
 import app.rofoof.core.theme.AppSize
 import app.rofoof.core.theme.colorBlack
 import app.rofoof.core.theme.colorWhite
@@ -29,12 +32,16 @@ import app.rofoof.core.theme.colorWhite
 @Composable
 fun MainAppBar(
     title: String,
-    onBackClick: () -> Unit,
+    onBackClick: () -> Unit = {},
     background: Color = Color.Transparent,
+    withBack: Boolean = true,
+    horizontalPadding: Dp = AppMargin.dim0,
+
 ) {
     Box(
         modifier = Modifier
             .fillMaxWidth()
+            .padding(horizontal = horizontalPadding)
             .background(background)
     ) {
 
@@ -43,25 +50,30 @@ fun MainAppBar(
             modifier = Modifier
                 .fillMaxWidth()
                 .statusBarsPadding(),
-
             verticalAlignment = Alignment.CenterVertically
         ) {
 
 
+            if (withBack) {
+                IconButton(
+                    onClick = onBackClick,
+                    modifier = Modifier
+                        .background(
+                            color = colorWhite,
+                            shape = RoundedCornerShape(AppCornerShape.corner12)
+                        )
+                        .size(44.dp)
+                ) {
+                    Image(
+                        painter = painterResource(id = R.drawable.ic_back_arrow_icon),
+                        contentDescription = "Back",
+                        modifier = Modifier.size(AppSize.size24),
+                    )
+                }
+            } else {
+                Box(modifier = Modifier.size(AppSize.size24))
 
-            IconButton(
-                onClick = onBackClick,
-                modifier = Modifier
-                    .background(color = colorWhite, shape = RoundedCornerShape(AppCornerShape.corner12))
-                    .size(44.dp)
-            ) {
-                Image(
-                    painter = painterResource(id = R.drawable.ic_back_arrow_icon),
-                    contentDescription = "Back",
-                    modifier = Modifier.size(AppSize.size24),
-                )
             }
-
 
 
             Text(
@@ -72,7 +84,8 @@ fun MainAppBar(
 
 
 
-            Box(modifier = Modifier.size(AppSize.size24))
+                Box(modifier = Modifier.size(AppSize.size24))
+
 
         }
 

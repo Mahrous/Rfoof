@@ -10,6 +10,9 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import app.rofoof.core.app.AppPreferences
 import app.rofoof.core.common.DataState
+import app.rofoof.features.notification.presentation.viewmodel.NotificationEvent
+import app.rofoof.features.profile.data.response.UnreadNotificationCountResponseDTO
+import app.rofoof.features.profile.domain.usecase.GetUnreadNotificationsUseCase
 
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
@@ -19,6 +22,7 @@ import kotlin.coroutines.cancellation.CancellationException
 
 @HiltViewModel
 class ProfileViewModel @Inject constructor(
+    private val getUnreadNotificationsUseCase: GetUnreadNotificationsUseCase,
 
 
 ) : ViewModel() {
@@ -28,7 +32,10 @@ class ProfileViewModel @Inject constructor(
 
     private val _logoutState = mutableStateOf<DataState<Unit>>(DataState.Init)
     val logoutState: State<DataState<Unit>> = _logoutState
-
+    private val _getUnreadNotificationsState =
+        mutableStateOf<DataState<UnreadNotificationCountResponseDTO>>(DataState.Init)
+    val getUnreadNotificationsState: State<DataState<UnreadNotificationCountResponseDTO>> =
+        _getUnreadNotificationsState
 
     fun onEvent(event: ProfileEvent) {
         viewModelScope.launch {
@@ -79,6 +86,10 @@ class ProfileViewModel @Inject constructor(
                     ProfileEvent.Logout -> {
 //                        logout()
                     }
+
+                    ProfileEvent.GetUnreadNotifications -> {
+                        getUnreadNotifications()
+                    }
                 }
             } catch (exception: CancellationException) {
                 throw exception
@@ -92,6 +103,15 @@ class ProfileViewModel @Inject constructor(
     }
 
 
+    private suspend fun getUnreadNotifications() {
+        getUnreadNotificationsUseCase.execute(Unit).collect {
+            _getUnreadNotificationsState.value = it
+            if (it is DataState.Success) {
+                formState = formState.copy(unReadNotificationsCount = it.data.unread)
+            }
+        }
+    }
+
 }
 
 sealed class ProfileEvent {
@@ -104,6 +124,7 @@ sealed class ProfileEvent {
     data class IsLogeOutBottomSheetOpened(val isLogeOutBottomSheetOpened: Boolean) : ProfileEvent()
     object RegisterDeviceForNotifications : ProfileEvent()
     object UnregisterDeviceForNotifications : ProfileEvent()
+    object GetUnreadNotifications : ProfileEvent()
     object GetAboutApp : ProfileEvent()
     object Logout : ProfileEvent()
 
@@ -113,6 +134,7 @@ data class ProfileState(
     val isNotificationAllowed: Boolean = false,
     val isChangeLanguageBottomSheetOpened: Boolean = false,
     val isLogeOutBottomSheetOpened: Boolean = false,
-    val currentLanguage: String = ""
+    val currentLanguage: String = "",
+    val unReadNotificationsCount: Int = 0,
 
 )

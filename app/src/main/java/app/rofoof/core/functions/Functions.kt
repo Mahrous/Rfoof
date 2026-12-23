@@ -28,6 +28,8 @@ import io.michaelrocks.libphonenumber.android.Phonenumber
 import java.text.DecimalFormat
 import java.time.LocalDate
 import java.time.LocalDateTime
+import java.time.LocalTime
+import java.time.OffsetDateTime
 import java.time.format.DateTimeFormatter
 import java.time.format.DateTimeFormatterBuilder
 import java.time.temporal.ChronoField
@@ -151,18 +153,16 @@ fun formatDateTime(dateTime: String): String {
 @RequiresApi(Build.VERSION_CODES.O)
 fun formatDate(date: String): String {
     return try {
-        val inputFormatter = DateTimeFormatter.ofPattern(
-            "dd/MM/yyyy",
-            Locale.forLanguageTag(AppPreferences.getLocale())
-        )
+        val inputFormatter = DateTimeFormatter.ISO_DATE_TIME
 
         val outputFormatter = DateTimeFormatter.ofPattern(
-            "yyyy MMM dd",
+            "dd MMM, HH:mm",
             Locale.forLanguageTag(AppPreferences.getLocale())
         )
 
-        LocalDate.parse(date, inputFormatter)
-            .format(outputFormatter)
+        val dateTime = OffsetDateTime.parse(date, inputFormatter)
+
+        dateTime.format(outputFormatter)
 
     } catch (e: Exception) {
         ""
@@ -260,4 +260,15 @@ fun splitPhoneNumber(phoneNumber: String): Pair<String, String> {
         ?: return "" to phoneNumber
 
     return countryCode to phoneNumber.removePrefix(countryCode)
+}
+
+@RequiresApi(Build.VERSION_CODES.O)
+fun formatTime(time: String): String {
+    val locale = when (AppPreferences.getLocale()) {
+        "ar" -> Locale.forLanguageTag("ar")
+        else -> Locale.ENGLISH
+    }
+
+    return LocalTime.parse(time)
+        .format(DateTimeFormatter.ofPattern("h:mm a", locale))
 }

@@ -2,11 +2,17 @@ package app.rofoof.features.profile.presentation.profile.view
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.Lifecycle
@@ -19,7 +25,9 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -40,6 +48,8 @@ import app.rofoof.core.theme.AppMargin
 import app.rofoof.core.theme.AppSize
 import app.rofoof.core.theme.backgroundColor
 import app.rofoof.core.theme.colorDivider
+import app.rofoof.core.theme.colorPrimary
+import app.rofoof.core.theme.colorWhite
 import app.rofoof.features.profile.presentation.profile.component.LanguageBottomSheet
 import app.rofoof.features.profile.presentation.profile.component.LogoutBottomSheet
 import app.rofoof.features.profile.presentation.profile.component.ProfileMenuItem
@@ -66,7 +76,7 @@ fun ProfileScreen(
     ComposableLifecycle { source, event ->
         when (event) {
             Lifecycle.Event.ON_CREATE -> {
-
+                viewModel.onEvent(ProfileEvent.GetUnreadNotifications)
             }
 
             else -> {}
@@ -194,42 +204,61 @@ private fun Content(
                         icon = painterResource(id = R.drawable.ic_notification_icon),
                         title = stringResource(R.string.strNotifications),
                         trailingContent = {
-                            Switch(
-                                checked = viewModel.formState.isNotificationAllowed,
-                                onCheckedChange = {
-                                    viewModel.onEvent(ProfileEvent.OnNotificationToggleChanged(it))
-                                },
-                                colors = SwitchDefaults.colors(
-                                    checkedThumbColor = Color.White,
-                                    checkedTrackColor = Color(0xFF5C00BF),
-                                    uncheckedThumbColor = Color.White,
-                                    uncheckedTrackColor = Color(0xFFD1D1D1),
-                                    uncheckedBorderColor = Color.Transparent
-                                ),
-                                modifier = Modifier.size(AppSize.size32)
-                            )
-                        })
-                    HorizontalDivider(
-                        modifier = Modifier.padding(horizontal = AppMargin.dim16),
-                        thickness = 1.dp,
-                        color = colorDivider
-                    )
-                    ProfileMenuItem(
-                        painterResource(id = R.drawable.ic_discount_icon),
-                        stringResource(id = R.string.strCoupons),
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                if (viewModel.formState.unReadNotificationsCount > 0) {
+                                    Box(
+                                        modifier = Modifier
+                                            .clip(CircleShape)
+                                            .background(
+                                                color = colorPrimary,
+                                                shape = CircleShape
+                                            )
+                                            .padding(
+                                                horizontal = AppMargin.dim10,
+                                                vertical = AppMargin.dim2
+                                            )
+                                    ) {
+                                        Text(
+                                            text = viewModel.formState.unReadNotificationsCount.toString(),
+                                            style = MaterialTheme.typography.titleLarge,
+                                            color = colorWhite,
+                                        )
+                                    }
+                                    Spacer(modifier = Modifier.width(AppMargin.dim8))
+                                }
+                                Icon(
+                                    imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                                    contentDescription = null,
+                                    tint = Color(0xFFD1D1D1),
+                                    modifier = Modifier.size(20.dp)
+                                )
+                            }
+                        },
                         onClick = {
-//                            onEvent(ProfileEvent.CouponsClicked)
-                        })
+                            navController.navigate(AppScreen.NotificationsScreen.route)
+                        },
+                    )
                     HorizontalDivider(
                         modifier = Modifier.padding(horizontal = AppMargin.dim16),
                         thickness = 1.dp,
                         color = colorDivider
                     )
+//                    ProfileMenuItem(
+//                        painterResource(id = R.drawable.ic_discount_icon),
+//                        stringResource(id = R.string.strCoupons),
+//                        onClick = {
+////                            onEvent(ProfileEvent.CouponsClicked)
+//                        })
+//                    HorizontalDivider(
+//                        modifier = Modifier.padding(horizontal = AppMargin.dim16),
+//                        thickness = 1.dp,
+//                        color = colorDivider
+//                    )
                     ProfileMenuItem(
                         painterResource(id = app.rofoof.R.drawable.ic_view_icon),
                         stringResource(id = R.string.strRecentViewed),
                         onClick = {
-//                            onEvent(ProfileEvent.RecentViewedClicked)
+                           navController.navigate(AppScreen.RecentViewedScreen.route)
                         })
                 }
             }
@@ -261,7 +290,7 @@ private fun Content(
                         painterResource(id = app.rofoof.R.drawable.ic_terms_icon),
                         stringResource(id = R.string.strTermsAndConditions),
                         onClick = {
-
+                            navController.navigate(AppScreen.TermsScreen.route)
                         })
                     HorizontalDivider(
                         modifier = Modifier.padding(horizontal = AppMargin.dim16),
@@ -291,7 +320,7 @@ private fun Content(
                         color = colorDivider
                     )
                     ProfileMenuItem(
-                        painterResource(id =R.drawable.ic_star_icon),
+                        painterResource(id = R.drawable.ic_star_icon),
                         stringResource(id = R.string.strRateApp),
                         onClick = {
                             context.rateApp()

@@ -58,6 +58,7 @@
     <string name="strPersonalInfo">Personal info</string>
     <string name="strRegisteredShop">My Registered shops</string>
     <string name="strNotifications">Notifications</string>
+    <string name="strMarkAllAsReed">MARK ALL AS REED</string>
     <string name="strCoupons">Coupons</string>
     <string name="strRecentViewed">Recently viewed</string>
     <string name="strTermsAndConditions"><![CDATA[Terms & conditions]]></string>
@@ -77,6 +78,15 @@
     <string name="strRfoofBannerText">Join Rofoof and get your shop in front of more customers to boost your sales!</string>
     <string name="strMyShops">My Shops</string>
     <string name="strNoShopsFound">You don\'t have any registered shops</string>
+    <string name="strOnline">Online</string>
+    <string name="strInStore">In Store</string>
+    <string name="strRecommended">Recommended</string>
+    <string name="strDeals">Deals</string>
+    <string name="strOpenWhatsapp">Open Whatsapp Acc.</string>
+    <string name="strOpenInstagram">Open Instagram</string>
+    <string name="strChatWith">Chat with customer support</string>
+    <string name="strCallUs">Call Customer support</string>
+
 
 
 </resources>

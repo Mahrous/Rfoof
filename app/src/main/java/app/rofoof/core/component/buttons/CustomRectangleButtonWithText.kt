@@ -48,7 +48,7 @@ fun CustomRectangleButtonWithText(
         modifier = if (withBorder) {
             modifier
                 .padding(horizontal = padding)
-                .height(AppSize.size50)
+                .height(AppSize.size55)
                 .border(
                     width = 1.dp,
                     shape = RoundedCornerShape(AppCornerShape.corner12),
@@ -57,7 +57,7 @@ fun CustomRectangleButtonWithText(
         } else {
             modifier
                 .padding(horizontal = padding)
-                .height(AppSize.size50)
+                .height(AppSize.size55)
         }
     ) {
         Row(
@@ -68,7 +68,7 @@ fun CustomRectangleButtonWithText(
 
             if (withIcon){
                 icon()
-                Spacer(modifier = Modifier.padding(AppMargin.dim4))
+                Spacer(modifier = Modifier.padding(end = AppMargin.dim8))
             }
 
             Text(

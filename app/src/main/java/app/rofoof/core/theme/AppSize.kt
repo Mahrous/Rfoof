@@ -50,7 +50,9 @@ object AppText {
 
 object AppCornerShape {
     val corner4 = 4.dp
+    val corner6 = 6.dp
     val corner8 = 8.dp
+    val corner10 = 10.dp
     val corner12 = 12.dp
     val corner16 = 16.dp
     val corner25 = 25.dp
@@ -69,6 +71,7 @@ object AppSize {
     val size15 = 15.dp
     val size16 = 16.dp
     val size20 = 20.dp
+    val size22 = 22.dp
     val size24 = 24.dp
     val size25 = 25.dp
     val size30 = 30.dp
@@ -83,6 +86,7 @@ object AppSize {
     val size65 = 65.dp
     val size70= 75.dp
     val size75 = 75.dp
+    val size80 = 80.dp
     val size100 = 100.dp
     val size110 = 110.dp
     val size115 = 115.dp

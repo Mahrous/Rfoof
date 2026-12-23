@@ -28,7 +28,7 @@ data class StoreDto(
     @SerializedName("is_trending") val isTrending: Boolean? = null,
     @SerializedName("has_deals") val hasDeals: Boolean? = null,
     @SerializedName("supports_installments") val supportsInstallments: Boolean? = null,
-    @SerializedName("categories") val categories: List<CategoryDto> = emptyList(),
+    @SerializedName("categories") val categories: List<CategoryDto>? = emptyList(),
     @SerializedName("payment_methods") val paymentMethods: List<PaymentMethodDto>? = emptyList(),
     @SerializedName("branches") val branches: List<BranchDto>? = emptyList(),
     @SerializedName("is_favorited") val isFavorited: Boolean? = null,

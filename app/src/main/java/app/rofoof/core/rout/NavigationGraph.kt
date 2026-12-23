@@ -1,6 +1,8 @@
 package app.rofoof.core.rout
 
 
+import android.os.Build
+import androidx.annotation.RequiresApi
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
@@ -14,15 +16,21 @@ import app.rofoof.features.auth.presentation.verification.view.VerificationScree
 import app.rofoof.features.stores.presentation.stores.view.StoresScreen
 import app.rofoof.features.home.presentation.view.HomeScreen
 import app.rofoof.features.main.MainViewModel
+import app.rofoof.features.notification.presentation.view.NotificationScreen
+import app.rofoof.features.profile.presentation.about.AboutScreen
 import app.rofoof.features.profile.presentation.personal_info.view.PersonalInfoScreen
 import app.rofoof.features.profile.presentation.profile.view.ProfileScreen
+import app.rofoof.features.profile.presentation.recently_viewed.view.RecentlyViewedScreen
+import app.rofoof.features.profile.presentation.support.SupportScreen
 import app.rofoof.features.search.presentation.view.SearchScreen
+import app.rofoof.features.stores.presentation.add_shop.view.AddShopScreen
 import app.rofoof.features.stores.presentation.registered_shops.view.RegisteredShopsScreen
+import app.rofoof.features.stores.presentation.store_details.view.StoreDetailsScreen
 
 import kotlinx.coroutines.CoroutineScope
 
 
-
+@RequiresApi(Build.VERSION_CODES.O)
 @Composable
 fun NavigationGraph(
     navHostController: NavHostController,
@@ -33,7 +41,7 @@ fun NavigationGraph(
 ) {
     NavHost(
         navController = navHostController,
-        startDestination =AppScreen.SplashScreen.route
+        startDestination = AppScreen.SplashScreen.route
     ) {
 
 
@@ -48,24 +56,32 @@ fun NavigationGraph(
             )
         }
         composable(route = AppScreen.OnBoardingScreen.route) {
-                OnBoardingScreen(
-                    navController = navHostController,
-                    mainViewModel = mainViewModel,
-                    paddingValues = paddingValues,
-                    snackbarHostState = snackbarHostState,
-                    coroutineScope = coroutineScope
-                )
+            OnBoardingScreen(
+                navController = navHostController,
+                mainViewModel = mainViewModel,
+                paddingValues = paddingValues,
+                snackbarHostState = snackbarHostState,
+                coroutineScope = coroutineScope
+            )
         }
         composable(route = AppScreen.CompleteInfoScreen.route) {
-                CompleteInfoScreen(
-                    navController = navHostController,
-                    mainViewModel = mainViewModel,
-                    paddingValues = paddingValues,
-                    snackbarHostState = snackbarHostState,
-                    coroutineScope = coroutineScope
-                )
+            CompleteInfoScreen(
+                navController = navHostController,
+                mainViewModel = mainViewModel,
+                paddingValues = paddingValues,
+                snackbarHostState = snackbarHostState,
+                coroutineScope = coroutineScope
+            )
         }
-
+        composable(route = AppScreen.VerificationScreen.route) {
+            VerificationScreen(
+                navController = navHostController,
+                paddingValues = paddingValues,
+                mainViewModel = mainViewModel,
+                snackbarHostState = snackbarHostState,
+                coroutineScope = coroutineScope
+            )
+        }
 
 
         //Profile
@@ -87,8 +103,36 @@ fun NavigationGraph(
                 coroutineScope = coroutineScope
             )
         }
-  composable(route = AppScreen.RegisteredShopScreen.route) {
-            RegisteredShopsScreen(
+
+        composable(route = AppScreen.AboutScreen.route) {
+            AboutScreen(
+                navController = navHostController,
+                paddingValues = paddingValues,
+                mainViewModel = mainViewModel,
+                snackbarHostState = snackbarHostState,
+                coroutineScope = coroutineScope
+            )
+        }
+        composable(route = AppScreen.SupportScreen.route) {
+            SupportScreen(
+                navController = navHostController,
+                paddingValues = paddingValues,
+                mainViewModel = mainViewModel,
+                snackbarHostState = snackbarHostState,
+                coroutineScope = coroutineScope
+            )
+        }
+        composable(route = AppScreen.NotificationsScreen.route) {
+            NotificationScreen(
+                navController = navHostController,
+                paddingValues = paddingValues,
+                mainViewModel = mainViewModel,
+                snackbarHostState = snackbarHostState,
+                coroutineScope = coroutineScope
+            )
+        }
+        composable(route = AppScreen.RecentViewedScreen.route) {
+            RecentlyViewedScreen(
                 navController = navHostController,
                 paddingValues = paddingValues,
                 mainViewModel = mainViewModel,
@@ -101,41 +145,7 @@ fun NavigationGraph(
 
 
 
-        composable(route = AppScreen.HomeScreen.route) {
-            HomeScreen(
-                navController = navHostController,
-                paddingValues = paddingValues,
-                mainViewModel = mainViewModel,
-                snackbarHostState = snackbarHostState,
-                coroutineScope = coroutineScope
-            )
-        }
-
-        composable(route = AppScreen.VerificationScreen.route) {
-            VerificationScreen(
-                navController = navHostController,
-                paddingValues = paddingValues,
-                mainViewModel = mainViewModel,
-                snackbarHostState = snackbarHostState,
-                coroutineScope = coroutineScope
-            )
-        }
-
-
-        composable(route = AppScreen.SearchScreen.route) {
-       SearchScreen(
-                navController = navHostController,
-                paddingValues = paddingValues,
-                mainViewModel = mainViewModel,
-                snackbarHostState = snackbarHostState,
-                coroutineScope = coroutineScope
-            )
-        }
-
-
-
-
-
+        //Stores
         composable(route = AppScreen.StoresScreen.route) {
             StoresScreen(
                 navController = navHostController,
@@ -147,21 +157,68 @@ fun NavigationGraph(
         }
 
 
+        composable(route = AppScreen.RegisteredShopScreen.route) {
+            RegisteredShopsScreen(
+                navController = navHostController,
+                paddingValues = paddingValues,
+                mainViewModel = mainViewModel,
+                snackbarHostState = snackbarHostState,
+                coroutineScope = coroutineScope
+            )
+        }
 
 
 
+        composable(route = AppScreen.AddShopScreen.route) {
+            AddShopScreen(
+                navController = navHostController,
+                paddingValues = paddingValues,
+                mainViewModel = mainViewModel,
+                snackbarHostState = snackbarHostState,
+                coroutineScope = coroutineScope
+            )
+        }
 
 
+        composable(route = AppScreen.StoreDetailsScreen.route) {
+            StoreDetailsScreen(
+                navController = navHostController,
+                paddingValues = paddingValues,
+                mainViewModel = mainViewModel,
+                snackbarHostState = snackbarHostState,
+                coroutineScope = coroutineScope
+            )
+        }
 
 
+        //Search
+        composable(route = AppScreen.SearchScreen.route) {
+            SearchScreen(
+                navController = navHostController,
+                paddingValues = paddingValues,
+                mainViewModel = mainViewModel,
+                snackbarHostState = snackbarHostState,
+                coroutineScope = coroutineScope
+            )
+        }
+
+
+        //Home
+        composable(route = AppScreen.HomeScreen.route) {
+            HomeScreen(
+                navController = navHostController,
+                paddingValues = paddingValues,
+                mainViewModel = mainViewModel,
+                snackbarHostState = snackbarHostState,
+                coroutineScope = coroutineScope
+            )
+        }
 
 
 
 
 
     }
-
-
 
 
 }

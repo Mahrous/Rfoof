@@ -14,6 +14,10 @@ import app.rofoof.features.home.data.data_source.HomeRemoteDataSource
 import app.rofoof.features.home.data.data_source.HomeRemoteDataSourceImpl
 import app.rofoof.features.home.data.repository.HomeRepositoryImpl
 import app.rofoof.features.home.domain.repository.HomeRepository
+import app.rofoof.features.notification.data.data_source.NotificationRemoteDataSource
+import app.rofoof.features.notification.data.data_source.NotificationRemoteDataSourceImpl
+import app.rofoof.features.notification.data.repository.NotificationRepositoryImpl
+import app.rofoof.features.notification.domain.repository.NotificationRepository
 import app.rofoof.features.profile.data.data_source.ProfileRemoteDataSource
 import app.rofoof.features.profile.data.data_source.ProfileRemoteDataSourceImpl
 import app.rofoof.features.profile.data.repository.ProfileRepositoryImpl
@@ -161,6 +165,28 @@ object ProfileModule {
 
 
 
+@Module
+@InstallIn(SingletonComponent::class)
+object NotificationShopModule {
+    @Singleton
+    @Provides
+    fun providesNotificationRemoteDataSource(
+        api: RfoofApi,
+    ): NotificationRemoteDataSource {
+        return NotificationRemoteDataSourceImpl(api)
+    }
+
+    @Singleton
+    @Provides
+    fun providesNotificationRepository(
+        notificationRemoteDataSource: NotificationRemoteDataSource,
+        checkInternet: CheckInternet
+    ): NotificationRepository {
+        return NotificationRepositoryImpl(notificationRemoteDataSource, checkInternet)
+    }
+
+
+}
 
 
 
