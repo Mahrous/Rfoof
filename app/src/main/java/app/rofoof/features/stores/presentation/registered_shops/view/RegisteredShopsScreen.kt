@@ -32,20 +32,15 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import app.rofoof.R
 import app.rofoof.core.common.DataState
 import app.rofoof.core.component.appbar.MainAppBar
-import app.rofoof.core.component.buttons.CustomRectangleButtonWithIcon
 import app.rofoof.core.component.buttons.CustomRectangleButtonWithText
 import app.rofoof.core.component.error_screen.ErrorScreen
 import app.rofoof.core.rout.AppScreen
@@ -55,8 +50,6 @@ import app.rofoof.core.theme.AppSize
 import app.rofoof.core.theme.backgroundColor
 import app.rofoof.core.theme.colorPrimary
 import app.rofoof.core.theme.colorWhite
-import app.rofoof.features.search.presentation.viewmodel.RxUploadViewModel
-import app.rofoof.features.stores.data.response.StoreDto
 import app.rofoof.features.stores.domain.model.Store
 import app.rofoof.features.stores.presentation.registered_shops.component.EmptyShopsView
 import app.rofoof.features.stores.presentation.registered_shops.component.RegisteredShopItem
@@ -105,19 +98,14 @@ private fun Content(
 ) {
     val registeredStoresState = viewModel.registeredStoresState.value
     Scaffold(
-        Modifier.safeDrawingPadding(),
+        Modifier.padding(top = AppMargin.dim24),
         topBar = {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = AppMargin.dim16)
-                    .statusBarsPadding()
-            ) {
-                MainAppBar(
+
+                MainAppBar(horizontalPadding = AppMargin.dim16,
                     title = stringResource(id = R.string.strRegisteredShop),
                     onBackClick = { navController.popBackStack() }
                 )
-            }
+
         },
         bottomBar = {
         Column(modifier = Modifier.fillMaxWidth().padding(bottom = AppMargin.dim16)) {

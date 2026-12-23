@@ -16,6 +16,7 @@ import app.rofoof.features.profile.data.response.UpdateProfileResponseDto
 import app.rofoof.features.search.data.response.SearchResponseDto
 import app.rofoof.features.stores.data.response.StoreDto
 import app.rofoof.features.stores.data.response.StoresResponseDto
+import app.rofoof.features.stores.domain.model.Category
 
 import retrofit2.http.*
 
@@ -149,31 +150,10 @@ interface RfoofApi {
 
 
 
-//    @GET("categories/")
-//    suspend fun getCategories(): ResponseDto<PaginationResponse<List<Category>>>
-//
-//
-//    //Product
-//    @GET("products/{id}/")
-//    suspend fun getProduct(
-//        @Path("id") id: String
-//    ): ResponseDto<ProductResponseDto>
-//
-//
+    @GET("categories/")
+    suspend fun getCategories(): ResponseDto<List<Category>>
 
-//
-//
-//    //Refere
-//    @GET("referrals/my-code/")
-//    suspend fun getMyCode(): ResponseDto<ReferResponseDto>
-//
-//    @POST("referrals/apply/")
-//    suspend fun applyCode(
-//        @Body model: ApplyCodeRequest
-//    ): ResponseDto<String>
-//
-//
-//    //Search
+  //Search
     @GET("search/")
     suspend fun search(
         @Query("q") query: String? = null

@@ -25,6 +25,7 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -50,6 +51,7 @@ import app.rofoof.core.theme.backgroundColor
 import app.rofoof.core.theme.colorDivider
 import app.rofoof.core.theme.colorPrimary
 import app.rofoof.core.theme.colorWhite
+import app.rofoof.features.profile.presentation.profile.component.DeleteAccountDialog
 import app.rofoof.features.profile.presentation.profile.component.LanguageBottomSheet
 import app.rofoof.features.profile.presentation.profile.component.LogoutBottomSheet
 import app.rofoof.features.profile.presentation.profile.component.ProfileMenuItem
@@ -71,6 +73,7 @@ fun ProfileScreen(
     mainViewModel.onEvent(MainEvent.VisibleBottomNavigationChange(true))
     mainViewModel.onEvent(MainEvent.IndexBottomNavigationChange(2))
     val logoutState = viewModel.logoutState.value
+    val deleteAccountState = viewModel.deleteAccountState.value
 
 
     ComposableLifecycle { source, event ->
@@ -110,6 +113,36 @@ fun ProfileScreen(
         )
     }
 
+    if (viewModel.formState.isDeleteAccountDialogOpened) {
+        DeleteAccountDialog(
+            showDialog = viewModel.formState.isDeleteAccountDialogOpened,
+            onDismiss = {
+                viewModel.onEvent(ProfileEvent.IsDeleteAccountDialogOpened(false))
+            },
+            onDelete = {
+                viewModel.onEvent(ProfileEvent.DeleteAccount)
+            }
+        )
+    }
+
+    LaunchedEffect(deleteAccountState) {
+        when (deleteAccountState) {
+            is DataState.Success -> {
+                navController.navigate(AppScreen.OnBoardingScreen.route)
+            }
+
+            is DataState.Failure -> {
+                snackbarHostState.showSnackbar(
+                    message = deleteAccountState.message ?: "Unknown error",
+                    withDismissAction = true
+                )
+            }
+
+            else -> {
+
+            }
+        }
+    }
 
 
 
@@ -258,7 +291,7 @@ private fun Content(
                         painterResource(id = app.rofoof.R.drawable.ic_view_icon),
                         stringResource(id = R.string.strRecentViewed),
                         onClick = {
-                           navController.navigate(AppScreen.RecentViewedScreen.route)
+                            navController.navigate(AppScreen.RecentViewedScreen.route)
                         })
                 }
             }
@@ -348,7 +381,7 @@ private fun Content(
                         iconColor = Color(0xFFD32F2F),
                         onClick = {
 
-//                            viewModel.onEvent(ProfileEvent.IsLogeOutBottomSheetOpened(true))
+                            viewModel.onEvent(ProfileEvent.IsDeleteAccountDialogOpened(true))
 
                         })
                     HorizontalDivider(

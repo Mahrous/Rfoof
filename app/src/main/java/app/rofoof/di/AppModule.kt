@@ -22,10 +22,10 @@ import app.rofoof.features.profile.data.data_source.ProfileRemoteDataSource
 import app.rofoof.features.profile.data.data_source.ProfileRemoteDataSourceImpl
 import app.rofoof.features.profile.data.repository.ProfileRepositoryImpl
 import app.rofoof.features.profile.domain.repository.ProfileRepository
-import app.rofoof.features.search.data.data_source.RxUploadRemoteDataSource
-import app.rofoof.features.search.data.data_source.RxUploadRemoteDataSourceImpl
-import app.rofoof.features.search.data.repository.RxUploadRepositoryImpl
-import app.rofoof.features.search.domain.repository.RxUploadRepository
+import app.rofoof.features.search.data.data_source.SearchRemoteDataSource
+import app.rofoof.features.search.data.data_source.SearchRemoteDataSourceImpl
+import app.rofoof.features.search.data.repository.SearchRepositoryImpl
+import app.rofoof.features.search.domain.repository.SearchRepository
 
 import dagger.Module
 import dagger.Provides
@@ -113,22 +113,22 @@ object StoresModule {
 
 @Module
 @InstallIn(SingletonComponent::class)
-object RxUploadModule {
+object SearchModule {
     @Singleton
     @Provides
-    fun providesRxUploadRemoteDataSource(
+    fun providesSearchRemoteDataSource(
         api: RfoofApi,
-    ): RxUploadRemoteDataSource {
-        return RxUploadRemoteDataSourceImpl(api)
+    ): SearchRemoteDataSource {
+        return SearchRemoteDataSourceImpl(api)
     }
 
     @Singleton
     @Provides
-    fun providesRxUploadRepository(
-        rxUploadRemoteDataSource: RxUploadRemoteDataSource,
+    fun providesSearchRepository(
+        searchRemoteDataSource: SearchRemoteDataSource,
         checkInternet: CheckInternet
-    ): RxUploadRepository {
-        return RxUploadRepositoryImpl(rxUploadRemoteDataSource, checkInternet)
+    ): SearchRepository {
+        return SearchRepositoryImpl(searchRemoteDataSource, checkInternet)
     }
 
 

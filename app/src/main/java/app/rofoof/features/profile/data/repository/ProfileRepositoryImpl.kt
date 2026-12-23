@@ -7,8 +7,10 @@ import app.rofoof.core.common.DataState
 import app.rofoof.core.network.CheckInternet
 import app.rofoof.core.network.ConstantsErrorHandler
 import app.rofoof.core.network.handleError
+import app.rofoof.features.auth.data.mapper.mapFromDomain3
 import app.rofoof.features.auth.data.mapper.mapFromDomain4
 import app.rofoof.features.auth.data.mapper.mapFromModel6
+import app.rofoof.features.auth.domain.model.RefreshRequest
 import app.rofoof.features.profile.data.data_source.ProfileRemoteDataSource
 import app.rofoof.features.profile.data.mapper.mapFromModel
 import app.rofoof.features.profile.data.mapper.mapFromModel2
@@ -193,6 +195,35 @@ class ProfileRepositoryImpl @Inject constructor(
                 emit(DataState.Failure(uiText = handleError(ConstantsErrorHandler.EXCEPTION_MESSAGE)))
             }
         }
+
+    override suspend fun logOut(domain: RefreshRequest): Flow<DataState<Unit>> =
+    flow{
+        emit(DataState.Loading)
+        if (checkInternet.isCheck()) {
+            try {
+                val response = profileRemoteDataSource.logOut(
+                    token = AppPreferences.getAccessToken(),
+                    model = domain.mapFromDomain3()
+                )
+                if (response.code == Constants.SUCCESS) {
+                    emit(DataState.Success(response.data!!))
+                } else {
+                    emit(DataState.Failure(message = response.message))
+                }
+            } catch (exception: HttpException) {
+                val errorBody = exception.response()?.errorBody()
+                if (errorBody != null) {
+                    val errorMessage =   JSONObject(errorBody.string())
+                        .optString("message", "Unknown error")
+                    emit(DataState.Failure(message = errorMessage))
+                } else {
+                    emit(DataState.Failure(uiText = handleError(ConstantsErrorHandler.EXCEPTION_MESSAGE)))
+                }
+            }
+        } else {
+            emit(DataState.Failure(uiText = handleError(ConstantsErrorHandler.EXCEPTION_MESSAGE)))
+        }
+    }
 
     override suspend fun getUnreadNotifications(domain: Unit): Flow<DataState<UnreadNotificationCountResponseDTO>> =
         flow {

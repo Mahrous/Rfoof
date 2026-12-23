@@ -3,6 +3,7 @@ package app.rofoof.features.profile.data.data_source
 
 import app.rofoof.api.RfoofApi
 import app.rofoof.core.generic.dto.ResponseDto
+import app.rofoof.features.auth.data.request.RefreshRequestDto
 import app.rofoof.features.profile.data.request.UpdateProfileRequestDto
 import app.rofoof.features.profile.data.response.AboutResponseDto
 import app.rofoof.features.profile.data.response.RecentlyViewResponseDto
@@ -36,6 +37,13 @@ class ProfileRemoteDataSourceImpl @Inject constructor(
 
     override suspend fun deleteProfile(token: String): ResponseDto<Unit> {
         return api.deleteProfile(token)
+    }
+
+    override suspend fun logOut(
+        token: String,
+        model: RefreshRequestDto
+    ): ResponseDto<Unit> {
+        return api.logOut(token, model)
     }
 
     override suspend fun getUnreadNotifications(token: String): ResponseDto<UnreadNotificationCountResponseDTO> {

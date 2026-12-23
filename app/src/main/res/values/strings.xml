@@ -87,6 +87,8 @@
     <string name="strChatWith">Chat with customer support</string>
     <string name="strCallUs">Call Customer support</string>
     <string name="strVersion">Version</string>
-
+    <string name="strThisWillPermanentlyDeleteYourAccount">This will permanently delete your account.</string>
+    <string name="strDelete">Delete</string>
+    <string name="strFilter">Filter</string>
 
 </resources>
