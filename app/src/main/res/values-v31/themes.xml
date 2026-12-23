@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Theme.Rfoof" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/backgroundColor</item>
+
+        <!-- Android 12+ Splash Screen -->
+        <item name="android:windowSplashScreenBackground">@color/backgroundColor</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@color/backgroundColor</item>
+
+        <!-- Theme used after the system splash -->
+        <!--        <item name="android:postSplashScreenTheme">@style/Theme.AAPharmacy</item>-->
+    </style>
+</resources>
