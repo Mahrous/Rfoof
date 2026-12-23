@@ -49,5 +49,34 @@
     <string name="strLoginRequired">LOGIN REQUIRED</string>
     <string name="strLoginRequiredDescription">Please login to your account to access this feature and enjoy the full experience.</string>
     <string name="strLogin">LOGIN</string>
+    <string name="strLogout">Logout</string>
+    <string name="strLogoutConfirmation">Are you sure you want to logout ?</string>
+    <string name="strSelectAppLanguage">Select app language</string>
+    <string name="strEnglish">English</string>
+    <string name="strArabic">العربية</string>
+    <string name="strSelected">Selected</string>
+    <string name="strPersonalInfo">Personal info</string>
+    <string name="strRegisteredShop">My Registered shops</string>
+    <string name="strNotifications">Notifications</string>
+    <string name="strCoupons">Coupons</string>
+    <string name="strRecentViewed">Recently viewed</string>
+    <string name="strTermsAndConditions"><![CDATA[Terms & conditions]]></string>
+    <string name="strShareApp">Share App</string>
+    <string name="strRateApp">Rate App</string>
+    <string name="strAboutRfoof">About Rfoof</string>
+    <string name="strSupport">Support</string>
+    <string name="strShareAppText">Discover Rfoof!.\n\nDownload the app now:</string>
+    <string name="strDeleteAccount">Delete account</string>
+    <string name="strPhoneNumber">Phone Number</string>
+    <string name="strEmail">Email</string>
+    <string name="strFullName">Name</string>
+    <string name="strYourFullName">Enter your full name</string>
+    <string name="strSave">Save changes</string>
+    <string name="strProfileUpdatedSuccessfully">Your Profile Updated Successfully</string>
+    <string name="strRegisterNewShop">Register new shop</string>
+    <string name="strRfoofBannerText">Join Rofoof and get your shop in front of more customers to boost your sales!</string>
+    <string name="strMyShops">My Shops</string>
+    <string name="strNoShopsFound">You don\'t have any registered shops</string>
+
 
 </resources>

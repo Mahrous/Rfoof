@@ -1,4 +1,4 @@
-package app.rofoof.features.profile.presentation.viewmodel
+package app.rofoof.features.stores.presentation.stores.viewmodel
 
 
 import androidx.compose.runtime.getValue
@@ -12,23 +12,23 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
-class ProfileViewModel @Inject constructor(
+class CategoriesViewModel @Inject constructor(
 
 
     ) : ViewModel() {
 
 
-    var formState by mutableStateOf(ProfileState())
+    var formState by mutableStateOf(CategoriesState())
 
 
 
 
-    fun onEvent(event: ProfileEvent) {
+    fun onEvent(event: CategoriesEvent) {
         viewModelScope.launch {
             when (event) {
 
 
-                is ProfileEvent.ChangeDummy -> {
+                is CategoriesEvent.ChangeDummy -> {
                     formState = formState.copy(dummy = event.dummy)
                 }
 
@@ -42,13 +42,13 @@ class ProfileViewModel @Inject constructor(
 
 }
 
-sealed class ProfileEvent {
+sealed class CategoriesEvent {
 
-    data class ChangeDummy(val dummy: String) : ProfileEvent()
+    data class ChangeDummy(val dummy: String) : CategoriesEvent()
 
 }
 
-data class ProfileState(
+data class CategoriesState(
     val dummy: String = "Mahrous",
 
 

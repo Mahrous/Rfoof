@@ -1,4 +1,4 @@
-package app.rofoof.features.stores.presentation.view
+package app.rofoof.features.stores.presentation.stores.view
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.Composable
@@ -11,7 +11,7 @@ import app.rofoof.features.main.MainViewModel
 import kotlinx.coroutines.CoroutineScope
 import androidx.compose.material3.SnackbarHostState
 import androidx.hilt.navigation.compose.hiltViewModel
-import app.rofoof.features.stores.presentation.viewmodel.CategoriesViewModel
+import app.rofoof.features.stores.presentation.stores.viewmodel.CategoriesViewModel
 
 @Composable
 fun StoresScreen(

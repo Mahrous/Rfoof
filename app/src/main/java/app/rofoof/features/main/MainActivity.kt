@@ -16,6 +16,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.annotation.RequiresApi
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -62,6 +63,7 @@ import app.rofoof.core.rout.NavigationGraph
 import app.rofoof.core.theme.AppCornerShape
 import app.rofoof.core.theme.AppMargin
 import app.rofoof.core.theme.DemoAppTheme
+import app.rofoof.core.theme.colorBlack
 import app.rofoof.core.theme.colorWhite
 
 import dagger.hilt.android.AndroidEntryPoint
@@ -132,8 +134,9 @@ class MainActivity : ComponentActivity() {
                             if (viewModel.formState.isBottomNavigationVisible) {
 
                                 BottomAppBar(
+
                                     modifier = Modifier
-                                        .height(65.dp),
+                                        .height(74.dp),
                                     containerColor = colorWhite,
                                     contentPadding = PaddingValues(),
                                     tonalElevation = 0.dp,

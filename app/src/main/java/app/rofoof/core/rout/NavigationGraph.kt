@@ -9,14 +9,15 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import app.rofoof.features.auth.presentation.complete_info.view.CompleteInfoScreen
 import app.rofoof.features.auth.presentation.on_boarding.view.OnBoardingScreen
-import app.rofoof.features.categories.presentation.signin.view.SignInScreen
 import app.rofoof.features.auth.presentation.splash.view.SplashScreen
 import app.rofoof.features.auth.presentation.verification.view.VerificationScreen
-import app.rofoof.features.stores.presentation.view.StoresScreen
+import app.rofoof.features.stores.presentation.stores.view.StoresScreen
 import app.rofoof.features.home.presentation.view.HomeScreen
 import app.rofoof.features.main.MainViewModel
-import app.rofoof.features.profile.presentation.view.ProfileScreen
+import app.rofoof.features.profile.presentation.personal_info.view.PersonalInfoScreen
+import app.rofoof.features.profile.presentation.profile.view.ProfileScreen
 import app.rofoof.features.search.presentation.view.SearchScreen
+import app.rofoof.features.stores.presentation.registered_shops.view.RegisteredShopsScreen
 
 import kotlinx.coroutines.CoroutineScope
 
@@ -67,6 +68,38 @@ fun NavigationGraph(
 
 
 
+        //Profile
+        composable(route = AppScreen.ProfileScreen.route) {
+            ProfileScreen(
+                navController = navHostController,
+                paddingValues = paddingValues,
+                mainViewModel = mainViewModel,
+                snackbarHostState = snackbarHostState,
+                coroutineScope = coroutineScope
+            )
+        }
+        composable(route = AppScreen.PersonalInfoScreen.route) {
+            PersonalInfoScreen(
+                navController = navHostController,
+                paddingValues = paddingValues,
+                mainViewModel = mainViewModel,
+                snackbarHostState = snackbarHostState,
+                coroutineScope = coroutineScope
+            )
+        }
+  composable(route = AppScreen.RegisteredShopScreen.route) {
+            RegisteredShopsScreen(
+                navController = navHostController,
+                paddingValues = paddingValues,
+                mainViewModel = mainViewModel,
+                snackbarHostState = snackbarHostState,
+                coroutineScope = coroutineScope
+            )
+        }
+
+
+
+
 
         composable(route = AppScreen.HomeScreen.route) {
             HomeScreen(
@@ -100,15 +133,6 @@ fun NavigationGraph(
         }
 
 
-        composable(route = AppScreen.ProfileScreen.route) {
-            ProfileScreen(
-                navController = navHostController,
-                paddingValues = paddingValues,
-                mainViewModel = mainViewModel,
-                snackbarHostState = snackbarHostState,
-                coroutineScope = coroutineScope
-            )
-        }
 
 
 

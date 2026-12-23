@@ -25,7 +25,7 @@ fun SearchScreen(
 ) {
     val context = LocalContext.current
     mainViewModel.onEvent(MainEvent.VisibleBottomNavigationChange(true))
-    mainViewModel.onEvent(MainEvent.IndexBottomNavigationChange(2))
+    mainViewModel.onEvent(MainEvent.IndexBottomNavigationChange(3))
 
 
     ComposableLifecycle { source, event ->

@@ -72,6 +72,7 @@ object AppSize {
     val size24 = 24.dp
     val size25 = 25.dp
     val size30 = 30.dp
+    val size32 = 32.dp
     val size35 = 35.dp
     val size40 = 40.dp
     val size46 = 46.dp

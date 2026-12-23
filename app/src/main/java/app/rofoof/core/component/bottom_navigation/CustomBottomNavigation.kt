@@ -39,6 +39,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import app.rofoof.R
 import app.rofoof.core.rout.AppScreen
+import app.rofoof.core.theme.backgroundColor
 import app.rofoof.features.main.MainViewModel
 
 @Composable
@@ -56,7 +57,7 @@ fun CustomBottomNavigation(
 
     Row(
         modifier = Modifier
-            .background(Color(0xFFFBFBFF))
+            .background(backgroundColor)
             .navigationBarsPadding()
             .fillMaxWidth()
             .padding(start = 16.dp, end = 16.dp, top = 0.dp, bottom = 16.dp),
@@ -72,7 +73,7 @@ fun CustomBottomNavigation(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(64.dp)
+                    .height(70.dp)
                     .padding(horizontal = 4.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceAround

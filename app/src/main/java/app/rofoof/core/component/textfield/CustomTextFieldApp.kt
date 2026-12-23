@@ -116,7 +116,7 @@ fun CustomTextFieldApp(
                                     color = colorSilver
                                 )
                                 .background(
-                                    color = Color.Transparent,
+                                    color = colorWhite,
                                     shape = RoundedCornerShape(AppCornerShape.corner12)
                                 )
                                 .height(height)
@@ -131,7 +131,7 @@ fun CustomTextFieldApp(
                                     color = MaterialTheme.colorScheme.error
                                 )
                                 .background(
-                                    color = Color.Transparent,
+                                    color = colorWhite,
                                     shape = RoundedCornerShape(AppCornerShape.corner12)
                                 )
                                 .height(height)
@@ -146,7 +146,7 @@ fun CustomTextFieldApp(
                                     color = colorSilver
                                 )
                                 .background(
-                                    color = Color.Transparent,
+                                    color = colorWhite,
                                     shape = RoundedCornerShape(AppCornerShape.corner12)
                                 )
                                 .height(height)
@@ -191,7 +191,7 @@ fun CustomTextFieldApp(
                             dialogRounded = 22,
                             isOnlyFlagShow = false,
                             modifier = Modifier
-                                .background(Color.Transparent)
+                                .background(colorWhite)
                         )
                     }
                     if (leadingIcon != null) {

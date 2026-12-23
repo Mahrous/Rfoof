@@ -34,6 +34,7 @@ object Constants {
 
     const val WEB_CLINT_ID: String = "307842729495-h14t5g1jaam7qkocai1bvl2qke27dn4c.apps.googleusercontent.com"
 
+    const val APP_LINK: String = "https://play.google.com/store/apps/details?id=app.rofoof"
 
 
 

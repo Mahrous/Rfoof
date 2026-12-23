@@ -31,6 +31,7 @@ sealed class AppScreen(val route: String) {
 
     //Profile
     object ProfileScreen : AppScreen(ConstantAppScreenName.PROFILE_SCREEN)
+    object PersonalInfoScreen : AppScreen(ConstantAppScreenName.PERSONAL_INFO_SCREEN)
 
 
     //refer
@@ -83,6 +84,7 @@ object ConstantAppScreenName {
     const val REGISTERED_SHOP_SCREEN = "registered_shop_screen"
     const val UPDATE_SHOP_SCREEN = "update_shop_screen"
     const val ADD_PROMOTION_SCREEN = "add_promotion_screen"
+    const val PERSONAL_INFO_SCREEN = "personal_info_screen"
 
 
 

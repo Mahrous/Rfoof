@@ -12,11 +12,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import android.graphics.BitmapFactory
 import android.util.Base64
+import android.util.Log
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.Dp
+import androidx.core.net.toUri
 import app.rofoof.core.app.AppPreferences
 import app.rofoof.core.app.Constants
 import app.rofoof.core.theme.AppCornerShape
@@ -206,3 +208,56 @@ fun Modifier.dashedBorder(
     )
 }
 
+fun changeLanguage(context: Context, appLang: String) {
+    AppPreferences.setLocale(appLang)
+    (context as Activity).recreate()
+}
+
+
+
+
+
+fun Context.rateApp() {
+//    val packageName = "com.mahrous.r_pay"
+    val packageName = "app.rofoof"
+
+    try {
+        val intent = Intent(
+            Intent.ACTION_VIEW,
+            "market://details?id=$packageName".toUri()
+        )
+        startActivity(intent)
+    } catch (e: Exception) {
+        Log.e("TAG", "rateApp: ${e.message}")
+        val intent = Intent(
+            Intent.ACTION_VIEW,
+            "https://play.google.com/store/apps/details?id=$packageName".toUri()
+        )
+        startActivity(intent)
+    }
+}
+
+
+fun splitPhoneNumber(phoneNumber: String): Pair<String, String> {
+    val countryCodes = listOf(
+        "+971", // UAE
+        "+966", // Saudi Arabia
+        "+965", // Kuwait
+        "+973", // Bahrain
+        "+974", // Qatar
+        "+968", // Oman
+        "+20",  // Egypt
+        "+962", // Jordan
+        "+961", // Lebanon
+        "+964", // Iraq
+        "+1",   // USA / Canada
+        "+44",  // UK
+    )
+
+    val countryCode = countryCodes
+        .sortedByDescending { it.length }
+        .firstOrNull { phoneNumber.startsWith(it) }
+        ?: return "" to phoneNumber
+
+    return countryCode to phoneNumber.removePrefix(countryCode)
+}

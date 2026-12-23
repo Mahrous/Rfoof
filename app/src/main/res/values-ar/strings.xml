@@ -47,5 +47,15 @@
     <string name="strCart">السلة</string>
     <string name="strNoNetwork">لا يوجد اتصال بالشبكة</string>
     <string name="strTryAgain">حاول مرة أخرى</string>
-    <string name="strStores">Stores</string>
+    <string name="strStores">المتاجر</string>
+    <string name="strLogout">تسجيل الخروج</string>
+    <string name="strLoginRequired">تسجيل الدخول مطلوب</string>
+    <string name="strLoginRequiredDescription">من فضلك سجل الدخول إلى حسابك للوصول إلى هذه الميزة والاستمتاع بالتجربة الكاملة.</string>
+    <string name="strLogin">تسجيل الدخول</string>
+    <string name="strLogoutConfirmation">هل أنت متأكد أنك تريد تسجيل الخروج؟</string>
+    <string name="strSelectAppLanguage">اختر لغة التطبيق</string>
+    <string name="strEnglish">الإنجليزية</string>
+    <string name="strArabic">العربية</string>
+    <string name="strSelected">تم الاختيار</string>
+
 </resources>

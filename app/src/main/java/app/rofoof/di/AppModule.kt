@@ -6,10 +6,10 @@ import app.rofoof.features.auth.data.data_source.AuthRemoteDataSource
 import app.rofoof.features.auth.data.data_source.AuthRemoteDataSourceImpl
 import app.rofoof.features.auth.data.repository.AuthRepositoryImpl
 import app.rofoof.features.auth.domain.repository.AuthRepository
-import app.rofoof.features.stores.data.data_source.CategoriesRemoteDataSource
-import app.rofoof.features.stores.data.data_source.CategoriesRemoteDataSourceImpl
-import app.rofoof.features.stores.data.repository.CategoriesRepositoryImpl
-import app.rofoof.features.stores.domain.repository.CategoriesRepository
+import app.rofoof.features.stores.data.data_source.StoresRemoteDataSource
+import app.rofoof.features.stores.data.data_source.StoresRemoteDataSourceImpl
+import app.rofoof.features.stores.data.repository.StoresRepositoryImpl
+import app.rofoof.features.stores.domain.repository.StoresRepository
 import app.rofoof.features.home.data.data_source.HomeRemoteDataSource
 import app.rofoof.features.home.data.data_source.HomeRemoteDataSourceImpl
 import app.rofoof.features.home.data.repository.HomeRepositoryImpl
@@ -84,22 +84,22 @@ object HomeModule {
 
 @Module
 @InstallIn(SingletonComponent::class)
-object CategoriesModule {
+object StoresModule {
     @Singleton
     @Provides
-    fun providesCategoriesRemoteDataSource(
+    fun providesStoresRemoteDataSource(
         api: RfoofApi,
-    ): CategoriesRemoteDataSource {
-        return CategoriesRemoteDataSourceImpl(api)
+    ): StoresRemoteDataSource {
+        return StoresRemoteDataSourceImpl(api)
     }
 
     @Singleton
     @Provides
-    fun providesCategoriesRepository(
-        categoriesRemoteDataSource: CategoriesRemoteDataSource,
+    fun providesStoresRepository(
+        storesRemoteDataSource: StoresRemoteDataSource,
         checkInternet: CheckInternet
-    ): CategoriesRepository {
-        return CategoriesRepositoryImpl(categoriesRemoteDataSource, checkInternet)
+    ): StoresRepository {
+        return StoresRepositoryImpl(storesRemoteDataSource, checkInternet)
     }
 
 

@@ -10,6 +10,9 @@ val colorSecondary = Color(0xFF5C00BF) // Golden - Yellow
 val colorSecondaryBold = Color(0xFFFF9947) // GoldenBold - YellowBold
 val RfoofDarkGray = Color(0xD3535353)
 val colorMainGray = Color(0xFF77707D)
+val backgroundColor = Color(0xFFF8F7FF)
+val colorOnBoardingBackground = Color(0xFFE8D4FB)
+val colorDivider = Color(0xFFF0F0F0)
 
 
 //TextColors
