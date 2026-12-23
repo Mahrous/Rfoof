@@ -1,21 +1,22 @@
 package app.rofoof.features.profile.data.response
 
-import kotlinx.serialization.SerialName
+import com.google.gson.annotations.SerializedName
 import kotlinx.serialization.Serializable
 
 @Serializable
 data class AboutResponseDto(
-    val content: String,
-    @SerialName("content_en")
-    val contentEn: String,
-    @SerialName("content_ar")
-    val contentAr: String,
-    @SerialName("version_label")
-    val versionLabel: String,
-    @SerialName("build_info")
-    val buildInfo: String,
-    @SerialName("copyright_text")
-    val copyrightText: String,
-    @SerialName("updated_at")
-    val updatedAt: String,
+    @SerializedName("content")
+    val content: String?,
+    @SerializedName("content_en")
+    val contentEn: String?,
+    @SerializedName("content_ar")
+    val contentAr: String?,
+    @SerializedName("version_label")
+    val versionLabel: String?,
+    @SerializedName("build_info")
+    val buildInfo: String?,
+    @SerializedName("copyright_text")
+    val copyrightText: String?,
+    @SerializedName("updated_at")
+    val updatedAt: String?,
 )

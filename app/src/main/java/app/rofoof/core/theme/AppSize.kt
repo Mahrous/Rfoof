@@ -97,6 +97,7 @@ object AppSize {
     val size140 = 140.dp
     val size145 = 145.dp
     val size150 = 150.dp
+    val size160 = 160.dp
     val size175 = 175.dp
     val size200 = 200.dp
     val size250 = 250.dp

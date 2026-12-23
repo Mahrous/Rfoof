@@ -17,11 +17,12 @@ import app.rofoof.features.stores.presentation.stores.view.StoresScreen
 import app.rofoof.features.home.presentation.view.HomeScreen
 import app.rofoof.features.main.MainViewModel
 import app.rofoof.features.notification.presentation.view.NotificationScreen
-import app.rofoof.features.profile.presentation.about.AboutScreen
+import app.rofoof.features.profile.presentation.about.view.AboutScreen
 import app.rofoof.features.profile.presentation.personal_info.view.PersonalInfoScreen
 import app.rofoof.features.profile.presentation.profile.view.ProfileScreen
 import app.rofoof.features.profile.presentation.recently_viewed.view.RecentlyViewedScreen
 import app.rofoof.features.profile.presentation.support.SupportScreen
+import app.rofoof.features.profile.presentation.terms.view.TermsScreen
 import app.rofoof.features.search.presentation.view.SearchScreen
 import app.rofoof.features.stores.presentation.add_shop.view.AddShopScreen
 import app.rofoof.features.stores.presentation.registered_shops.view.RegisteredShopsScreen
@@ -111,6 +112,14 @@ fun NavigationGraph(
                 mainViewModel = mainViewModel,
                 snackbarHostState = snackbarHostState,
                 coroutineScope = coroutineScope
+            )
+        }
+        composable(route = AppScreen.TermsScreen.route) {
+            TermsScreen(
+                navController = navHostController,
+                paddingValues = paddingValues,
+                mainViewModel = mainViewModel,
+
             )
         }
         composable(route = AppScreen.SupportScreen.route) {

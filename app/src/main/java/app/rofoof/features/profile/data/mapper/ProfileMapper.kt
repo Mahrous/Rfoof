@@ -12,13 +12,13 @@ import app.rofoof.features.stores.data.mapper.mapFromModel4
 
 
 fun AboutResponseDto.mapFromModel() = About(
-    content = this.content,
-    contentEn = this.contentEn,
-    contentAr = this.contentAr,
-    versionLabel = this.versionLabel,
-    buildInfo = this.buildInfo,
-    copyrightText = this.copyrightText,
-    updatedAt = this.updatedAt,
+    content = this.content ?: "",
+    contentEn = this.contentEn ?: "",
+    contentAr = this.contentAr ?: "",
+    versionLabel = this.versionLabel ?: "",
+    buildInfo = this.buildInfo ?: "",
+    copyrightText = this.copyrightText ?: "",
+    updatedAt = this.updatedAt ?: "",
 )
 
 fun About.mapFromDomain() = AboutResponseDto(
