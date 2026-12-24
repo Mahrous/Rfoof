@@ -18,7 +18,7 @@ import androidx.compose.ui.unit.sp
 fun SectionHeader(
     title: String,
     isViewAll: Boolean = true,
-    onViewAllClicked: () -> Unit) {
+    onViewAllClicked: () -> Unit = {}) {
     Row(
         modifier = Modifier
             .fillMaxWidth()

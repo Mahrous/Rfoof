@@ -2,13 +2,16 @@ package app.rofoof.core.rout
 
 
 import android.os.Build
+import android.util.Log
 import androidx.annotation.RequiresApi
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.navigation.NavHostController
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.navArgument
 import app.rofoof.features.auth.presentation.complete_info.view.CompleteInfoScreen
 import app.rofoof.features.auth.presentation.on_boarding.view.OnBoardingScreen
 import app.rofoof.features.auth.presentation.splash.view.SplashScreen
@@ -120,7 +123,7 @@ fun NavigationGraph(
                 paddingValues = paddingValues,
                 mainViewModel = mainViewModel,
 
-            )
+                )
         }
         composable(route = AppScreen.SupportScreen.route) {
             SupportScreen(
@@ -151,9 +154,6 @@ fun NavigationGraph(
         }
 
 
-
-
-
         //Stores
         composable(route = AppScreen.StoresScreen.route) {
             StoresScreen(
@@ -164,6 +164,27 @@ fun NavigationGraph(
                 coroutineScope = coroutineScope
             )
         }
+
+        composable(
+            route = AppScreen.StoreDetailsScreen.route + "/{id}",
+            arguments = listOf(
+                navArgument(name = "id") {
+                    type = NavType.StringType
+                })
+        ) {
+
+            Log.e("TAG", "NavigationGraph:${it.arguments?.getString("id") ?: "0"}")
+            StoreDetailsScreen(
+                navController = navHostController,
+                paddingValues = paddingValues,
+                mainViewModel = mainViewModel,
+                snackbarHostState = snackbarHostState,
+                coroutineScope = coroutineScope,
+                storeID = it.arguments?.getString("id") ?: "0"
+            )
+        }
+
+
 
 
         composable(route = AppScreen.RegisteredShopScreen.route) {
@@ -189,15 +210,7 @@ fun NavigationGraph(
         }
 
 
-        composable(route = AppScreen.StoreDetailsScreen.route) {
-            StoreDetailsScreen(
-                navController = navHostController,
-                paddingValues = paddingValues,
-                mainViewModel = mainViewModel,
-                snackbarHostState = snackbarHostState,
-                coroutineScope = coroutineScope
-            )
-        }
+
 
 
         //Search
@@ -222,9 +235,6 @@ fun NavigationGraph(
                 coroutineScope = coroutineScope
             )
         }
-
-
-
 
 
     }

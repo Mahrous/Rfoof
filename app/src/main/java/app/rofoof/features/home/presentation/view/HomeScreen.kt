@@ -182,36 +182,37 @@ private fun Content(
                             is HomeSection.TopStores -> {
                                 SectionHeader(
                                     title = section.title, onViewAllClicked = {
-//                                    onEvent(HomeEvent.ViewAllTopStores)
+                                        navController.navigate(AppScreen.StoresScreen.route)
                                     })
 
                                 StoresSection(
                                     stores = section.data, onStoreClicked = {
-//                                    onEvent(HomeEvent.TopStoreClicked(it.id))
+                                        navController.navigate(AppScreen.StoreDetailsScreen.route + "/${it.id}")
                                     })
                             }
 
                             is HomeSection.Recommended -> {
                                 SectionHeader(
                                     title = section.title, onViewAllClicked = {
-//                                    onEvent(HomeEvent.ViewAllTopStores)
+                                        navController.navigate(AppScreen.StoresScreen.route)
                                     })
 
                                 RecommendedStoresSection(
                                     stores = section.data, onStoreClicked = {
-//                                    onEvent(HomeEvent.TopStoreClicked(it.id))
+                                        navController.navigate(AppScreen.StoreDetailsScreen.route + "/${it.id}")
+                                        navController.navigate(AppScreen.StoreDetailsScreen.route + "/${it.id}")
                                     })
                             }
 
                             is HomeSection.RecentlyAdded -> {
                                 SectionHeader(
                                     title = section.title, onViewAllClicked = {
-//                                    onEvent(HomeEvent.ViewAllTopStores)
+                                        navController.navigate(AppScreen.StoresScreen.route)
                                     })
 
                                 StoresSection(
                                     stores = section.data, onStoreClicked = {
-//                                    onEvent(HomeEvent.TopStoreClicked(it.id))
+                                        navController.navigate(AppScreen.StoreDetailsScreen.route + "/${it.id}")
                                     })
                             }
 
@@ -230,9 +231,7 @@ private fun Content(
 
                             is HomeSection.GreatOffers -> {
                                 SectionHeader(
-                                    title = section.title, isViewAll = false, onViewAllClicked = {
-//                                    onEvent(HomeEvent.ViewAllOffers)
-                                    })
+                                    title = section.title, isViewAll = false)
 
                                 OffersSection(
                                     offers = section.data, onOfferClicked = {

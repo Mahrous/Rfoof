@@ -29,6 +29,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import app.rofoof.R
 import app.rofoof.core.common.DataState
 import app.rofoof.core.component.appbar.MainAppBar
+import app.rofoof.core.rout.AppScreen
 import app.rofoof.core.theme.AppMargin
 import app.rofoof.core.theme.backgroundColor
 import app.rofoof.features.stores.presentation.stores.component.StoreListItem
@@ -136,7 +137,7 @@ private fun Content(
                         store = store,
                         isLastItem = index == getStoresState.data.results.size - 1,
                         onClick = {
-
+                            navController.navigate(AppScreen.StoreDetailsScreen.route + "/${store.id}")
                         }
                     )
                 }
