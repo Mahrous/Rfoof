@@ -90,5 +90,6 @@
     <string name="strThisWillPermanentlyDeleteYourAccount">This will permanently delete your account.</string>
     <string name="strDelete">Delete</string>
     <string name="strFilter">Filter</string>
+    <string name="strCategories">Categories</string>
 
 </resources>

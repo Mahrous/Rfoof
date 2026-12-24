@@ -6,6 +6,7 @@ import app.rofoof.features.auth.data.request.RefreshRequestDto
 import app.rofoof.features.profile.data.request.UpdateProfileRequestDto
 import app.rofoof.features.auth.data.response.LoginResponseDto
 import app.rofoof.features.auth.data.response.RefreshResponseDto
+import app.rofoof.features.categories.data.response.CategoriesResponseDto
 import app.rofoof.features.home.data.response.HomeSectionDto
 import app.rofoof.features.notification.data.request.RegisterDeviceRequestDto
 import app.rofoof.features.notification.data.response.NotificationsResponseDto
@@ -17,7 +18,6 @@ import app.rofoof.features.profile.data.response.UpdateProfileResponseDto
 import app.rofoof.features.search.data.response.SearchResponseDto
 import app.rofoof.features.stores.data.response.StoreDto
 import app.rofoof.features.stores.data.response.StoresResponseDto
-import app.rofoof.features.stores.domain.model.Category
 
 import retrofit2.http.*
 
@@ -129,12 +129,6 @@ interface RfoofApi {
         @Query("has_deals") isOffers: Boolean? = null
     ): ResponseDto<StoresResponseDto>
 
-    @GET("categories/{id}/stores/")
-    suspend fun getStoresWithCategory(
-        @Header("Authorization") token: String,
-        @Path("id") id: String
-    ): ResponseDto<StoresResponseDto>
-
     @GET("stores/{id}/")
     suspend fun getStoreDetails(
         @Header("Authorization") token: String,
@@ -149,10 +143,20 @@ interface RfoofApi {
 
 
 
-
+    @GET("categories/{id}/stores/")
+    suspend fun getStoresWithCategory(
+        @Header("Authorization") token: String,
+        @Path("id") id: String
+    ): ResponseDto<StoresResponseDto>
 
     @GET("categories/")
-    suspend fun getCategories(): ResponseDto<List<Category>>
+    suspend fun getCategories(): ResponseDto<CategoriesResponseDto>
+
+
+
+
+
+
 
   //Search
     @GET("search/")

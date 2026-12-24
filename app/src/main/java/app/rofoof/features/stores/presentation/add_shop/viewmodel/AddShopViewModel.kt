@@ -6,30 +6,30 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import app.rofoof.features.stores.domain.model.Category
+import app.rofoof.features.categories.domain.model.Category
 
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
-class CategoriesViewModel @Inject constructor(
+class AddShopViewModel @Inject constructor(
 
 
     ) : ViewModel() {
 
 
-    var formState by mutableStateOf(CategoriesState())
+    var formState by mutableStateOf(AddShopState())
 
 
 
 
-    fun onEvent(event: CategoriesEvent) {
+    fun onEvent(event: AddShopEvent) {
         viewModelScope.launch {
             when (event) {
 
 
-                is CategoriesEvent.ChangeDummy -> {
+                is AddShopEvent.ChangeDummy -> {
                     formState = formState.copy(dummy = event.dummy)
                 }
 
@@ -43,13 +43,13 @@ class CategoriesViewModel @Inject constructor(
 
 }
 
-sealed class CategoriesEvent {
+sealed class AddShopEvent {
 
-    data class ChangeDummy(val dummy: String) : CategoriesEvent()
+    data class ChangeDummy(val dummy: String) : AddShopEvent()
 
 }
 
-data class CategoriesState(
+data class AddShopState(
     val dummy: String = "Mahrous",
     val categories: List<Category> = listOf(
         Category(id = 1, name = "all" , isSelected = true ),

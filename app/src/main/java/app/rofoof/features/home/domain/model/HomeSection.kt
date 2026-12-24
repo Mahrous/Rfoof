@@ -1,7 +1,7 @@
 package app.rofoof.features.home.domain.model
 
 import app.rofoof.features.search.domain.model.Event
-import app.rofoof.features.stores.domain.model.Category
+import app.rofoof.features.categories.domain.model.Category
 import app.rofoof.features.stores.domain.model.Store
 
 sealed interface HomeSection {

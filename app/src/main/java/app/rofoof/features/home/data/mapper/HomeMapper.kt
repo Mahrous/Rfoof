@@ -14,9 +14,9 @@ import app.rofoof.features.stores.data.mapper.mapFromDomain
 import app.rofoof.features.stores.data.mapper.mapFromDomain3
 import app.rofoof.features.stores.data.mapper.mapFromModel
 import app.rofoof.features.stores.data.mapper.mapFromModel3
-import app.rofoof.features.stores.data.response.CategoryDto
+import app.rofoof.features.categories.data.response.CategoryDto
 import app.rofoof.features.stores.data.response.StoreDto
-import app.rofoof.features.stores.domain.model.Category
+import app.rofoof.features.categories.domain.model.Category
 import app.rofoof.features.stores.domain.model.Store
 import com.google.gson.Gson
 import com.google.gson.JsonElement

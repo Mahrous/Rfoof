@@ -6,6 +6,10 @@ import app.rofoof.features.auth.data.data_source.AuthRemoteDataSource
 import app.rofoof.features.auth.data.data_source.AuthRemoteDataSourceImpl
 import app.rofoof.features.auth.data.repository.AuthRepositoryImpl
 import app.rofoof.features.auth.domain.repository.AuthRepository
+import app.rofoof.features.categories.data.data_source.CategoryRemoteDataSource
+import app.rofoof.features.categories.data.data_source.CategoryRemoteDataSourceImpl
+import app.rofoof.features.categories.data.repository.CategoryRepositoryImpl
+import app.rofoof.features.categories.domain.repository.CategoryRepository
 import app.rofoof.features.stores.data.data_source.StoresRemoteDataSource
 import app.rofoof.features.stores.data.data_source.StoresRemoteDataSourceImpl
 import app.rofoof.features.stores.data.repository.StoresRepositoryImpl
@@ -195,6 +199,30 @@ object NotificationShopModule {
         checkInternet: CheckInternet
     ): NotificationRepository {
         return NotificationRepositoryImpl(notificationRemoteDataSource, checkInternet)
+    }
+
+}
+
+
+@Module
+@InstallIn(SingletonComponent::class)
+object CategoryModule {
+    @Singleton
+    @Provides
+    fun providesCategoryRemoteDataSource(
+        api: RfoofApi,
+    ): CategoryRemoteDataSource
+    {
+        return CategoryRemoteDataSourceImpl(api)
+    }
+
+    @Singleton
+    @Provides
+    fun providesCategoryRepository(
+        categoryRemoteDataSource: CategoryRemoteDataSource,
+        checkInternet: CheckInternet
+    ): CategoryRepository {
+        return CategoryRepositoryImpl(categoryRemoteDataSource, checkInternet)
     }
 
 

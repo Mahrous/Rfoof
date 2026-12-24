@@ -1,4 +1,4 @@
-package app.rofoof.features.stores.domain.model
+package app.rofoof.features.categories.domain.model
 
 data class Category(
     val id: Int,

@@ -1,13 +1,13 @@
 package app.rofoof.features.stores.data.mapper
 
+import app.rofoof.features.categories.data.mapper.mapFromDomain2
+import app.rofoof.features.categories.data.mapper.mapFromModel2
 import app.rofoof.features.stores.data.request.StoresFilterRequestDto
 import app.rofoof.features.stores.data.response.BranchDto
-import app.rofoof.features.stores.data.response.CategoryDto
 import app.rofoof.features.stores.data.response.PaymentMethodDto
 import app.rofoof.features.stores.data.response.StoreDto
 import app.rofoof.features.stores.data.response.StoresResponseDto
 import app.rofoof.features.stores.domain.model.Branch
-import app.rofoof.features.stores.domain.model.Category
 import app.rofoof.features.stores.domain.model.PaymentMethod
 import app.rofoof.features.stores.domain.model.Store
 import app.rofoof.features.stores.domain.model.Stores
@@ -34,22 +34,6 @@ fun Branch.mapFromDomain() = BranchDto(
 )
 
 
-//Category
-fun CategoryDto.mapFromModel2() = Category(
-    id = this.id,
-    name = this.name,
-    nameEn = this.nameEn,
-    nameAr = this.nameAr,
-    icon = this.icon,
-)
-
-fun Category.mapFromDomain2() = CategoryDto(
-    id = this.id,
-    name = this.name,
-    nameEn = this.nameEn ?: "",
-    nameAr = this.nameAr ?: "",
-    icon = this.icon ?: "",
-)
 
 
 //Payment

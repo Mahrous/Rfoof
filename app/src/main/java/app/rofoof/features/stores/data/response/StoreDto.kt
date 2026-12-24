@@ -1,5 +1,6 @@
 package app.rofoof.features.stores.data.response
 
+import app.rofoof.features.categories.data.response.CategoryDto
 import com.google.gson.annotations.SerializedName
 
 data class StoreDto(

@@ -1,17 +1,17 @@
-package app.rofoof.features.stores.domain.usecase
+package app.rofoof.features.categories.domain.usecase
 
 import app.rofoof.core.common.DataState
 import app.rofoof.core.generic.usecase.BaseUseCase
+import app.rofoof.features.categories.domain.repository.CategoryRepository
 import app.rofoof.features.stores.domain.model.Stores
-import app.rofoof.features.stores.domain.repository.StoresRepository
 import kotlinx.coroutines.flow.Flow
 import javax.inject.Inject
 
 class GetStoresByCategoryUseCase @Inject constructor(
-    private val storesRepository: StoresRepository
+    private val categoryRepository: CategoryRepository
 ) : BaseUseCase<String, Flow<DataState<Stores>>> {
 
     override suspend fun execute(input: String): Flow<DataState<Stores>> {
-        return storesRepository.getStoresWithCategory(input)
+        return categoryRepository.getStoresWithCategory(input)
     }
 }

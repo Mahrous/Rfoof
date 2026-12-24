@@ -16,6 +16,7 @@ import app.rofoof.features.auth.presentation.complete_info.view.CompleteInfoScre
 import app.rofoof.features.auth.presentation.on_boarding.view.OnBoardingScreen
 import app.rofoof.features.auth.presentation.splash.view.SplashScreen
 import app.rofoof.features.auth.presentation.verification.view.VerificationScreen
+import app.rofoof.features.categories.presentation.category.view.CategoryScreen
 import app.rofoof.features.stores.presentation.stores.view.StoresScreen
 import app.rofoof.features.home.presentation.view.HomeScreen
 import app.rofoof.features.main.MainViewModel
@@ -228,6 +229,17 @@ fun NavigationGraph(
         //Home
         composable(route = AppScreen.HomeScreen.route) {
             HomeScreen(
+                navController = navHostController,
+                paddingValues = paddingValues,
+                mainViewModel = mainViewModel,
+                snackbarHostState = snackbarHostState,
+                coroutineScope = coroutineScope
+            )
+        }
+
+        //Cat
+        composable(route = AppScreen.CategoriesScreen.route) {
+            CategoryScreen(
                 navController = navHostController,
                 paddingValues = paddingValues,
                 mainViewModel = mainViewModel,

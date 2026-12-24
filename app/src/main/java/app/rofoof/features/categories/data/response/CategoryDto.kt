@@ -1,4 +1,4 @@
-package app.rofoof.features.stores.data.response
+package app.rofoof.features.categories.data.response
 
 import com.google.gson.annotations.SerializedName
 

@@ -9,7 +9,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import app.rofoof.core.common.DataState
 
-import app.rofoof.features.stores.domain.model.Category
+import app.rofoof.features.categories.domain.model.Category
 import app.rofoof.features.stores.domain.model.Stores
 import app.rofoof.features.stores.domain.model.StoresFilter
 import app.rofoof.features.stores.domain.usecase.GetStoresUseCase
@@ -17,7 +17,6 @@ import app.rofoof.features.stores.domain.usecase.GetStoresUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
 import javax.inject.Inject
-import kotlin.Boolean
 
 @HiltViewModel
 class CategoriesViewModel @Inject constructor(

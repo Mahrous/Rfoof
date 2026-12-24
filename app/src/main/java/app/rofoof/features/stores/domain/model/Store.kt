@@ -1,5 +1,7 @@
 package app.rofoof.features.stores.domain.model
 
+import app.rofoof.features.categories.domain.model.Category
+
 data class Store(
     val id: Int,
     val name: String? = null,

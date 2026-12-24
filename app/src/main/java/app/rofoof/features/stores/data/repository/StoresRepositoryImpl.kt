@@ -67,42 +67,6 @@ class StoresRepositoryImpl @Inject constructor(
 
         }
 
-    override suspend fun getStoresWithCategory(
-        id: String
-    ): Flow<DataState<Stores>> =
-        flow{
-
-            emit(DataState.Loading)
-            if (checkInternet.isCheck()) {
-                try {
-                    val response = storesRemoteDataSource.getStoresWithCategory(
-                        id = id,
-                        token = AppPreferences.getAccessToken()
-                    )
-                    if (response.code == Constants.SUCCESS) {
-                        emit(DataState.Success(response.data!!.mapFromModel5()))
-                        Log.e("TAG", "login:response.data ${response.data}", )
-
-                    } else {
-                        emit(DataState.Failure(message = response.message))
-                        Log.e("TAG", "login: response ${response.message}")
-                    }
-                } catch (exception: HttpException) {
-
-                    val errorBody = exception.response()?.errorBody()
-                    if (errorBody != null) {
-                        val errorMessage =   JSONObject(errorBody.string())
-                            .optString("message", "Unknown error")
-
-                        emit(DataState.Failure(message = errorMessage))
-                    } else {
-                        emit(DataState.Failure(uiText = handleError(ConstantsErrorHandler.EXCEPTION_MESSAGE)))
-                    }
-                }
-            } else {
-                emit(DataState.Failure(uiText = handleError(ConstantsErrorHandler.EXCEPTION_MESSAGE)))
-            }
-        }
 
     override suspend fun getStoreDetails(
         id: String

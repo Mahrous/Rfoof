@@ -168,7 +168,7 @@ private fun Content(
                             is HomeSection.Categories -> {
                                 SectionHeader(
                                     title = section.title, onViewAllClicked = {
-//                                    onEvent(HomeEvent.ViewAllCategories)
+                                        navController.navigate(AppScreen.CategoriesScreen.route)
                                     })
 
                                 CategoriesSection(

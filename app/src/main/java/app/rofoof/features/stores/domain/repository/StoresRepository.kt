@@ -10,7 +10,6 @@ import kotlinx.coroutines.flow.Flow
 interface StoresRepository {
 
     suspend fun getStores(model: StoresFilter): Flow<DataState<Stores>>
-    suspend fun getStoresWithCategory( id: String): Flow<DataState<Stores>>
     suspend fun getStoreDetails(id: String): Flow<DataState<Store>>
     suspend fun getRegisteredStores(): Flow<DataState<List<Store>>>
 
