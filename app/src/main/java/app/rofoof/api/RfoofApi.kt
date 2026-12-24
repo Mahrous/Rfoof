@@ -6,6 +6,7 @@ import app.rofoof.features.auth.data.request.RefreshRequestDto
 import app.rofoof.features.profile.data.request.UpdateProfileRequestDto
 import app.rofoof.features.auth.data.response.LoginResponseDto
 import app.rofoof.features.auth.data.response.RefreshResponseDto
+import app.rofoof.features.home.data.response.HomeSectionDto
 import app.rofoof.features.notification.data.request.RegisterDeviceRequestDto
 import app.rofoof.features.notification.data.response.NotificationsResponseDto
 import app.rofoof.features.profile.data.response.AboutResponseDto
@@ -160,7 +161,10 @@ interface RfoofApi {
     ): ResponseDto<SearchResponseDto>
 
 
-
+    @GET("home/")
+    suspend fun getHome(
+        @Header("Authorization") token: String,
+    ): ResponseDto<List<HomeSectionDto>>
 
 
 

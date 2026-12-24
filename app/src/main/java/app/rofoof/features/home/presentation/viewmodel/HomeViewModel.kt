@@ -9,33 +9,36 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import app.rofoof.core.app.AppPreferences
 import app.rofoof.core.common.DataState
-import app.rofoof.features.home.domain.usecase.UpdateFCMTokenUseCase
+import app.rofoof.features.home.domain.model.HomeSection
+import app.rofoof.features.home.domain.usecase.GetHomeUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
 class HomeViewModel @Inject constructor(
-    private val updateFCMTokenUseCase: UpdateFCMTokenUseCase,
+    private val getHomeUseCase: GetHomeUseCase,
 
     ) : ViewModel() {
 
 
     var formState by mutableStateOf(HomeState())
-    private val _updateFCMTokenState = mutableStateOf<DataState<Unit>>(DataState.Init)
-    val updateFCMTokenState: State<DataState<Unit>> = _updateFCMTokenState
+    private val _getHomeState = mutableStateOf<DataState<List<HomeSection>>>(DataState.Init)
+    val getHomeState: State<DataState<List<HomeSection>>> = _getHomeState
 
     var capturedImageUri by
     mutableStateOf<Uri>(Uri.EMPTY)
 
+    init {
+        onEvent(HomeEvent.GetHome)
+    }
 
     fun onEvent(event: HomeEvent) {
         viewModelScope.launch {
             when (event) {
 
-                is HomeEvent.UpdateFCMToken -> {
-
-                    updateFCMToken()
+                is HomeEvent.GetHome -> {
+                    getHome()
                 }
 
 
@@ -43,10 +46,10 @@ class HomeViewModel @Inject constructor(
         }
     }
 
-    private suspend fun updateFCMToken() {
+    private suspend fun getHome() {
 
-        updateFCMTokenUseCase.execute(Unit).collect {
-            _updateFCMTokenState.value = it
+        getHomeUseCase.execute(Unit).collect {
+            _getHomeState.value = it
 
         }
     }
@@ -56,7 +59,7 @@ class HomeViewModel @Inject constructor(
 
 sealed class HomeEvent {
 
-    object UpdateFCMToken : HomeEvent()
+    object GetHome : HomeEvent()
 
 }
 

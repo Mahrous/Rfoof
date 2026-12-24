@@ -69,10 +69,10 @@ fun ErrorScreen(
 
 @Composable
 fun EmptyData(
-    modifier: Modifier,
-    painter: Painter,
-    text: String,
-    text2: String
+    modifier: Modifier = Modifier,
+    painter: Painter = painterResource(id = R.drawable.empty_data),
+    text: String = stringResource(id = R.string.strNoData),
+    text2: String = ""
 ) {
     Column(
         modifier = modifier,

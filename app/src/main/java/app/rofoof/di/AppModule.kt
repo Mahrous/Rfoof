@@ -12,6 +12,7 @@ import app.rofoof.features.stores.data.repository.StoresRepositoryImpl
 import app.rofoof.features.stores.domain.repository.StoresRepository
 import app.rofoof.features.home.data.data_source.HomeRemoteDataSource
 import app.rofoof.features.home.data.data_source.HomeRemoteDataSourceImpl
+import app.rofoof.features.home.data.mapper.HomeMapper
 import app.rofoof.features.home.data.repository.HomeRepositoryImpl
 import app.rofoof.features.home.domain.repository.HomeRepository
 import app.rofoof.features.notification.data.data_source.NotificationRemoteDataSource
@@ -26,6 +27,7 @@ import app.rofoof.features.search.data.data_source.SearchRemoteDataSource
 import app.rofoof.features.search.data.data_source.SearchRemoteDataSourceImpl
 import app.rofoof.features.search.data.repository.SearchRepositoryImpl
 import app.rofoof.features.search.domain.repository.SearchRepository
+import com.google.gson.Gson
 
 import dagger.Module
 import dagger.Provides
@@ -76,11 +78,21 @@ object HomeModule {
     @Provides
     fun providesHomeRepository(
         homeRemoteDataSource: HomeRemoteDataSource,
-        checkInternet: CheckInternet
+        checkInternet: CheckInternet,
+        homeMapper: HomeMapper
     ): HomeRepository {
-        return HomeRepositoryImpl(homeRemoteDataSource, checkInternet)
+        return HomeRepositoryImpl(
+            homeRemoteDataSource,
+            checkInternet,
+            homeMapper
+        )
     }
 
+    @Singleton
+    @Provides
+    fun providesGson(): Gson {
+        return Gson()
+    }
 
 }
 
@@ -187,6 +199,4 @@ object NotificationShopModule {
 
 
 }
-
-
 
