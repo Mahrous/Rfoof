@@ -180,7 +180,10 @@ fun CreateStoreRequestDto.mapFromModel7() = CreateStoreRequest(
     descriptionEn = descriptionEn,
     descriptionAr = descriptionAr,
     nameAr = nameAr,
-    whatsappLink = whatsappLink
+    whatsappLink = whatsappLink,
+    logo = logo,
+    cover = cover,
+    id = id,
 )
 
 fun CreateStoreRequest.mapFromDomain7() = CreateStoreRequestDto(
@@ -196,5 +199,8 @@ fun CreateStoreRequest.mapFromDomain7() = CreateStoreRequestDto(
     descriptionEn = descriptionEn,
     descriptionAr = descriptionAr,
     nameAr = nameAr,
-    whatsappLink = whatsappLink
+    whatsappLink = whatsappLink,
+    logo = logo,
+    cover = cover,
+    id = id,
 )

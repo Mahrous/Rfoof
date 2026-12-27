@@ -105,6 +105,17 @@
     <string name="strType">Type</string>
     <string name="strRequiredField">You should shoose one</string>
     <string name="strSelect">Select</string>
+    <string name="strShopLogo">Shop Logo</string>
+    <string name="strCover">Cover</string>
+    <string name="strUploadImage">Upload Image</string>
+    <string name="strOnlineAndInStore"><![CDATA[Online & In Store]]></string>
+    <string name="strShareShop">Share Shop profile</string>
+    <string name="strVisitors">Visitors</string>
+    <string name="strConversionRate">Conversion Rate</string>
+    <string name="strAddedProducts">Added Products</string>
+    <string name="strPromotion">Promotion</string>
+    <string name="strBranches">Branches</string>
+    <string name="strUpdateInfo">Update Info</string>
 
 
 </resources>

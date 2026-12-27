@@ -1,20 +1,15 @@
-package app.rofoof.features.stores.presentation.add_shop.view
+package app.rofoof.features.stores.presentation.add_update_shop.view
 
-import android.util.Log
-import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Checkbox
-import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.Lifecycle
@@ -26,44 +21,42 @@ import kotlinx.coroutines.CoroutineScope
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import app.rofoof.core.component.appbar.MainAppBar
 import app.rofoof.core.theme.AppMargin
-import app.rofoof.features.stores.presentation.add_shop.viewmodel.AddShopViewModel
+import app.rofoof.features.stores.presentation.add_update_shop.viewmodel.AddUpdateShopViewModel
 import app.rofoof.R
 import app.rofoof.core.common.DataState
+import app.rofoof.core.common.FileUtil
 import app.rofoof.core.component.buttons.CustomRectangleButtonWithText
+import app.rofoof.core.component.image.UploadImage
 import app.rofoof.core.component.textfield.CustomTextFieldWithTitle
+import app.rofoof.core.rout.AppScreen
+import app.rofoof.core.theme.AppCornerShape
 import app.rofoof.core.theme.AppSize
 import app.rofoof.core.theme.AppText
 import app.rofoof.core.theme.backgroundColor
-import app.rofoof.core.theme.colorPrimary
-import app.rofoof.core.theme.colorRed
-import app.rofoof.features.auth.presentation.complete_info.viewmodel.CompleteInfoEvent
-import app.rofoof.features.stores.presentation.add_shop.component.CategorySelectionDialog
-import app.rofoof.features.stores.presentation.add_shop.component.StoreType
-import app.rofoof.features.stores.presentation.add_shop.viewmodel.AddShopEvent
-import app.rofoof.features.stores.presentation.add_shop.viewmodel.AddShopState
+import app.rofoof.core.theme.colorWhite
+import app.rofoof.features.stores.presentation.add_update_shop.component.CategorySelectionDialog
+import app.rofoof.features.stores.presentation.add_update_shop.component.StoreType
+import app.rofoof.features.stores.presentation.add_update_shop.viewmodel.AddShopEvent
 
 @Composable
-fun AddShopScreen(
+fun AddAndUpdateShopScreen(
     navController: NavController,
     mainViewModel: MainViewModel,
     paddingValues: PaddingValues,
     snackbarHostState: SnackbarHostState,
     coroutineScope: CoroutineScope,
-    viewModel: AddShopViewModel = hiltViewModel()
+    shopID: String,
+    viewModel: AddUpdateShopViewModel = hiltViewModel()
 
 ) {
     val context = LocalContext.current
@@ -84,6 +77,8 @@ fun AddShopScreen(
         )
     }
 
+
+
     LaunchedEffect(createShopState) {
         if (createShopState is DataState.Success) {
             navController.popBackStack()
@@ -93,7 +88,7 @@ fun AddShopScreen(
     ComposableLifecycle { _, event ->
         when (event) {
             Lifecycle.Event.ON_CREATE -> {
-
+                viewModel.onEvent(AddShopEvent.SetShopID(shopID))
             }
 
 
@@ -106,6 +101,7 @@ fun AddShopScreen(
     Content(
         navController = navController,
         viewModel = viewModel,
+        shopId = shopID
 
         )
 }
@@ -114,8 +110,10 @@ fun AddShopScreen(
 @Composable
 private fun Content(
     navController: NavController,
-    viewModel: AddShopViewModel
+    viewModel: AddUpdateShopViewModel,
+    shopId: String
 ) {
+    val context = LocalContext.current
 
     Box(
         modifier = Modifier
@@ -141,28 +139,79 @@ private fun Content(
             ) {
                 Spacer(modifier = Modifier.height(AppMargin.dim16))
                 MainAppBar(
-                    title = stringResource(id = R.string.strShopInfo),
+                    title = stringResource(id =
+                        if (shopId == "0")
+                        R.string.strRegisterNewShop
+                        else
+                        R.string.strShopInfo
+
+                    ),
                     onBackClick = {
                         navController.popBackStack()
+                    },
+                    withTrailingView = shopId != "0",
+                    trailingView = {
+                        IconButton(
+                            onClick = {  },
+                            modifier = Modifier
+                                .background(
+                                    color = colorWhite,
+                                    shape = RoundedCornerShape(AppCornerShape.corner12)
+                                )
+                                .size(44.dp)
+                        ) {
+                            Image(
+                                painter = painterResource(id = R.drawable.ic_delete),
+                                contentDescription = "Back",
+                                modifier = Modifier.size(AppSize.size24),
+                            )
+                        }
                     }
                 )
-
-
                 Spacer(modifier = Modifier.height(AppMargin.dim24))
 
                 Text(
-                    text = "Shop Logo",
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 16.sp,
+                    text = stringResource(id = R.string.strShopLogo),
+                    style = MaterialTheme.typography.bodySmall.copy(fontSize = AppText.dim14),
+                    fontWeight = FontWeight.W900,
                     color = Color.Black
                 )
+                Spacer(modifier = Modifier.height(AppMargin.dim8))
+
+                UploadImage(
+                    openSelectImageWayDialog = { uri ->
+                        val file = FileUtil.getFile(context, uri)
+                        viewModel.onEvent(AddShopEvent.LogoChanged(file!!))
+                    },
+                    imgUrl = viewModel.formState.logoUrl,
+                )
+
+
                 Spacer(modifier = Modifier.height(AppMargin.dim16))
 
 
 
+                Text(
+                    text = stringResource(id = R.string.strCover),
+                    style = MaterialTheme.typography.bodySmall.copy(fontSize = AppText.dim14),
+                    fontWeight = FontWeight.W900,
+                    color = Color.Black
+                )
+                Spacer(modifier = Modifier.height(AppMargin.dim8))
+
+                UploadImage(
+                    openSelectImageWayDialog = { uri ->
+                        val file = FileUtil.getFile(context, uri)
+                        viewModel.onEvent(AddShopEvent.CoverChanged(file!!))
+                    },
+                    defaultPainter = painterResource(id = R.drawable.ic_image),
+                    imgUrl = viewModel.formState.coverUrl,
+                )
 
 
-                Spacer(modifier = Modifier.height(AppMargin.dim16))
+
+
+                Spacer(modifier = Modifier.height(AppMargin.dim24))
 
 
                 // Shop Name (English)
@@ -441,9 +490,16 @@ private fun Content(
                 } else {
                     CustomRectangleButtonWithText(
                         onClick = {
-                            viewModel.onEvent(AddShopEvent.CreateStore)
+                            if (shopId == "0") {
+                                viewModel.onEvent(AddShopEvent.CreateStore)
+                            } else {
+                                viewModel.onEvent(AddShopEvent.UpdateStore)
+                            }
+
                         },
-                        stringResource(id = R.string.strSave),
+                        stringResource(
+                            id =if (shopId == "0") R.string.strRegisterNewShop else R.string.strSave
+                        ),
                         padding = 0.dp
                     )
                 }

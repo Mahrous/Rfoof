@@ -15,5 +15,6 @@ interface StoresRepository {
     suspend fun getStoreDetails(id: String): Flow<DataState<Store>>
     suspend fun getRegisteredStores(): Flow<DataState<List<Store>>>
     suspend fun createStore( model: CreateStoreRequest): Flow<DataState<Unit>>
+    suspend fun updateStore( model: CreateStoreRequest): Flow<DataState<Unit>>
 
 }

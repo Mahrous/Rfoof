@@ -1,4 +1,4 @@
-package app.rofoof.features.stores.presentation.add_shop.viewmodel
+package app.rofoof.features.stores.presentation.add_update_shop.viewmodel
 
 
 import androidx.compose.runtime.State
@@ -14,23 +14,29 @@ import app.rofoof.features.auth.domain.usecase.ValidateAnyFieldUseCase
 import app.rofoof.features.categories.domain.model.Categories
 import app.rofoof.features.categories.domain.model.Category
 import app.rofoof.features.categories.domain.usecase.CategoryUseCase
-import app.rofoof.features.categories.presentation.category.viewmodel.CategoryEvent
 import app.rofoof.features.stores.domain.model.CreateStoreRequest
 import app.rofoof.features.stores.domain.model.Store
 import app.rofoof.features.stores.domain.usecase.CreateStoresUseCase
+import app.rofoof.features.stores.domain.usecase.GetStoreDetailsUseCase
+import app.rofoof.features.stores.domain.usecase.UpdateStoresUseCase
 
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
+import okhttp3.MediaType.Companion.toMediaTypeOrNull
+import okhttp3.MultipartBody
+import okhttp3.RequestBody.Companion.asRequestBody
+import java.io.File
 import javax.inject.Inject
 
 @HiltViewModel
-class AddShopViewModel @Inject constructor(
+class AddUpdateShopViewModel @Inject constructor(
     private val createStoresUseCase: CreateStoresUseCase,
+    private val updateStoresUseCase: UpdateStoresUseCase,
     private val validateAnyFieldUseCase: ValidateAnyFieldUseCase,
-    private val categoryUseCase: CategoryUseCase
+    private val categoryUseCase: CategoryUseCase,
+    private val storeDetailsUseCase: GetStoreDetailsUseCase,
 
-
-) : ViewModel() {
+    ) : ViewModel() {
 
 
     var formState by mutableStateOf(AddShopState())
@@ -40,12 +46,11 @@ class AddShopViewModel @Inject constructor(
     val createStoreState: State<DataState<Unit>> =
         _createStoreState
 
-    private val _categoryState =
-        mutableStateOf<DataState<Categories>>(DataState.Init)
+    private val _categoryState = mutableStateOf<DataState<Categories>>(DataState.Init)
 
-    val categoryState: State<DataState<Categories>> = _categoryState
+    private val _shopDetailsState = mutableStateOf<DataState<Store>>(DataState.Init)
 
-     var categories: List<Category> = emptyList()
+    var categories: List<Category> = emptyList()
 
 
     init {
@@ -138,13 +143,62 @@ class AddShopViewModel @Inject constructor(
                     validateWhatsappLink()
                 }
 
+
                 AddShopEvent.CreateStore -> {
-                    viewModelScope.launch {
+
                         if (validateForm()) {
                             createStore()
+
+                    }
+                }
+
+                is AddShopEvent.CoverChanged -> {
+                    val filePart = uploadPhoto(event.cover!!, "cover")
+                    formState = formState.copy(cover = filePart)
+                }
+
+                is AddShopEvent.LogoChanged -> {
+                    val filePart = uploadPhoto(event.logo!!, "logo")
+                    formState = formState.copy(logo = filePart)
+                }
+
+                is AddShopEvent.SetShopID -> {
+                    formState = formState.copy(shopId = event.shopId)
+                    getShopDetails()
+                } is AddShopEvent.UpdateStore -> {
+                    viewModelScope.launch {
+                        if (validateForm()) {
+                            updateStore()
                         }
                     }
                 }
+
+            }
+        }
+    }
+
+    private suspend fun getShopDetails() {
+        storeDetailsUseCase.execute(formState.shopId).collect {
+            _shopDetailsState.value = it
+            if (it is DataState.Success) {
+                formState = formState.copy(nameEn = it.data.name ?: "")
+                formState = formState.copy(nameAr = it.data.nameAr ?: "")
+                formState = formState.copy(descriptionEn = it.data.descriptionEn ?: "")
+                formState = formState.copy(descriptionAr = it.data.descriptionAr ?: "")
+                formState = formState.copy(instagramLink = it.data.instagramLink ?: "")
+                formState = formState.copy(whatsappLink = it.data.whatsappLink ?: "")
+                formState = formState.copy(logoUrl = it.data.logo ?: "")
+                formState = formState.copy(coverUrl = it.data.cover ?: "")
+                formState = formState.copy(deeplink = it.data.deeplink ?: "")
+                formState = formState.copy(screenName = it.data.screenName ?: "")
+                formState = formState.copy(intlDeliveryDays = 1.toString())
+                formState = formState.copy(localDeliveryDays = 1.toString())
+                formState = formState.copy(isOnline = it.data.isOnline ?: false)
+                formState = formState.copy(isInStore = it.data.isInStore ?: false)
+                categories = it.data.categories
+                formState = formState.copy(categories = it.data.categories.map { result ->
+                    result.id
+                })
             }
         }
     }
@@ -158,6 +212,18 @@ class AddShopViewModel @Inject constructor(
                 categories = result.data.results
             }
         }
+    }
+
+    private fun uploadPhoto(image: File, name: String): MultipartBody.Part {
+        val requestOrderImageFile =
+            image.asRequestBody("multipart/form-data".toMediaTypeOrNull())
+        val filePartOrderImage = MultipartBody.Part.createFormData(
+            name,
+            image.name,
+            requestOrderImageFile
+        )
+
+        return filePartOrderImage
     }
 
     private suspend fun createStore() {
@@ -174,12 +240,43 @@ class AddShopViewModel @Inject constructor(
             descriptionEn = formState.descriptionEn,
             descriptionAr = formState.descriptionAr,
             nameAr = formState.nameAr,
-            whatsappLink = formState.whatsappLink
+            whatsappLink = formState.whatsappLink,
+            logo = formState.logo,
+            cover = formState.cover
         )
 
         createStoresUseCase.execute(request).collect {
             _createStoreState.value = it
         }
+
+
+    }
+
+    private suspend fun updateStore() {
+        val request = CreateStoreRequest(
+            id = formState.shopId,
+            isInStore = formState.isInStore,
+            screenName = formState.screenName,
+            isOnline = formState.isOnline,
+            categories = formState.categories,
+            nameEn = formState.nameEn,
+            instagramLink = formState.instagramLink,
+            localDeliveryDays = formState.localDeliveryDays.toIntOrNull() ?: 0,
+            intlDeliveryDays = formState.intlDeliveryDays.toIntOrNull() ?: 0,
+            deeplink = formState.deeplink,
+            descriptionEn = formState.descriptionEn,
+            descriptionAr = formState.descriptionAr,
+            nameAr = formState.nameAr,
+            whatsappLink = formState.whatsappLink,
+            logo = formState.logo,
+            cover = formState.cover
+        )
+
+        updateStoresUseCase.execute(request).collect {
+            _createStoreState.value = it
+        }
+
+
     }
 
     private suspend fun validateForm(): Boolean {
@@ -309,12 +406,17 @@ sealed class AddShopEvent {
     data class ChangeNameAr(val nameAr: String) : AddShopEvent()
     data class ChangeWhatsappLink(val whatsappLink: String) : AddShopEvent()
     object CreateStore : AddShopEvent()
+    object UpdateStore : AddShopEvent()
     object GetCategories : AddShopEvent()
+    data class LogoChanged(val logo: File?) : AddShopEvent()
+    data class CoverChanged(val cover: File?) : AddShopEvent()
+    data class SetShopID(val shopId: String) : AddShopEvent()
+
 }
 
 
 data class AddShopState(
-
+    val shopId: String = "",
     val isInStore: Boolean = false,
     val isInStoreError: UiText? = null,
     val screenName: String = "",
@@ -342,6 +444,10 @@ data class AddShopState(
     val whatsappLink: String = "",
     val whatsappLinkError: UiText? = null,
     val isCategoryDialogVisible: Boolean = false,
+    val logo: MultipartBody.Part? = null,
+    val cover: MultipartBody.Part? = null,
+    val logoUrl: String? = null,
+    val coverUrl: String? = null,
 
     )
 

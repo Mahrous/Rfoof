@@ -21,7 +21,7 @@ sealed class AppScreen(val route: String) {
 
 
     //Products
-    object ProductsScreen : AppScreen(ConstantAppScreenName.PRODUCTS_SCREEN)
+    object AddedProductsScreen : AppScreen(ConstantAppScreenName.PRODUCTS_SCREEN)
 
 
     //Profile
@@ -33,8 +33,6 @@ sealed class AppScreen(val route: String) {
     object TermsScreen : AppScreen( ConstantAppScreenName.TERMS_SCREEN)
     object RecentViewedScreen : AppScreen( ConstantAppScreenName.RECENT_VIEWED_SCREEN)
 
-    //refer
-    object ReferScreen : AppScreen(ConstantAppScreenName.REFER_SCREEN)
 
 
     //Search
@@ -43,11 +41,13 @@ sealed class AppScreen(val route: String) {
 
     //Stores //Shops
     object RegisteredShopScreen : AppScreen(ConstantAppScreenName.REGISTERED_SHOP_SCREEN)
-    object UpdateShopScreen : AppScreen(ConstantAppScreenName.UPDATE_SHOP_SCREEN)
-    object AddShopScreen : AppScreen(ConstantAppScreenName.ADD_SHOP_SCREEN)
+    object AddAndUpdateShopScreen : AppScreen(ConstantAppScreenName.ADD_SHOP_SCREEN)
     object StoresScreen : AppScreen(ConstantAppScreenName.STORES_SCREEN)
     object StoreDetailsScreen : AppScreen(ConstantAppScreenName.STORE_DETAILS_SCREEN)
+    object ShopDetailsScreen : AppScreen(ConstantAppScreenName.SHOP_DETAILS_SCREEN)
     object StoresByCategoryScreen : AppScreen(ConstantAppScreenName.STORES_BY_CATEGORY_SCREEN)
+    object PromotionScreen : AppScreen(ConstantAppScreenName.PROMOTION_SCREEN)
+    object BranchesScreen : AppScreen(ConstantAppScreenName.BRANCHES_SCREEN)
 
 
 
@@ -63,27 +63,25 @@ object ConstantAppScreenName {
     const val STORES_SCREEN = "stores_screen"
     const val VERIFICATION_SCREEN = "verification_screen"
     const val ABOUT_SCREEN = "about_screen"
-
     const val ON_BOARDING_SCREEN = "on_boarding_screen"
     const val SPLASH_SCREEN = "splash_screen"
     const val CATEGORIES_SCREEN = "categories_screen"
     const val PRODUCTS_SCREEN = "products_screen"
     const val REFER_SCREEN = "refer_screen"
-    const val SHOPS_SCREEN = "shops_screen"
     const val SUPPORT_SCREEN = "support_screen"
     const val PROFILE_SCREEN = "profile_screen"
     const val NOTIFICATIONS_SCREEN = "notifications_screen"
     const val SEARCH_SCREEN = "search_screen"
     const val STORE_DETAILS_SCREEN = "store_details_screen"
     const val REGISTERED_SHOP_SCREEN = "registered_shop_screen"
-    const val UPDATE_SHOP_SCREEN = "update_shop_screen"
-    const val ADD_PROMOTION_SCREEN = "add_promotion_screen"
     const val PERSONAL_INFO_SCREEN = "personal_info_screen"
     const val TERMS_SCREEN = "terms_screen"
     const val ADD_SHOP_SCREEN = "add_shop_screen"
     const val RECENT_VIEWED_SCREEN = "recent_viewed_screen"
     const val STORES_BY_CATEGORY_SCREEN = "stores_by_category_screen"
-
+    const val SHOP_DETAILS_SCREEN = "shop_details_screen"
+    const val PROMOTION_SCREEN = "promotion_screen"
+    const val BRANCHES_SCREEN = "branches_screen"
 
 
 

@@ -1,8 +1,10 @@
 package app.rofoof.features.stores.data.request
 
 import com.google.gson.annotations.SerializedName
+import okhttp3.MultipartBody
 
 data class CreateStoreRequestDto(
+    @SerializedName("id") val id: String? = null,
     @SerializedName("is_in_store") val isInStore: Boolean,
     @SerializedName("screen_name") val screenName: String,
     @SerializedName("is_online") val isOnline: Boolean,
@@ -15,5 +17,7 @@ data class CreateStoreRequestDto(
     @SerializedName("description_en") val descriptionEn: String,
     @SerializedName("description_ar") val descriptionAr: String,
     @SerializedName("name_ar") val nameAr: String,
-    @SerializedName("whatsapp_link") val whatsappLink: String
+    @SerializedName("whatsapp_link") val whatsappLink: String,
+    val logo: MultipartBody.Part? = null,
+    val cover: MultipartBody.Part? = null
 )

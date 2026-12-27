@@ -36,7 +36,10 @@ import java.time.temporal.ChronoField
 import java.util.Locale
 import kotlin.text.drop
 import kotlin.text.isEmpty
-import kotlin.text.split
+
+import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.RequestBody
+import okhttp3.RequestBody.Companion.toRequestBody
 import kotlin.text.toInt
 import kotlin.text.toLong
 
@@ -271,4 +274,9 @@ fun formatTime(time: String): String {
 
     return LocalTime.parse(time)
         .format(DateTimeFormatter.ofPattern("h:mm a", locale))
+}
+
+
+fun String.toPart(): RequestBody {
+    return toRequestBody("text/plain".toMediaType())
 }

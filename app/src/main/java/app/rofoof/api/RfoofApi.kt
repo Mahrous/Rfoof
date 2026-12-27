@@ -19,6 +19,8 @@ import app.rofoof.features.search.data.response.SearchResponseDto
 import app.rofoof.features.stores.data.request.CreateStoreRequestDto
 import app.rofoof.features.stores.data.response.StoreDto
 import app.rofoof.features.stores.data.response.StoresResponseDto
+import okhttp3.MultipartBody
+import okhttp3.RequestBody
 
 import retrofit2.http.*
 
@@ -151,13 +153,49 @@ interface RfoofApi {
     @GET("categories/")
     suspend fun getCategories(): ResponseDto<CategoriesResponseDto>
 
+    @Multipart
     @POST("stores/")
     suspend fun createStore(
         @Header("Authorization") token: String,
-        @Body model: CreateStoreRequestDto
+        @Part("is_in_store") isInStore: RequestBody,
+        @Part("screen_name") screenName: RequestBody,
+        @Part("is_online") isOnline: RequestBody,
+        @Part("categories") categories: Array<RequestBody> ,
+        @Part("name_en") nameEn: RequestBody,
+        @Part("instagram_link") instagramLink: RequestBody,
+        @Part("local_delivery_days") localDeliveryDays: RequestBody,
+        @Part("intl_delivery_days") intlDeliveryDays: RequestBody,
+        @Part("deeplink") deeplink: RequestBody,
+        @Part("description_en") descriptionEn: RequestBody,
+        @Part("description_ar") descriptionAr: RequestBody,
+        @Part("name_ar") nameAr: RequestBody,
+        @Part("whatsapp_link") whatsappLink: RequestBody,
+        @Part logo: MultipartBody.Part?,
+        @Part cover: MultipartBody.Part?
     ): ResponseDto<Unit>
 
 
+    @Multipart
+    @PATCH("stores/{id}")
+    suspend fun updateStore(
+        @Header("Authorization") token: String,
+        @Path("id") id: String,
+        @Part("is_in_store") isInStore: RequestBody,
+        @Part("screen_name") screenName: RequestBody,
+        @Part("is_online") isOnline: RequestBody,
+        @Part("categories") categories: Array<RequestBody> ,
+        @Part("name_en") nameEn: RequestBody,
+        @Part("instagram_link") instagramLink: RequestBody,
+        @Part("local_delivery_days") localDeliveryDays: RequestBody,
+        @Part("intl_delivery_days") intlDeliveryDays: RequestBody,
+        @Part("deeplink") deeplink: RequestBody,
+        @Part("description_en") descriptionEn: RequestBody,
+        @Part("description_ar") descriptionAr: RequestBody,
+        @Part("name_ar") nameAr: RequestBody,
+        @Part("whatsapp_link") whatsappLink: RequestBody,
+        @Part logo: MultipartBody.Part?,
+        @Part cover: MultipartBody.Part?
+    ): ResponseDto<Unit>
 
 
 

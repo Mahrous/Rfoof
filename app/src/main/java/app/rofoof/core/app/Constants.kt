@@ -23,7 +23,7 @@ object Constants {
     const val ENGLISH_LOCALE_LANG = "en"
     const val ARABIC_LOCALE_LANG = "ar"
     const val DEFAULT_SYSTEM_LOCALE_LANG = "def"
-
+    var IS_CAMERA_CLICK = false
 
 
     const val SUCCESS = 200

@@ -4,17 +4,13 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -55,7 +51,6 @@ import app.rofoof.features.stores.presentation.registered_shops.component.EmptyS
 import app.rofoof.features.stores.presentation.registered_shops.component.RegisteredShopItem
 import app.rofoof.features.stores.presentation.registered_shops.viewmodel.RegisteredShopsEvent
 import app.rofoof.features.stores.presentation.registered_shops.viewmodel.RegisteredShopsViewModel
-import coil.compose.AsyncImage
 
 @Composable
 fun RegisteredShopsScreen(
@@ -101,41 +96,44 @@ private fun Content(
         Modifier.padding(top = AppMargin.dim24),
         topBar = {
 
-                MainAppBar(horizontalPadding = AppMargin.dim16,
-                    title = stringResource(id = R.string.strRegisteredShop),
-                    onBackClick = { navController.popBackStack() }
-                )
+            MainAppBar(
+                horizontalPadding = AppMargin.dim16,
+                title = stringResource(id = R.string.strRegisteredShop),
+                onBackClick = { navController.popBackStack() }
+            )
 
         },
         bottomBar = {
-        Column(modifier = Modifier.fillMaxWidth().padding(bottom = AppMargin.dim16)) {
-            CustomRectangleButtonWithText(
-                onClick = {
-                    navController.navigate(AppScreen.AddShopScreen.route)
-                },
-                padding = AppMargin.dim16,
-                backgroundColor = colorPrimary,
-                textColor = colorWhite,
-                text = stringResource(id = R.string.strRegisterNewShop),
-                modifier = Modifier.fillMaxWidth(),
-                withIcon = true,
-                icon = {
-                    Box(
-                        modifier = Modifier
-                            .size(AppSize.size22)
-                            .border(AppSize.size1, Color.White, CircleShape),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.Add,
-                            contentDescription = null,
-                            tint = Color.White,
-                            modifier = Modifier.size(AppSize.size16)
-                        )
-                    }
-                },
-            )
-        }
+            Column(modifier = Modifier
+                .fillMaxWidth()
+                .padding(bottom = AppMargin.dim16)) {
+                CustomRectangleButtonWithText(
+                    onClick = {
+                        navController.navigate(AppScreen.AddAndUpdateShopScreen.route +"/0")
+                    },
+                    padding = AppMargin.dim16,
+                    backgroundColor = colorPrimary,
+                    textColor = colorWhite,
+                    text = stringResource(id = R.string.strRegisterNewShop),
+                    modifier = Modifier.fillMaxWidth(),
+                    withIcon = true,
+                    icon = {
+                        Box(
+                            modifier = Modifier
+                                .size(AppSize.size22)
+                                .border(AppSize.size1, Color.White, CircleShape),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Add,
+                                contentDescription = null,
+                                tint = Color.White,
+                                modifier = Modifier.size(AppSize.size16)
+                            )
+                        }
+                    },
+                )
+            }
         },
         containerColor = backgroundColor,
 
@@ -199,7 +197,7 @@ private fun Content(
                     ShopsListView(
                         registeredStoresState.data,
                         onShopClick = {
-
+                            navController.navigate(AppScreen.ShopDetailsScreen.route + "/${it.id}")
                         }
                     )
                 }

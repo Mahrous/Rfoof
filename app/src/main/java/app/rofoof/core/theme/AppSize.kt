@@ -55,6 +55,7 @@ object AppCornerShape {
     val corner10 = 10.dp
     val corner12 = 12.dp
     val corner16 = 16.dp
+    val corner20 = 20.dp
     val corner25 = 25.dp
     val corner50=50.dp
 }
@@ -106,6 +107,7 @@ object AppSize {
 }
 
 object AppElevation {
+    val elevation1 = 1.dp
     val elevation2 = 2.dp
     val elevation4 = 4.dp
     val elevation8 = 8.dp

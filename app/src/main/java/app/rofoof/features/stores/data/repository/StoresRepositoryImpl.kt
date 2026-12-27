@@ -149,7 +149,44 @@ class StoresRepositoryImpl @Inject constructor(
                 try {
                     val response = storesRemoteDataSource.createStore(
                         token = AppPreferences.getAccessToken(),
-                        model = model.mapFromDomain7()
+                        model = model.mapFromDomain7(),
+
+                    )
+
+                    if (response.code == Constants.SUCCESS || response.code == Constants.SUCCESS_BUT_PENDING) {
+                        emit(DataState.Success(Unit))
+                        Log.e("TAG", "login:response.data ${response.data}", )
+
+                    } else {
+                        emit(DataState.Failure(message = response.message))
+                        Log.e("TAG", "login: response ${response.message}")
+                    }
+                } catch (exception: HttpException) {
+
+                    val errorBody = exception.response()?.errorBody()
+                    if (errorBody != null) {
+                        val errorMessage =   JSONObject(errorBody.string())
+                            .optString("message", "Unknown error")
+
+                        emit(DataState.Failure(message = errorMessage))
+                    } else {
+                        emit(DataState.Failure(uiText = handleError(ConstantsErrorHandler.EXCEPTION_MESSAGE)))
+                    }
+                }
+            } else {
+                emit(DataState.Failure(uiText = handleError(ConstantsErrorHandler.EXCEPTION_MESSAGE)))
+            }
+
+        }
+    override suspend fun updateStore(model: CreateStoreRequest): Flow<DataState<Unit>> =
+        flow{
+            emit(DataState.Loading)
+            if (checkInternet.isCheck()) {
+                try {
+                    val response = storesRemoteDataSource.updateStore(
+                        token = AppPreferences.getAccessToken(),
+                        model = model.mapFromDomain7(),
+
                     )
 
                     if (response.code == Constants.SUCCESS || response.code == Constants.SUCCESS_BUT_PENDING) {

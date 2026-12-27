@@ -36,6 +36,8 @@ fun MainAppBar(
     background: Color = Color.Transparent,
     withBack: Boolean = true,
     horizontalPadding: Dp = AppMargin.dim0,
+    withTrailingView: Boolean = false,
+    trailingView: @Composable () -> Unit = {}
 
 ) {
     Box(
@@ -83,9 +85,11 @@ fun MainAppBar(
             )
 
 
-
+            if (withTrailingView) {
+                trailingView()
+            } else {
                 Box(modifier = Modifier.size(AppSize.size24))
-
+            }
 
         }
 
