@@ -33,7 +33,7 @@ import app.rofoof.core.rout.AppScreen
 import app.rofoof.core.theme.AppMargin
 import app.rofoof.core.theme.backgroundColor
 import app.rofoof.features.stores.presentation.stores.component.StoreListItem
-import app.rofoof.features.stores.presentation.stores.viewmodel.CategoriesViewModel
+import app.rofoof.features.stores.presentation.stores.viewmodel.StoresViewModel
 import app.rofoof.features.stores.presentation.stores.viewmodel.StoresEvent
 
 @Composable
@@ -43,7 +43,7 @@ fun StoresScreen(
     paddingValues: PaddingValues,
     snackbarHostState: SnackbarHostState,
     coroutineScope: CoroutineScope,
-    viewModel: CategoriesViewModel = hiltViewModel()
+    viewModel: StoresViewModel = hiltViewModel()
 
 ) {
     val context = LocalContext.current
@@ -76,7 +76,7 @@ fun StoresScreen(
 @Composable
 private fun Content(
     navController: NavController,
-    viewModel: CategoriesViewModel
+    viewModel: StoresViewModel
 ) {
 
 

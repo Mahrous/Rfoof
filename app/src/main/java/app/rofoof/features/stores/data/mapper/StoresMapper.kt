@@ -2,12 +2,14 @@ package app.rofoof.features.stores.data.mapper
 
 import app.rofoof.features.categories.data.mapper.mapFromDomain2
 import app.rofoof.features.categories.data.mapper.mapFromModel2
+import app.rofoof.features.stores.data.request.CreateStoreRequestDto
 import app.rofoof.features.stores.data.request.StoresFilterRequestDto
 import app.rofoof.features.stores.data.response.BranchDto
 import app.rofoof.features.stores.data.response.PaymentMethodDto
 import app.rofoof.features.stores.data.response.StoreDto
 import app.rofoof.features.stores.data.response.StoresResponseDto
 import app.rofoof.features.stores.domain.model.Branch
+import app.rofoof.features.stores.domain.model.CreateStoreRequest
 import app.rofoof.features.stores.domain.model.PaymentMethod
 import app.rofoof.features.stores.domain.model.Store
 import app.rofoof.features.stores.domain.model.Stores
@@ -163,3 +165,36 @@ fun List<StoreDto>.mapListFromModel(): List<Store> =
 
 fun List<Store>.mapListFromDomain(): List<StoreDto> =
     this.map { it.mapFromDomain4() }
+
+
+fun CreateStoreRequestDto.mapFromModel7() = CreateStoreRequest(
+    isInStore = isInStore,
+    screenName = screenName,
+    isOnline = isOnline,
+    categories = categories,
+    nameEn = nameEn,
+    instagramLink = instagramLink,
+    localDeliveryDays = localDeliveryDays,
+    intlDeliveryDays = intlDeliveryDays,
+    deeplink = deeplink,
+    descriptionEn = descriptionEn,
+    descriptionAr = descriptionAr,
+    nameAr = nameAr,
+    whatsappLink = whatsappLink
+)
+
+fun CreateStoreRequest.mapFromDomain7() = CreateStoreRequestDto(
+    isInStore = isInStore,
+    screenName = screenName,
+    isOnline = isOnline,
+    categories = categories,
+    nameEn = nameEn,
+    instagramLink = instagramLink,
+    localDeliveryDays = localDeliveryDays,
+    intlDeliveryDays = intlDeliveryDays,
+    deeplink = deeplink,
+    descriptionEn = descriptionEn,
+    descriptionAr = descriptionAr,
+    nameAr = nameAr,
+    whatsappLink = whatsappLink
+)

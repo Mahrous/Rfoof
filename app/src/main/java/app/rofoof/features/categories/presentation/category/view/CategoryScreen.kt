@@ -51,7 +51,11 @@ import coil.compose.AsyncImage
 import kotlinx.coroutines.CoroutineScope
 import app.rofoof.R
 import app.rofoof.core.common.DataState
+import app.rofoof.core.rout.AppScreen
+import app.rofoof.core.theme.AppMargin
+import app.rofoof.core.theme.backgroundColor
 import app.rofoof.features.categories.presentation.category.viewmodel.CategoryEvent
+import app.rofoof.features.main.MainEvent
 
 @Composable
 fun CategoryScreen(
@@ -65,10 +69,8 @@ fun CategoryScreen(
     val context = LocalContext.current
     val categoryState = viewModel.categoryState.value
 
-    BackHandler(true) {
-        (context as Activity).finish()
-    }
 
+    mainViewModel.onEvent(MainEvent.VisibleBottomNavigationChange(false))
     ComposableLifecycle { source, event ->
         when (event) {
             Lifecycle.Event.ON_CREATE -> {
@@ -101,72 +103,75 @@ private fun Content(
     paddingValues: PaddingValues
 ) {
 
-    Scaffold(
-        topBar = {
-            MainAppBar(
-                title = stringResource(id = R.string.strCategories), onBackClick = { navController.popBackStack() })
-        }, containerColor = Color.White
-    ) { paddingValues ->
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(paddingValues)
-        ) {
-            // Search Bar
-            OutlinedTextField(
-                value = viewModel.formState.searchQuery,
-                onValueChange = {
-                    viewModel.onEvent(CategoryEvent.OnSearchQueryChanged(it))
-                                },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 16.dp),
-                textStyle = TextStyle(
-                    color = Color.Black
-                ),
-                placeholder = { Text("Search categories...", color = Color.Gray) },
-                leadingIcon = {
-                    Icon(
-                        imageVector = Icons.Default.Search,
-                        contentDescription = null,
-                        tint = Color.Black
-                    )
-                },
-                shape = RoundedCornerShape(16.dp),
-                colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = Color.Transparent,
-                    unfocusedBorderColor = Color.Transparent,
-                    focusedContainerColor = Color(0xFFF2F0FA),
-                    unfocusedContainerColor = Color(0xFFF2F0FA)
-                ),
-                singleLine = true
-            )
 
-            if (viewModel.categoryState.value is DataState.Loading) {
-                Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    CircularProgressIndicator()
-                }
-            } else {
-                LazyVerticalGrid(
-                    columns = GridCells.Fixed(2),
-                    contentPadding = PaddingValues(16.dp),
-                    horizontalArrangement = Arrangement.spacedBy(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(16.dp),
-                    modifier = Modifier.fillMaxSize()
-                ) {
-                    items(viewModel.formState.categories) { category ->
-                        CategoryCard(
-                            category = category,
-                            onClick = {
-                               // navController//
-                            }
-                        )
-                    }
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(backgroundColor)
+
+    ) {
+        Spacer(modifier = Modifier.height(AppMargin.dim16))
+        MainAppBar(
+            horizontalPadding = AppMargin.dim16,
+            title = stringResource(id = R.string.strCategories),
+            onBackClick = { navController.popBackStack() })
+        Spacer(modifier = Modifier.height(AppMargin.dim16))
+
+        // Search Bar
+        OutlinedTextField(
+            value = viewModel.formState.searchQuery,
+            onValueChange = {
+                viewModel.onEvent(CategoryEvent.OnSearchQueryChanged(it))
+            },
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 16.dp),
+            textStyle = TextStyle(
+                color = Color.Black
+            ),
+            placeholder = { Text("Search categories...", color = Color.Gray) },
+            leadingIcon = {
+                Icon(
+                    imageVector = Icons.Default.Search,
+                    contentDescription = null,
+                    tint = Color.Black
+                )
+            },
+            shape = RoundedCornerShape(16.dp),
+            colors = OutlinedTextFieldDefaults.colors(
+                focusedBorderColor = Color.Transparent,
+                unfocusedBorderColor = Color.Transparent,
+                focusedContainerColor = Color(0xFFF2F0FA),
+                unfocusedContainerColor = Color(0xFFF2F0FA)
+            ),
+            singleLine = true
+        )
+
+        if (viewModel.categoryState.value is DataState.Loading) {
+            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                CircularProgressIndicator()
+            }
+        } else {
+            LazyVerticalGrid(
+                columns = GridCells.Fixed(2),
+                contentPadding = PaddingValues(16.dp),
+                horizontalArrangement = Arrangement.spacedBy(16.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp),
+                modifier = Modifier.fillMaxSize()
+            ) {
+                items(viewModel.formState.categories) { category ->
+                    CategoryCard(
+                        category = category,
+                        onClick = {
+                            navController.navigate(AppScreen.StoresByCategoryScreen.route + "/${category.id}")
+                        }
+                    )
                 }
             }
         }
     }
 }
+
 
 @Composable
 fun CategoryCard(

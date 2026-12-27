@@ -92,4 +92,18 @@
     <string name="strThisWillPermanentlyDeleteYourAccount">سيتم حذف حسابك نهائياً.</string>
     <string name="strDelete">حذف</string>
     <string name="strFilter">البحث</string>
+
+    <string name="strCategories">التصنيفات</string>
+    <string name="strShopInfo">معلومات المتجر</string>
+    <string name="strShopName">Shop Name</string>
+    <string name="strShopNameAr">الاسم بالعربي</string>
+    <string name="strScreenName">اسم العرض</string>
+    <string name="strInstagramLink">رابط إنستجرام</string>
+    <string name="strWhatsappLink">رابط واتساب</string>
+    <string name="strDeeplink">الرابط الداخلي</string>
+    <string name="strLocalDeliveryDays">أيام التوصيل المحلي</string>
+    <string name="strIntlDeliveryDays">أيام التوصيل الدولي</string>
+    <string name="strDescriptionEn">Description</string>
+    <string name="strDescriptionAr">الوصف بالعربي</string>
+
 </resources>

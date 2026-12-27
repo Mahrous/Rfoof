@@ -11,9 +11,12 @@ import app.rofoof.features.auth.data.mapper.mapFromDomain4
 import app.rofoof.features.auth.data.mapper.mapFromModel6
 import app.rofoof.features.stores.data.data_source.StoresRemoteDataSource
 import app.rofoof.features.stores.data.mapper.mapFromDomain6
+import app.rofoof.features.stores.data.mapper.mapFromDomain7
 import app.rofoof.features.stores.data.mapper.mapFromModel4
 import app.rofoof.features.stores.data.mapper.mapFromModel5
 import app.rofoof.features.stores.data.mapper.mapListFromModel
+import app.rofoof.features.stores.data.request.CreateStoreRequestDto
+import app.rofoof.features.stores.domain.model.CreateStoreRequest
 import app.rofoof.features.stores.domain.model.Store
 import app.rofoof.features.stores.domain.model.Stores
 import app.rofoof.features.stores.domain.model.StoresFilter
@@ -139,5 +142,40 @@ class StoresRepositoryImpl @Inject constructor(
 
         }
 
+    override suspend fun createStore(model: CreateStoreRequest): Flow<DataState<Unit>> =
+        flow{
+            emit(DataState.Loading)
+            if (checkInternet.isCheck()) {
+                try {
+                    val response = storesRemoteDataSource.createStore(
+                        token = AppPreferences.getAccessToken(),
+                        model = model.mapFromDomain7()
+                    )
+
+                    if (response.code == Constants.SUCCESS || response.code == Constants.SUCCESS_BUT_PENDING) {
+                        emit(DataState.Success(Unit))
+                        Log.e("TAG", "login:response.data ${response.data}", )
+
+                    } else {
+                        emit(DataState.Failure(message = response.message))
+                        Log.e("TAG", "login: response ${response.message}")
+                    }
+                } catch (exception: HttpException) {
+
+                    val errorBody = exception.response()?.errorBody()
+                    if (errorBody != null) {
+                        val errorMessage =   JSONObject(errorBody.string())
+                            .optString("message", "Unknown error")
+
+                        emit(DataState.Failure(message = errorMessage))
+                    } else {
+                        emit(DataState.Failure(uiText = handleError(ConstantsErrorHandler.EXCEPTION_MESSAGE)))
+                    }
+                }
+            } else {
+                emit(DataState.Failure(uiText = handleError(ConstantsErrorHandler.EXCEPTION_MESSAGE)))
+            }
+
+        }
 
 }

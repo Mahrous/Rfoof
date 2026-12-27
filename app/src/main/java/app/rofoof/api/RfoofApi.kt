@@ -16,6 +16,7 @@ import app.rofoof.features.profile.data.response.SupportResponseDto
 import app.rofoof.features.profile.data.response.UnreadNotificationCountResponseDTO
 import app.rofoof.features.profile.data.response.UpdateProfileResponseDto
 import app.rofoof.features.search.data.response.SearchResponseDto
+import app.rofoof.features.stores.data.request.CreateStoreRequestDto
 import app.rofoof.features.stores.data.response.StoreDto
 import app.rofoof.features.stores.data.response.StoresResponseDto
 
@@ -141,8 +142,6 @@ interface RfoofApi {
     ): ResponseDto<List<StoreDto>>
 
 
-
-
     @GET("categories/{id}/stores/")
     suspend fun getStoresWithCategory(
         @Header("Authorization") token: String,
@@ -151,6 +150,12 @@ interface RfoofApi {
 
     @GET("categories/")
     suspend fun getCategories(): ResponseDto<CategoriesResponseDto>
+
+    @POST("stores/")
+    suspend fun createStore(
+        @Header("Authorization") token: String,
+        @Body model: CreateStoreRequestDto
+    ): ResponseDto<Unit>
 
 
 

@@ -17,6 +17,7 @@ import app.rofoof.features.auth.presentation.on_boarding.view.OnBoardingScreen
 import app.rofoof.features.auth.presentation.splash.view.SplashScreen
 import app.rofoof.features.auth.presentation.verification.view.VerificationScreen
 import app.rofoof.features.categories.presentation.category.view.CategoryScreen
+import app.rofoof.features.categories.presentation.stores_by_category.view.StoresByCategoryScreen
 import app.rofoof.features.stores.presentation.stores.view.StoresScreen
 import app.rofoof.features.home.presentation.view.HomeScreen
 import app.rofoof.features.main.MainViewModel
@@ -247,6 +248,26 @@ fun NavigationGraph(
                 coroutineScope = coroutineScope
             )
         }
+
+        composable(
+            route = AppScreen.StoresByCategoryScreen.route + "/{id}",
+            arguments = listOf(
+                navArgument(name = "id") {
+                    type = NavType.StringType
+                })
+        ) {
+
+            Log.e("TAG", "NavigationGraph:${it.arguments?.getString("id") ?: "0"}")
+            StoresByCategoryScreen(
+                navController = navHostController,
+                paddingValues = paddingValues,
+                mainViewModel = mainViewModel,
+                snackbarHostState = snackbarHostState,
+                coroutineScope = coroutineScope,
+                categoryID = it.arguments?.getString("id") ?: "0"
+            )
+        }
+
 
 
     }

@@ -3,6 +3,7 @@ package app.rofoof.features.stores.data.data_source
 
 import app.rofoof.api.RfoofApi
 import app.rofoof.core.generic.dto.ResponseDto
+import app.rofoof.features.stores.data.request.CreateStoreRequestDto
 import app.rofoof.features.stores.data.request.StoresFilterRequestDto
 import app.rofoof.features.stores.data.response.StoreDto
 import app.rofoof.features.stores.data.response.StoresResponseDto
@@ -39,6 +40,13 @@ class StoresRemoteDataSourceImpl @Inject constructor(
 
     override suspend fun getRegisteredStores(token: String): ResponseDto<List<StoreDto>> {
         return api.getRegisteredStores(token = token)
+    }
+
+    override suspend fun createStore(
+        token: String,
+        model: CreateStoreRequestDto
+    ): ResponseDto<Unit> {
+        return api.createStore(token = token, model = model)
     }
 
 

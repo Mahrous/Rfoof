@@ -47,6 +47,7 @@ sealed class AppScreen(val route: String) {
     object AddShopScreen : AppScreen(ConstantAppScreenName.ADD_SHOP_SCREEN)
     object StoresScreen : AppScreen(ConstantAppScreenName.STORES_SCREEN)
     object StoreDetailsScreen : AppScreen(ConstantAppScreenName.STORE_DETAILS_SCREEN)
+    object StoresByCategoryScreen : AppScreen(ConstantAppScreenName.STORES_BY_CATEGORY_SCREEN)
 
 
 
@@ -81,6 +82,7 @@ object ConstantAppScreenName {
     const val TERMS_SCREEN = "terms_screen"
     const val ADD_SHOP_SCREEN = "add_shop_screen"
     const val RECENT_VIEWED_SCREEN = "recent_viewed_screen"
+    const val STORES_BY_CATEGORY_SCREEN = "stores_by_category_screen"
 
 
 

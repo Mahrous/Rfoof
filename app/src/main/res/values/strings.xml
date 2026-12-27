@@ -91,5 +91,20 @@
     <string name="strDelete">Delete</string>
     <string name="strFilter">Filter</string>
     <string name="strCategories">Categories</string>
+    <string name="strShopInfo">Shop Info</string>
+    <string name="strShopName">Shop Name</string>
+    <string name="strShopNameAr">الاسم بالعربي</string>
+    <string name="strScreenName">Screen Name</string>
+    <string name="strInstagramLink">Instagram Link</string>
+    <string name="strWhatsappLink">WhatsApp Link</string>
+    <string name="strDeeplink">Deep Link</string>
+    <string name="strLocalDeliveryDays">Local Delivery Days</string>
+    <string name="strIntlDeliveryDays">International Delivery Days</string>
+    <string name="strDescriptionEn">Description</string>
+    <string name="strDescriptionAr">الوصف بالعربي</string>
+    <string name="strType">Type</string>
+    <string name="strRequiredField">You should shoose one</string>
+    <string name="strSelect">Select</string>
+
 
 </resources>

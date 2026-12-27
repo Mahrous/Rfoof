@@ -19,7 +19,7 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
-class CategoriesViewModel @Inject constructor(
+class StoresViewModel @Inject constructor(
     private val getStoresUseCase: GetStoresUseCase,
 
 

@@ -173,9 +173,8 @@ private fun Content(
 
                                 CategoriesSection(
                                     categories = section.data, onCategoryClicked = {
-//                                    onEvent(
-//                                        HomeEvent.CategoryClicked(it)
-//                                    )
+                                        navController.navigate(AppScreen.StoresByCategoryScreen.route + "/${it.id}")
+
                                     })
                             }
 
