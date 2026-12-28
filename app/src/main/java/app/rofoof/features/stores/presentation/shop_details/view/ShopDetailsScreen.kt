@@ -137,7 +137,7 @@ private fun Content(
 
                     ShopDetailsMenu(
                         onAddedProductClick = {
-                            navController.navigate(AppScreen.AddedProductsScreen.route)
+                            navController.navigate(AppScreen.AddedProductsScreen.route + "/${store.id}")
                         },
                         onEditClick = {
                             navController.navigate(AppScreen.AddAndUpdateShopScreen.route + "/${store.id}")
@@ -146,7 +146,7 @@ private fun Content(
                             navController.navigate(AppScreen.PromotionScreen.route)
                         },
                         onBranchesClick = {
-                            navController.navigate(AppScreen.BranchesScreen.route)
+                            navController.navigate(AppScreen.BranchesScreen.route + "/${store.id}")
                         }
                     )
 

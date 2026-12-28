@@ -90,6 +90,9 @@ class AddUpdateProductViewModel @Inject constructor(
                     formState = formState.copy(nameEn = event.nameEn)
                     validateNameEn()
                 }
+                is AddAndUpdateEvent.ChangeIsFeatured -> {
+                    formState = formState.copy(isFeatured = event.isFeatured)
+                }
 
                 is AddAndUpdateEvent.ChangePrice -> {
                     formState = formState.copy(price = event.price)
@@ -139,17 +142,11 @@ class AddUpdateProductViewModel @Inject constructor(
                 }
 
                 is AddAndUpdateEvent.SetShopID -> {
-                    formState = formState.copy(productId = event.shopId)
+                    formState = formState.copy(shopId = event.shopId)
 
                 }
 
-                is AddAndUpdateEvent.UpdateProduct -> {
-                    viewModelScope.launch {
-                        if (validateForm()) {
 
-                        }
-                    }
-                }
 
                is AddAndUpdateEvent.DeleteProduct ->  { deleteProduct()}
                is AddAndUpdateEvent.GetProduct -> {getProduct()}
@@ -341,6 +338,7 @@ sealed class AddAndUpdateEvent {
     data class IsCategoryDialogVisible(val isCategoryDialogVisible: Boolean) : AddAndUpdateEvent()
     data class ChangeCategory(val categoryId: Int, val categoryName: String) : AddAndUpdateEvent()
     data class ChangeNameEn(val nameEn: String) : AddAndUpdateEvent()
+    data class ChangeIsFeatured(val isFeatured: Boolean) : AddAndUpdateEvent()
     data class ChangePrice(val price: String) : AddAndUpdateEvent()
     data class ChangeDiscountPercent(val discountPercent: String) : AddAndUpdateEvent()
     data class ChangeDescriptionEn(val descriptionEn: String) : AddAndUpdateEvent()
@@ -374,7 +372,7 @@ data class AddAndUpdateProductState(
     val originalPriceError: UiText? = null,
     val price: String = "",
     val priceError: UiText? = null,
-    val discountPercent: String = "",
+    val discountPercent: String = "0",
     val discountPercentError: UiText? = null,
     val descriptionEn: String = "",
     val descriptionEnError: UiText? = null,

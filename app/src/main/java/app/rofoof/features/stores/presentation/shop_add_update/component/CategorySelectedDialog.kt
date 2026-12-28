@@ -91,3 +91,68 @@ fun CategorySelectionDialog(
         }
     )
 }
+
+
+@Composable
+fun CategoryDialog(
+    categories: List<Category>,
+    selectedCategories: Int,
+    onCategorySelected: (Int , String) -> Unit,
+    onDismiss: () -> Unit
+) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = {
+            Text(text = stringResource(R.string.strCategories))
+        },
+        text = {
+            LazyColumn(
+                modifier = Modifier.heightIn(max = 400.dp)
+            ) {
+                items(
+                    items = categories,
+                    key = { it.id }
+                ) { category ->
+
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(top = AppMargin.dim8 , start = AppMargin.dim8)
+                            .clickable {
+                                onCategorySelected(category.id , category.name)
+                            }
+                            .padding(vertical = AppMargin.dim8),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Checkbox(
+                            colors = CheckboxDefaults.colors(
+                                checkedColor = colorPrimary,
+                                uncheckedColor = Color.LightGray,
+                                checkmarkColor = Color.White
+                            ),
+                            checked = category.id == selectedCategories,
+                            onCheckedChange = {
+                                onCategorySelected(category.id , category.name)
+                            },
+                            modifier = Modifier
+                                .padding(AppMargin.dim0)
+                                .size(AppSize.size24),
+                        )
+                        Spacer(modifier = Modifier.width(AppMargin.dim8))
+
+                        Text(
+                            text = category.name,
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = Color.Black
+                        )
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = onDismiss) {
+                Text(text = stringResource(R.string.strSelect))
+            }
+        }
+    )
+}

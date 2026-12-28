@@ -116,6 +116,10 @@
     <string name="strPromotion">Promotion</string>
     <string name="strBranches">Branches</string>
     <string name="strUpdateInfo">Update Info</string>
+    <string name="strAddProduct">Add Producte</string>
+    <string name="strPrice">Price</string>
+    <string name="strOriginalPrice">Original Price</string>
+    <string name="strDiscountPercent">Discount Percent</string>
 
 
 </resources>

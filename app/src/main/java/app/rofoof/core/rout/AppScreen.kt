@@ -42,15 +42,13 @@ sealed class AppScreen(val route: String) {
     //Stores //Shops
     object RegisteredShopScreen : AppScreen(ConstantAppScreenName.REGISTERED_SHOP_SCREEN)
     object AddAndUpdateShopScreen : AppScreen(ConstantAppScreenName.ADD_SHOP_SCREEN)
+    object AddAndUpdateProductScreen : AppScreen(ConstantAppScreenName.ADD_PRODUCT_SCREEN)
     object StoresScreen : AppScreen(ConstantAppScreenName.STORES_SCREEN)
     object StoreDetailsScreen : AppScreen(ConstantAppScreenName.STORE_DETAILS_SCREEN)
     object ShopDetailsScreen : AppScreen(ConstantAppScreenName.SHOP_DETAILS_SCREEN)
     object StoresByCategoryScreen : AppScreen(ConstantAppScreenName.STORES_BY_CATEGORY_SCREEN)
     object PromotionScreen : AppScreen(ConstantAppScreenName.PROMOTION_SCREEN)
     object BranchesScreen : AppScreen(ConstantAppScreenName.BRANCHES_SCREEN)
-
-
-
 
 
 
@@ -82,6 +80,7 @@ object ConstantAppScreenName {
     const val SHOP_DETAILS_SCREEN = "shop_details_screen"
     const val PROMOTION_SCREEN = "promotion_screen"
     const val BRANCHES_SCREEN = "branches_screen"
+    const val ADD_PRODUCT_SCREEN = "add_product_screen"
 
 
 

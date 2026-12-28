@@ -29,6 +29,8 @@ import app.rofoof.features.profile.presentation.recently_viewed.view.RecentlyVie
 import app.rofoof.features.profile.presentation.support.SupportScreen
 import app.rofoof.features.profile.presentation.terms.view.TermsScreen
 import app.rofoof.features.search.presentation.view.SearchScreen
+import app.rofoof.features.stores.presentation.products.view.ProductsScreen
+import app.rofoof.features.stores.presentation.products_add.view.AddAndUpdateProductScreen
 import app.rofoof.features.stores.presentation.shop_add_update.view.AddAndUpdateShopScreen
 import app.rofoof.features.stores.presentation.shops_registered.view.RegisteredShopsScreen
 import app.rofoof.features.stores.presentation.shop_details.view.ShopDetailsScreen
@@ -290,6 +292,49 @@ fun NavigationGraph(
                 snackbarHostState = snackbarHostState,
                 coroutineScope = coroutineScope,
                 categoryID = it.arguments?.getString("id") ?: "0"
+            )
+        }
+
+        composable(
+            route = AppScreen.AddAndUpdateProductScreen.route
+                    + "/{id}" + "/{shopId}"
+            ,
+            arguments = listOf(
+                navArgument(name = "id") {
+                    type = NavType.StringType
+                },
+                navArgument(name = "shopId") {
+                    type = NavType.StringType
+                })
+        ) {
+
+            AddAndUpdateProductScreen(
+                navController = navHostController,
+                paddingValues = paddingValues,
+                mainViewModel = mainViewModel,
+                snackbarHostState = snackbarHostState,
+                coroutineScope = coroutineScope,
+                productId = it.arguments?.getString("id") ?: "0",
+                shopId = it.arguments?.getString("shopId") ?: "0"
+            )
+        }
+
+        composable(
+            route = AppScreen.AddedProductsScreen.route + "/{shopId}"
+            ,
+            arguments = listOf(
+                navArgument(name = "shopId") {
+                    type = NavType.StringType
+                })
+        ) {
+
+           ProductsScreen(
+                navController = navHostController,
+                paddingValues = paddingValues,
+                mainViewModel = mainViewModel,
+                snackbarHostState = snackbarHostState,
+                coroutineScope = coroutineScope,
+               shopId = it.arguments?.getString("shopId") ?: "0"
             )
         }
 
