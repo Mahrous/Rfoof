@@ -35,7 +35,7 @@
     <string name="strTheNameCanContainDigitsAndLettersOnly">The field must contain letters only</string>
     <string name="strTheNameCanNotBeBlank">The Name can\'t be blank</string>
     <string name="strNoData">No Data</string>
-    <string name="strCancel">CANCEL</string>
+    <string name="strCancel">Cancel</string>
     <string name="strYes">Yes</string>
     <string name="strOkay">Okay</string>
     <string name="strHome">Home</string>

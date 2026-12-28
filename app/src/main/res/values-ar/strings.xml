@@ -126,5 +126,28 @@
     <string name="strDiscountPercent">نسبة الخصم</string>
     <string name="strUpdateProduct">تحديث المنتج</string>
     <string name="strFeatured">مميز</string>
+    <string name="strGoodEvening">مساء الخير،</string>
+    <string name="strCheckOutTodaySHotDeals">اكتشف أفضل عروض اليوم</string>
+    <string name="strViewAll">عرض الكل</string>
+    <string name="strStoresAndDeals"><![CDATA[المتاجر والعروض]]></string>
+    <string name="strSearchCategories">ابحث عن التصنيفات...</string>
+    <string name="strOffline">غير متصل</string>
+    <string name="strTopStor">أفضل متجر</string>
+    <string name="strRecentlyAdded">أُضيف حديثًا</string>
+    <string name="strTrending">الأكثر رواجًا</string>
+    <string name="strVisitOnlineStore">زيارة المتجر الإلكتروني</string>
+    <string name="strViews">مشاهدة</string>
+    <string name="strNA">غير متاح</string>
+    <string name="strInternationalDelivery">توصيل دولي</string>
+    <string name="strNo">لا</string>
+    <string name="strOpenHours">ساعات العمل</string>
+    <string name="strLocalDelivery">توصيل محلي</string>
+    <string name="strAboutStore">عن المتجر</string>
+    <string name="strBranch">الفرع</string>
+    <string name="strOpenNow">مفتوح الآن</string>
+    <string name="strClosed">مغلق</string>
+    <string name="strPaymentMethods">طرق الدفع</string>
+    <string name="strProductImage">الصورة</string>
+    <string name="strProductName">اسم المنتج</string>
 
 </resources>
