@@ -28,7 +28,7 @@ interface StoresRemoteDataSource {
 
     suspend fun addProduct(token: String, model: AddAndUpdateProductRequestDto): ResponseDto<Unit>
     suspend fun updateProduct(token: String, model: AddAndUpdateProductRequestDto): ResponseDto<Unit>
-    suspend fun getProducts(token: String, storeId: String): ResponseDto<ProductsResponseDto>
+    suspend fun getProducts(token: String, storeId: String): ResponseDto<List<ProductResponseDto>>
     suspend fun getProduct(token: String, id: String): ResponseDto<ProductResponseDto>
     suspend fun deleteProduct(token: String, id: String): ResponseDto<Unit>
 

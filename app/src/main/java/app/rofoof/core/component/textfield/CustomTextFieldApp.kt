@@ -1,3 +1,4 @@
+
 package app.rofoof.core.component.textfield
 
 import android.annotation.SuppressLint
@@ -18,7 +19,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.ImeAction
@@ -62,49 +62,100 @@ fun CustomTextFieldApp(
     onCountryCodeChanged: (String) -> Unit = {},
     countryCode: String = AppPreferences.getCountryCode()
 ) {
-    var isFirstTime=true
+    var isFirstTime = true
+
     val context = LocalContext.current
     val interactionSource = remember { MutableInteractionSource() }
     val isFocused by interactionSource.collectIsFocusedAsState()
+
     val focusRequester = remember {
         FocusRequester()
     }
+
     val countryCodePicker = MyCountryPicker()
+
     Column {
 
         BasicTextField(
             enabled = isEnabled,
-            value = if (isPhone || isNumber) {
-                if (isNumber(text)) text else ""
-            } else text,
-            onValueChange = {
-                isFirstTime=false
-                if (isPhone || isNumber) {
-                    if (isNumber(it)) onValueChange(it)
-                } else onValueChange(it)
+
+            value = when {
+                isNumber && isText -> {
+                    if (text.matches(Regex("^\\d*\\.?\\d*$"))) text else ""
+                }
+
+                isPhone || isNumber -> {
+                    if (isNumber(text)) text else ""
+                }
+
+                else -> text
             },
-            textStyle = MaterialTheme.typography.titleLarge.copy(color = MaterialTheme.colorScheme.onSurface),
+
+            onValueChange = { value ->
+                isFirstTime = false
+
+                when {
+                    // Decimal numbers
+                    isNumber && isText -> {
+                        if (value.matches(Regex("^\\d*\\.?\\d*$"))) {
+                            onValueChange(value)
+                        }
+                    }
+
+                    // Phone and integer numbers
+                    isPhone || isNumber -> {
+                        if (isNumber(value)) {
+                            onValueChange(value)
+                        }
+                    }
+
+                    // Normal text
+                    else -> {
+                        onValueChange(value)
+                    }
+                }
+            },
+
+            textStyle = MaterialTheme.typography.titleLarge.copy(
+                color = MaterialTheme.colorScheme.onSurface
+            ),
+
             maxLines = maxLine,
             singleLine = singleLine,
             interactionSource = interactionSource,
+
             visualTransformation =
                 if (isPassword) {
-                    if (isVisible) VisualTransformation.None else PasswordVisualTransformation()
+                    if (isVisible) {
+                        VisualTransformation.None
+                    } else {
+                        PasswordVisualTransformation()
+                    }
                 } else {
                     VisualTransformation.None
                 },
+
             keyboardOptions = KeyboardOptions(
                 keyboardType =
                     if (isPassword) KeyboardType.Password
                     else if (isEmail) KeyboardType.Email
+                    else if (isNumber && isText) KeyboardType.Decimal
                     else if (isText) KeyboardType.Text
                     else if (isPhone) KeyboardType.Phone
                     else if (isNumber) KeyboardType.Number
                     else KeyboardType.Text,
-                imeAction = if (isDone) ImeAction.Done else ImeAction.Next
+
+                imeAction = if (isDone) {
+                    ImeAction.Done
+                } else {
+                    ImeAction.Next
+                }
             ),
+
             cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
+
             decorationBox = { innerTextField ->
+
                 Row(
                     modifier =
                         if (isFocused) {
@@ -122,7 +173,8 @@ fun CustomTextFieldApp(
                                 .height(height)
                                 .fillMaxWidth()
                                 .focusRequester(focusRequester)
-                        } else if (isError  ) {
+
+                        } else if (isError) {
                             Modifier
                                 .padding(horizontal = padding)
                                 .border(
@@ -137,6 +189,7 @@ fun CustomTextFieldApp(
                                 .height(height)
                                 .fillMaxWidth()
                                 .focusRequester(focusRequester)
+
                         } else {
                             Modifier
                                 .padding(horizontal = padding)
@@ -153,17 +206,26 @@ fun CustomTextFieldApp(
                                 .fillMaxWidth()
                                 .focusRequester(focusRequester)
                         },
+
                     verticalAlignment = Alignment.CenterVertically
+
                 ) {
+
                     if (isPhone) {
+
                         countryCodePicker.CountryCodeDialog(
                             isEnabled = isEnabled,
+
                             pickedCountry = {
                                 onCountryCodeChanged(it.countryPhoneCode)
-                                isFirstTime=false
+                                isFirstTime = false
 
-                                Log.e("TAG", "CustomTextFieldApp: isFocused = $isFocused", )
+                                Log.e(
+                                    "TAG",
+                                    "CustomTextFieldApp: isFocused = $isFocused"
+                                )
                             },
+
                             defaultSelectedCountry = getLibCountries().single {
 
                                 when (countryCode) {
@@ -184,23 +246,29 @@ fun CustomTextFieldApp(
                                         it.countryCode == "eg"
                                     }
                                 }
-
-
                             },
+
                             dialogSearch = true,
                             dialogRounded = 22,
                             isOnlyFlagShow = false,
+
                             modifier = Modifier
                                 .background(colorWhite)
                         )
                     }
+
                     if (leadingIcon != null) {
                         leadingIcon()
                     } else {
-                        Spacer(modifier = Modifier.width(AppMargin.dim8))
+                        Spacer(
+                            modifier = Modifier.width(AppMargin.dim8)
+                        )
                     }
 
-                    Box(modifier = Modifier.weight(1.0f),contentAlignment = Alignment.CenterStart) {
+                    Box(
+                        modifier = Modifier.weight(1.0f),
+                        contentAlignment = Alignment.CenterStart
+                    ) {
 
                         if (text.isEmpty()) {
                             Text(
@@ -210,30 +278,33 @@ fun CustomTextFieldApp(
                                 textAlign = TextAlign.Center
                             )
                         }
-                        Box(modifier = Modifier.fillMaxWidth()) {
+
+                        Box(
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
                             innerTextField()
                         }
                     }
 
-
-
                     if (trailingIcon != null) {
                         trailingIcon()
                     } else {
-                        Spacer(modifier = Modifier.padding(AppMargin.dim8))
+                        Spacer(
+                            modifier = Modifier.padding(AppMargin.dim8)
+                        )
                     }
                 }
-            },
+            }
         )
 
-
-        if (isError)
+        if (isError) {
             Text(
-                text = if (isError) errorMessage!!.asString(context) else "",
+                text = errorMessage!!.asString(context),
                 color = MaterialTheme.colorScheme.error,
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = padding)
             )
+        }
     }
 }

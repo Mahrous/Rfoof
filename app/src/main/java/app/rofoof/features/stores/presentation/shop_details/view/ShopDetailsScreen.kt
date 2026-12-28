@@ -84,7 +84,6 @@ private fun Content(
     Column(
         modifier = Modifier
             .fillMaxSize()
-
             .background(backgroundColor)
             .verticalScroll(rememberScrollState())
             .statusBarsPadding()

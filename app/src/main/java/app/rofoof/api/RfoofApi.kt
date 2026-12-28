@@ -224,7 +224,7 @@ interface RfoofApi {
 
 
     @Multipart
-    @POST("products/{id}")
+    @POST("products/{id}/")
     suspend fun updateProduct(
         @Header("Authorization") token: String,
         @Path("id") id: String,
@@ -242,11 +242,10 @@ interface RfoofApi {
     ): ResponseDto<Unit>
 
 
-    @GET("products/")
+    @GET("products/mine/")
     suspend fun getProducts(
         @Header("Authorization") token: String,
-        @Query("store") storeId: String
-    ): ResponseDto<ProductsResponseDto>
+    ): ResponseDto<List<ProductResponseDto>>
 
 
     @GET("products/{id}/")
@@ -259,7 +258,6 @@ interface RfoofApi {
     @DELETE("products/{id}/")
     suspend fun deleteProduct(
         @Header("Authorization") token: String,
-
         @Path("id") id: String
     ): ResponseDto<Unit>
 

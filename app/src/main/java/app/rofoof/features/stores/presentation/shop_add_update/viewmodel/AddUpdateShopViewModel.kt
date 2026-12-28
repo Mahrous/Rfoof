@@ -17,8 +17,10 @@ import app.rofoof.features.categories.domain.usecase.CategoryUseCase
 import app.rofoof.features.stores.domain.model.AddAndUpdateStoreRequest
 import app.rofoof.features.stores.domain.model.Store
 import app.rofoof.features.stores.domain.usecase.CreateStoresUseCase
+import app.rofoof.features.stores.domain.usecase.DeleteStoreUseCase
 import app.rofoof.features.stores.domain.usecase.GetStoreDetailsUseCase
 import app.rofoof.features.stores.domain.usecase.UpdateStoresUseCase
+import app.rofoof.features.stores.presentation.shop_details.viewmodel.ShopDetailsEvent
 
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
@@ -35,20 +37,22 @@ class AddUpdateShopViewModel @Inject constructor(
     private val validateAnyFieldUseCase: ValidateAnyFieldUseCase,
     private val categoryUseCase: CategoryUseCase,
     private val storeDetailsUseCase: GetStoreDetailsUseCase,
+    private val deleteStoreUseCase: DeleteStoreUseCase,
 
     ) : ViewModel() {
 
 
     var formState by mutableStateOf(AddShopState())
 
-    private val _createStoreState =
-        mutableStateOf<DataState<Unit>>(DataState.Init)
-    val createStoreState: State<DataState<Unit>> =
-        _createStoreState
+    private val _createStoreState = mutableStateOf<DataState<Unit>>(DataState.Init)
+    val createStoreState: State<DataState<Unit>> = _createStoreState
+
+    private val _deleteShopState = mutableStateOf<DataState<Unit>>(DataState.Init)
+    val deleteShopState: State<DataState<Unit>> = _deleteShopState
 
     private val _categoryState = mutableStateOf<DataState<Categories>>(DataState.Init)
-
     private val _shopDetailsState = mutableStateOf<DataState<Store>>(DataState.Init)
+
 
     var categories: List<Category> = emptyList()
 
@@ -151,6 +155,9 @@ class AddUpdateShopViewModel @Inject constructor(
 
                     }
                 }
+                AddShopEvent.DeleteStore -> {
+                    deleteStore()
+                }
 
                 is AddShopEvent.CoverChanged -> {
                     val filePart = uploadPhoto(event.cover!!, "cover")
@@ -176,6 +183,13 @@ class AddUpdateShopViewModel @Inject constructor(
             }
         }
     }
+
+    private suspend fun deleteStore() {
+        deleteStoreUseCase.execute(formState.shopId).collect {
+            _deleteShopState.value = it
+        }
+    }
+
 
     private suspend fun getShopDetails() {
         storeDetailsUseCase.execute(formState.shopId).collect {
@@ -411,6 +425,8 @@ sealed class AddShopEvent {
     data class LogoChanged(val logo: File?) : AddShopEvent()
     data class CoverChanged(val cover: File?) : AddShopEvent()
     data class SetShopID(val shopId: String) : AddShopEvent()
+    object DeleteStore : AddShopEvent()
+
 
 }
 

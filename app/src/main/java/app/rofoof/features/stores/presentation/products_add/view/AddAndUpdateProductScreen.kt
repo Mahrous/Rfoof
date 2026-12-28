@@ -91,7 +91,10 @@ fun AddAndUpdateProductScreen(
     ComposableLifecycle { _, event ->
         when (event) {
             Lifecycle.Event.ON_CREATE -> {
-                viewModel.onEvent(AddAndUpdateEvent.SetShopID(productId))
+                if (productId != "0") {
+                    viewModel.onEvent(AddAndUpdateEvent.ChangeProductId(productId))
+
+                }
                 viewModel.onEvent(AddAndUpdateEvent.SetShopID(shopId))
             }
 
@@ -145,9 +148,9 @@ private fun Content(
                 MainAppBar(
                     title = stringResource(id =
                         if (productId == "0")
-                        R.string.strRegisterNewShop
+                        R.string.strAddProduct
                         else
-                        R.string.strShopInfo
+                        R.string.strUpdateProduct
 
                     ),
                     onBackClick = {
@@ -156,7 +159,9 @@ private fun Content(
                     withTrailingView = productId != "0",
                     trailingView = {
                         IconButton(
-                            onClick = {  },
+                            onClick = {
+                                viewModel.onEvent(AddAndUpdateEvent.DeleteProduct)
+                            },
                             modifier = Modifier
                                 .background(
                                     color = colorWhite,
@@ -319,8 +324,7 @@ private fun Content(
                 Spacer(modifier = Modifier.height(AppMargin.dim24))
 
 
-// WhatsApp Link
-                CustomTextFieldWithTitle(
+              CustomTextFieldWithTitle(
                     placeholder = stringResource(id = R.string.strPrice),
                     onValueChange = {
                         viewModel.onEvent(AddAndUpdateEvent.ChangePrice(it))
@@ -330,7 +334,7 @@ private fun Content(
                     isPhone = false,
                     isDone = false,
                     isRequired = true,
-                    isText = false,
+                    isText = true,
                     isNumber = true,
                     singleLine = true,
                     isError = viewModel.formState.priceError != null,
@@ -350,8 +354,9 @@ private fun Content(
                     padding = 0.dp,
                     isPhone = false,
                     isDone = false,
+                    isNumber = true,
                     isRequired = true,
-                    isText = false,
+                    isText = true,
                     singleLine = true,
                     isError = viewModel.formState.originalPriceError != null,
                     errorMessage = viewModel.formState.originalPriceError,
@@ -388,7 +393,7 @@ private fun Content(
 
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier.padding(top = AppMargin.dim8 , start = AppMargin.dim8)
+                    modifier = Modifier.padding(start = AppMargin.dim8)
                 )
                 {
                     Checkbox(
@@ -408,7 +413,7 @@ private fun Content(
                     )
                     Spacer(modifier = Modifier.width(AppMargin.dim8))
                     Text(
-                        text = stringResource(id = R.string.strOnline),
+                        text = stringResource(id = R.string.strFeatured),
                         style = MaterialTheme.typography.titleMedium,
                         color = Color.Black
                     )

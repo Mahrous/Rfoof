@@ -90,6 +90,7 @@ class AddUpdateProductViewModel @Inject constructor(
                     formState = formState.copy(nameEn = event.nameEn)
                     validateNameEn()
                 }
+
                 is AddAndUpdateEvent.ChangeIsFeatured -> {
                     formState = formState.copy(isFeatured = event.isFeatured)
                 }
@@ -137,7 +138,7 @@ class AddUpdateProductViewModel @Inject constructor(
 
 
                 is AddAndUpdateEvent.LogoChanged -> {
-                    val filePart = uploadPhoto(event.logo!!,)
+                    val filePart = uploadPhoto(event.logo!!)
                     formState = formState.copy(logo = filePart)
                 }
 
@@ -147,9 +148,18 @@ class AddUpdateProductViewModel @Inject constructor(
                 }
 
 
+                is AddAndUpdateEvent.DeleteProduct -> {
+                    deleteProduct()
+                }
 
-               is AddAndUpdateEvent.DeleteProduct ->  { deleteProduct()}
-               is AddAndUpdateEvent.GetProduct -> {getProduct()}
+                is AddAndUpdateEvent.GetProduct -> {
+                    getProduct()
+                }
+
+                is AddAndUpdateEvent.ChangeProductId -> {
+                    formState = formState.copy(productId = event.productId)
+                    getProduct()
+                }
             }
         }
     }
@@ -162,6 +172,11 @@ class AddUpdateProductViewModel @Inject constructor(
 
             if (result is DataState.Success) {
                 categories = result.data.results
+                if (formState.categoryId != 0) {
+                    val category = categories.find { it.id == formState.categoryId }
+                    formState = formState.copy(categoryName = category?.name ?: "i am mahrous")
+                }
+
             }
         }
     }
@@ -182,17 +197,19 @@ class AddUpdateProductViewModel @Inject constructor(
                     descriptionEn = result.data.descriptionEn,
                     descriptionAr = result.data.descriptionAr,
                     nameAr = result.data.nameAr,
-                    logoUrl = result.data.url,
+                    logoUrl = result.data.image,
                     shopId = result.data.store.toString(),
                     originalPrice = result.data.originalPrice,
                     productId = result.data.id.toString(),
                 )
+                if (categories.isNotEmpty()) {
+                    val category = categories.find { it.id == formState.categoryId }
+                    formState = formState.copy(categoryName = category?.name ?: "i am toto")
+                }
 
             }
         }
     }
-
-
 
 
     private suspend fun addProduct() {
@@ -347,6 +364,7 @@ sealed class AddAndUpdateEvent {
     data class ChangeOriginalPrice(val originalPrice: String) : AddAndUpdateEvent()
     data class LogoChanged(val logo: File?) : AddAndUpdateEvent()
     data class SetShopID(val shopId: String) : AddAndUpdateEvent()
+    data class ChangeProductId(val productId: String) : AddAndUpdateEvent()
 
 
     object AddProduct : AddAndUpdateEvent()

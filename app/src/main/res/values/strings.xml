@@ -120,6 +120,8 @@
     <string name="strPrice">Price</string>
     <string name="strOriginalPrice">Original Price</string>
     <string name="strDiscountPercent">Discount Percent</string>
+    <string name="strUpdateProduct">Update Product</string>
+    <string name="strFeatured">Featured</string>
 
 
 </resources>

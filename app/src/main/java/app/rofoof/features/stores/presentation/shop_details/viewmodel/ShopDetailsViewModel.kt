@@ -9,7 +9,9 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import app.rofoof.core.common.DataState
 import app.rofoof.features.stores.domain.model.Store
+import app.rofoof.features.stores.domain.usecase.DeleteStoreUseCase
 import app.rofoof.features.stores.domain.usecase.GetStoreDetailsUseCase
+import app.rofoof.features.stores.presentation.store_details.viewmodel.StoreDetailsEvent
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
 import java.net.SocketTimeoutException
@@ -26,6 +28,10 @@ class ShopDetailsViewModel @Inject constructor(
 
     private val _shopDetailsState = mutableStateOf<DataState<Store>>(DataState.Init)
     val shopDetailsState: State<DataState<Store>> = _shopDetailsState
+
+
+
+
     var formState by mutableStateOf(ShopDetailsState())
 
 
@@ -37,7 +43,6 @@ class ShopDetailsViewModel @Inject constructor(
             }
         }
     }
-
 
     fun onEvent(event: ShopDetailsEvent) {
         viewModelScope.launch {
@@ -55,6 +60,7 @@ class ShopDetailsViewModel @Inject constructor(
                     is ShopDetailsEvent.SetShopName -> {
                         formState = formState.copy(shopName = event.shopName)
                     }
+
                 }
             } catch (exception: CancellationException) {
                 throw exception
@@ -81,5 +87,6 @@ sealed class ShopDetailsEvent {
    object GetShopDetails: ShopDetailsEvent()
     data class SetShopID(val shopId: String) : ShopDetailsEvent()
     data class SetShopName(val shopName: String) : ShopDetailsEvent()
+
 
 }

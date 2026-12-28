@@ -142,8 +142,8 @@ class StoresRemoteDataSourceImpl @Inject constructor(
     override suspend fun getProducts(
         token: String,
         storeId: String
-    ): ResponseDto<ProductsResponseDto> {
-        return api.getProducts(token = token, storeId = storeId)
+    ): ResponseDto<List<ProductResponseDto>> {
+        return api.getProducts(token = token)
     }
 
     override suspend fun getProduct(

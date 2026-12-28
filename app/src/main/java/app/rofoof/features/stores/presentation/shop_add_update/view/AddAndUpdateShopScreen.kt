@@ -77,9 +77,15 @@ fun AddAndUpdateShopScreen(
     }
 
 
+    val deleteShopState = viewModel.deleteShopState.value
 
     LaunchedEffect(createShopState) {
         if (createShopState is DataState.Success) {
+            navController.popBackStack()
+        }
+    }
+    LaunchedEffect(deleteShopState) {
+        if (deleteShopState is DataState.Success) {
             navController.popBackStack()
         }
     }
@@ -113,6 +119,7 @@ private fun Content(
     shopId: String
 ) {
     val context = LocalContext.current
+
 
     Box(
         modifier = Modifier
@@ -151,7 +158,9 @@ private fun Content(
                     withTrailingView = shopId != "0",
                     trailingView = {
                         IconButton(
-                            onClick = {  },
+                            onClick = {
+                                viewModel.onEvent(AddShopEvent.DeleteStore)
+                            },
                             modifier = Modifier
                                 .background(
                                     color = colorWhite,

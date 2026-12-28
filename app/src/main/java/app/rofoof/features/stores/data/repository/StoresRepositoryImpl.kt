@@ -17,6 +17,7 @@ import app.rofoof.features.stores.data.mapper.mapFromModel4
 import app.rofoof.features.stores.data.mapper.mapFromModel5
 import app.rofoof.features.stores.data.mapper.mapListFromModel
 import app.rofoof.features.stores.data.response.BranchesResponseDto
+import app.rofoof.features.stores.data.response.ProductResponseDto
 import app.rofoof.features.stores.domain.model.AddAndUpdateBranchRequest
 import app.rofoof.features.stores.domain.model.AddAndUpdateProductRequest
 import app.rofoof.features.stores.domain.model.AddAndUpdateStoreRequest
@@ -32,6 +33,7 @@ import org.json.JSONObject
 import retrofit2.HttpException
 
 import javax.inject.Inject
+import kotlin.collections.map
 
 class StoresRepositoryImpl @Inject constructor(
     private val storesRemoteDataSource: StoresRemoteDataSource,
@@ -367,7 +369,7 @@ class StoresRepositoryImpl @Inject constructor(
         }
 
 
-    override suspend fun getProducts(storeId: String): Flow<DataState<ProductsResponse>>  =
+    override suspend fun getProducts(storeId: String): Flow<DataState<List<Product>>>  =
         flow{
             emit(DataState.Loading)
             if (checkInternet.isCheck()) {
@@ -378,7 +380,7 @@ class StoresRepositoryImpl @Inject constructor(
                     )
 
                     if (response.code == Constants.SUCCESS || response.code == Constants.SUCCESS_BUT_PENDING) {
-                        emit(DataState.Success(data = response.data!!.mapFromModel13()))
+                        emit(DataState.Success(data = response.data!!.map { it.mapFromModel12() }))
                         Log.e("TAG", "login:response.data ${response.data}", )
 
                     } else {

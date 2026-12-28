@@ -29,7 +29,7 @@ import app.rofoof.features.profile.presentation.recently_viewed.view.RecentlyVie
 import app.rofoof.features.profile.presentation.support.SupportScreen
 import app.rofoof.features.profile.presentation.terms.view.TermsScreen
 import app.rofoof.features.search.presentation.view.SearchScreen
-import app.rofoof.features.stores.presentation.products.view.ProductsScreen
+import app.rofoof.features.stores.presentation.products.view.AddedProductsScreen
 import app.rofoof.features.stores.presentation.products_add.view.AddAndUpdateProductScreen
 import app.rofoof.features.stores.presentation.shop_add_update.view.AddAndUpdateShopScreen
 import app.rofoof.features.stores.presentation.shops_registered.view.RegisteredShopsScreen
@@ -328,7 +328,7 @@ fun NavigationGraph(
                 })
         ) {
 
-           ProductsScreen(
+           AddedProductsScreen(
                 navController = navHostController,
                 paddingValues = paddingValues,
                 mainViewModel = mainViewModel,
