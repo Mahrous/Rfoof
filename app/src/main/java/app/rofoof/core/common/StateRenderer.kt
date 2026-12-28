@@ -17,6 +17,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
@@ -96,8 +97,8 @@ fun CustomLoadingDialog(
 
 @Composable
 fun EmptyStateScreen(
-    text: String ,
-    painter: Painter
+    text: String = stringResource(id = R.string.strNoData) ,
+    painter: Painter = painterResource(id = R.drawable.ic_shop_icon)
 ) {
     Column(
         modifier = Modifier.fillMaxSize(),

@@ -83,6 +83,7 @@ fun ProfileScreen(
         }
     }
 
+
     if (viewModel.formState.isChangeLanguageBottomSheetOpened) {
         LanguageBottomSheet(
             selectedLanguage = viewModel.formState.currentLanguage,
@@ -304,7 +305,7 @@ private fun Content(
                 Column {
                     ProfileMenuItem(
                         painterResource(id = app.rofoof.R.drawable.ic_language_icon),
-                        "Language",
+                        stringResource(id = R.string.strLanguage),
                         onClick = {
                             viewModel.onEvent(ProfileEvent.IsChangeLanguageBottomSheetOpened(true))
                         },
@@ -370,21 +371,21 @@ private fun Content(
                         thickness = 1.dp,
                         color = softWhiteColor
                     )
-                    ProfileMenuItem(
-                        icon = painterResource(id = R.drawable.ic_globe_icon),
-                        title = stringResource(id = R.string.strDeleteAccount),
-                        titleColor = Color(0xFFD32F2F),
-                        iconColor = Color(0xFFD32F2F),
-                        onClick = {
-
-                            viewModel.onEvent(ProfileEvent.IsDeleteAccountDialogOpened(true))
-
-                        })
-                    HorizontalDivider(
-                        modifier = Modifier.padding(horizontal = AppMargin.dim16),
-                        thickness = 1.dp,
-                        color = softWhiteColor
-                    )
+//                    ProfileMenuItem(
+//                        icon = painterResource(id = R.drawable.ic_globe_icon),
+//                        title = stringResource(id = R.string.strDeleteAccount),
+//                        titleColor = Color(0xFFD32F2F),
+//                        iconColor = Color(0xFFD32F2F),
+//                        onClick = {
+//
+//                            viewModel.onEvent(ProfileEvent.IsDeleteAccountDialogOpened(true))
+//
+//                        })
+//                    HorizontalDivider(
+//                        modifier = Modifier.padding(horizontal = AppMargin.dim16),
+//                        thickness = 1.dp,
+//                        color = softWhiteColor
+//                    )
                     ProfileMenuItem(
                         icon = painterResource(id = R.drawable.ic_logout_icon),
                         title = stringResource(id = R.string.strLogout),

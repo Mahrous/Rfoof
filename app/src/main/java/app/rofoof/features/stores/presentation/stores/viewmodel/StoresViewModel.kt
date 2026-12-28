@@ -149,13 +149,13 @@ sealed class StoresEvent {
 
 data class StoresState(
     val filters: List<Category> = listOf(
-        Category(id = 7, name = "Favourites", isSelected = false, isFavorite = true),
-        Category(id = 1, name = "all", isSelected = true),
-        Category(id = 2, name = "Trending", isSelected = false, isTrending = true),
-        Category(id = 3, name = "Recommended", isSelected = false, isRecommended = true),
-        Category(id = 4, name = "Recently Added", isSelected = false, isRecentlyAdded = true),
-        Category(id = 5, name = "Top Rated", isSelected = false, isTopRated = true),
-        Category(id = 6, name = "Offers", isSelected = false, isOffers = true)
+        Category(id = 7, name = "Favourites", nameAr = "المفضلة", isSelected = false, isFavorite = true),
+        Category(id = 1, name = "All", nameAr = "الكل", isSelected = true),
+        Category(id = 2, name = "Trending", nameAr = "الأكثر رواجًا", isSelected = false, isTrending = true),
+        Category(id = 3, name = "Recommended", nameAr = "موصى به", isSelected = false, isRecommended = true),
+        Category(id = 4, name = "Recently Added", nameAr = "أُضيف حديثًا", isSelected = false, isRecentlyAdded = true),
+        Category(id = 5, name = "Top Rated", nameAr = "الأعلى تقييمًا", isSelected = false, isTopRated = true),
+        Category(id = 6, name = "Offers", nameAr = "العروض", isSelected = false, isOffers = true)
     ),
 
     val selectedFilter: Category = filters[1]

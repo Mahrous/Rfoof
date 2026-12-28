@@ -5,6 +5,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -37,8 +38,8 @@ fun ErrorScreen(
 ) {
     Column(
         modifier = Modifier
+            .fillMaxSize()
             .padding(AppMargin.dim16)
-            .padding(top = 60.dp)
             .background(color = MaterialTheme.colorScheme.background, shape = RectangleShape),
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
@@ -70,7 +71,7 @@ fun ErrorScreen(
 @Composable
 fun EmptyData(
     modifier: Modifier = Modifier,
-    painter: Painter = painterResource(id = R.drawable.empty_data),
+    painter: Painter = painterResource(id = R.drawable.ic_shop_icon),
     text: String = stringResource(id = R.string.strNoData),
     text2: String = ""
 ) {

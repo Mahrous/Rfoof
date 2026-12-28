@@ -30,6 +30,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.navigation.NavController
 import app.rofoof.R
 import app.rofoof.core.common.DataState
+import app.rofoof.core.common.EmptyStateScreen
 import app.rofoof.core.component.ComposableLifecycle
 import app.rofoof.core.component.appbar.MainAppBar
 import app.rofoof.core.component.error_screen.ErrorScreen
@@ -152,6 +153,9 @@ private fun Content(
             }
 
             is DataState.Success -> {
+                if (viewModel.formState.stores.isEmpty()) {
+                    EmptyStateScreen()
+                } else {
                 LazyColumn(
                     modifier = Modifier.fillMaxSize(),
                     contentPadding = PaddingValues(AppMargin.dim16),
@@ -166,7 +170,7 @@ private fun Content(
                             })
                     }
                 }
-            }
+            }}
 
             is DataState.Failure -> {
                 ErrorScreen()

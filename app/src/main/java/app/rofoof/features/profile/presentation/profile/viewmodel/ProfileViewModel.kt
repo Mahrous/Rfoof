@@ -156,7 +156,7 @@ data class ProfileState(
     val isChangeLanguageBottomSheetOpened: Boolean = false,
     val isLogeOutBottomSheetOpened: Boolean = false,
     val isDeleteAccountDialogOpened: Boolean = false,
-    val currentLanguage: String = "",
+    val currentLanguage: String = AppPreferences.getLocale(),
     val unReadNotificationsCount: Int = 0,
 
-)
+    )

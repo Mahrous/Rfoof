@@ -28,6 +28,7 @@ import app.rofoof.core.app.AppPreferences
 import app.rofoof.core.component.ComposableLifecycle
 import app.rofoof.core.rout.AppScreen
 import app.rofoof.core.theme.colorPrimary
+import app.rofoof.features.main.MainEvent
 import app.rofoof.features.main.MainViewModel
 
 import kotlinx.coroutines.CoroutineScope
@@ -42,6 +43,8 @@ fun SplashScreen(
     coroutineScope: CoroutineScope
 ) {
     val context = LocalContext.current
+
+    mainViewModel.onEvent(MainEvent.VisibleBottomNavigationChange(false))
 
     BackHandler(true) {
         (context as Activity).finish()

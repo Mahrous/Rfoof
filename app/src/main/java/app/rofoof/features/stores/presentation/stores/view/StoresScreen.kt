@@ -32,6 +32,7 @@ import app.rofoof.core.common.DataState
 import app.rofoof.core.component.appbar.MainAppBar
 import app.rofoof.core.component.error_screen.ErrorScreen
 import app.rofoof.core.component.shimer.StoreListShimmer
+import app.rofoof.core.functions.getLocalizedName
 import app.rofoof.core.rout.AppScreen
 import app.rofoof.core.theme.AppCornerShape
 import app.rofoof.core.theme.AppMargin
@@ -121,7 +122,7 @@ private fun Content(
                             color = if (isSelected) colorPrimary else Color.White
                         ) {
                             Text(
-                                text = category.name,
+                                text = getLocalizedName(category.nameAr ?:"", category.name),
                                 modifier = Modifier.padding(
                                     horizontal = AppMargin.dim16,
                                     vertical = AppMargin.dim8

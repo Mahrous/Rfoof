@@ -145,6 +145,7 @@
     <string name="strPaymentMethods">Payment Methods</string>
     <string name="strProductImage">Image</string>
     <string name="strProductName">Product Name</string>
+    <string name="strLanguage">Language</string>
 
 
 </resources>

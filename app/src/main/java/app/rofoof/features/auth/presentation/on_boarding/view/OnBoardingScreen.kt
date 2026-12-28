@@ -57,6 +57,7 @@ import app.rofoof.features.auth.presentation.on_boarding.viewmodel.OnBoardingEve
 import app.rofoof.features.auth.presentation.on_boarding.viewmodel.OnBoardingEvents
 import app.rofoof.features.auth.presentation.on_boarding.viewmodel.OnBoardingViewModel
 import app.rofoof.features.auth.presentation.verification.viewmodel.VerificationEvents
+import app.rofoof.features.main.MainEvent
 import app.rofoof.features.main.MainViewModel
 
 import kotlinx.coroutines.CoroutineScope
@@ -71,7 +72,9 @@ fun OnBoardingScreen(
     coroutineScope: CoroutineScope
 ) {
     val context = LocalContext.current
-val viewModel : OnBoardingViewModel = hiltViewModel()
+    val viewModel: OnBoardingViewModel = hiltViewModel()
+    mainViewModel.onEvent(MainEvent.VisibleBottomNavigationChange(false))
+
     BackHandler(true) {
         (context as Activity).finish()
     }
@@ -116,10 +119,6 @@ val viewModel : OnBoardingViewModel = hiltViewModel()
 }
 
 
-
-
-
-
 @Composable
 private fun Content(
     navController: NavController,
@@ -138,7 +137,8 @@ private fun Content(
             stringResource(app.rofoof.R.string.onboarding_a_description_str),
             0
         ), OnboardingItem(
-            app.rofoof.R.drawable.ic_gift_icon, stringResource(app.rofoof.R.string.find_deals_offers),
+            app.rofoof.R.drawable.ic_gift_icon,
+            stringResource(app.rofoof.R.string.find_deals_offers),
             stringResource(app.rofoof.R.string.onboarding_b_description_str),
             1
         ), OnboardingItem(
@@ -182,7 +182,7 @@ private fun Content(
                     }
                 },
                 onSkipClicked = {
-                   navController.navigate(AppScreen.HomeScreen.route) {
+                    navController.navigate(AppScreen.HomeScreen.route) {
                         popUpTo(AppScreen.OnBoardingScreen.route) {
                             inclusive = true
                         }
@@ -192,14 +192,14 @@ private fun Content(
     }
 
 
-
 }
 
 
 @Composable
 fun OnboardingHeader() {
     Image(
-        painter = painterResource(id = app.rofoof.R.drawable.ic_logo_icon), contentDescription = "logo"
+        painter = painterResource(id = app.rofoof.R.drawable.ic_logo_icon),
+        contentDescription = "logo"
     )
 }
 
@@ -331,15 +331,15 @@ fun PhoneSection(
 
         Spacer(Modifier.height(AppMargin.dim16))
 
-        TextButton(
-            onClick = onSkipClicked, modifier = Modifier.align(
-                Alignment.CenterHorizontally
-            )
-        ) {
-            Text(
-                text = stringResource(R.string.skip_for_now_str), color = colorPrimary
-            )
-        }
+//        TextButton(
+//            onClick = onSkipClicked, modifier = Modifier.align(
+//                Alignment.CenterHorizontally
+//            )
+//        ) {
+//            Text(
+//                text = stringResource(R.string.skip_for_now_str), color = colorPrimary
+//            )
+//        }
 
         Spacer(Modifier.height(18.dp))
     }

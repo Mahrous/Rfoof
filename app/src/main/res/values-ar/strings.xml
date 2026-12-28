@@ -16,11 +16,11 @@
     <string name="resend_code_str">%1$s إعادة إرسال الرمز</string>
     <string name="sending_code_str">إرسال الرمز…</string>
     <string name="resend_code_option_str">إعادة إرسال الرمز</string>
-    <string name="complete_your_profile_str">Complete your profile</string>
+    <string name="complete_your_profile_str">أكمل ملفك الشخصي</string>
     <string name="start_using_rofoof_by_filling_info_below_str">Start using Rofoof by filling info below</string>
-    <string name="full_name_str">"Full name "</string>
-    <string name="your_full_name_str">your full name</string>
-    <string name="email_str">"Email "</string>
+    <string name="full_name_str">الاسم الكامل</string>
+    <string name="your_full_name_str">اسمك الكامل</string>
+    <string name="email_str">البريد الإلكتروني</string>
     <string name="get_started_option_str">Get Started</string>
     <string name="about_rfoof_title_str">About Rfoof</string>
 
@@ -43,7 +43,7 @@
     <string name="strOrders">الطلبات</string>
     <string name="strHome">الرئيسية</string>
     <string name="strRewards">المكافئات</string>
-    <string name="strProfile">الملف الشخصي</string>
+    <string name="strProfile">ملفي</string>
     <string name="strCart">السلة</string>
     <string name="strNoNetwork">لا يوجد اتصال بالشبكة</string>
     <string name="strTryAgain">حاول مرة أخرى</string>
@@ -149,5 +149,6 @@
     <string name="strPaymentMethods">طرق الدفع</string>
     <string name="strProductImage">الصورة</string>
     <string name="strProductName">اسم المنتج</string>
+    <string name="strLanguage">اللغة</string>
 
 </resources>
