@@ -2,7 +2,6 @@ package app.rofoof.features.profile.presentation.profile.view
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -22,8 +21,6 @@ import app.rofoof.features.main.MainEvent
 import app.rofoof.features.main.MainViewModel
 import kotlinx.coroutines.CoroutineScope
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.Switch
-import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
@@ -46,9 +43,8 @@ import app.rofoof.core.functions.shareText
 import app.rofoof.core.rout.AppScreen
 import app.rofoof.core.theme.AppCornerShape
 import app.rofoof.core.theme.AppMargin
-import app.rofoof.core.theme.AppSize
 import app.rofoof.core.theme.backgroundColor
-import app.rofoof.core.theme.colorDivider
+import app.rofoof.core.theme.softWhiteColor
 import app.rofoof.core.theme.colorPrimary
 import app.rofoof.core.theme.colorWhite
 import app.rofoof.features.profile.presentation.profile.component.DeleteAccountDialog
@@ -211,7 +207,7 @@ private fun Content(
                     HorizontalDivider(
                         modifier = Modifier.padding(horizontal = 16.dp),
                         thickness = 1.dp,
-                        color = colorDivider
+                        color = softWhiteColor
                     )
                     ProfileMenuItem(
                         painterResource(id = R.drawable.ic_register_store_icon),
@@ -274,7 +270,7 @@ private fun Content(
                     HorizontalDivider(
                         modifier = Modifier.padding(horizontal = AppMargin.dim16),
                         thickness = 1.dp,
-                        color = colorDivider
+                        color = softWhiteColor
                     )
 //                    ProfileMenuItem(
 //                        painterResource(id = R.drawable.ic_discount_icon),
@@ -317,7 +313,7 @@ private fun Content(
                     HorizontalDivider(
                         modifier = Modifier.padding(horizontal = AppMargin.dim16),
                         thickness = 1.dp,
-                        color = colorDivider,
+                        color = softWhiteColor,
                     )
                     ProfileMenuItem(
                         painterResource(id = app.rofoof.R.drawable.ic_terms_icon),
@@ -328,7 +324,7 @@ private fun Content(
                     HorizontalDivider(
                         modifier = Modifier.padding(horizontal = AppMargin.dim16),
                         thickness = 1.dp,
-                        color = colorDivider
+                        color = softWhiteColor
                     )
                     ProfileMenuItem(
                         painterResource(id = app.rofoof.R.drawable.ic_support_icon),
@@ -339,7 +335,7 @@ private fun Content(
                     HorizontalDivider(
                         modifier = Modifier.padding(horizontal = AppMargin.dim16),
                         thickness = 1.dp,
-                        color = colorDivider
+                        color = softWhiteColor
                     )
                     ProfileMenuItem(
                         painterResource(id = app.rofoof.R.drawable.ic_smart_phone_icon),
@@ -350,7 +346,7 @@ private fun Content(
                     HorizontalDivider(
                         modifier = Modifier.padding(horizontal = AppMargin.dim16),
                         thickness = 1.dp,
-                        color = colorDivider
+                        color = softWhiteColor
                     )
                     ProfileMenuItem(
                         painterResource(id = R.drawable.ic_star_icon),
@@ -361,7 +357,7 @@ private fun Content(
                     HorizontalDivider(
                         modifier = Modifier.padding(horizontal = AppMargin.dim16),
                         thickness = 1.dp,
-                        color = colorDivider
+                        color = softWhiteColor
                     )
                     ProfileMenuItem(
                         painterResource(id = R.drawable.ic_share_icon),
@@ -372,7 +368,7 @@ private fun Content(
                     HorizontalDivider(
                         modifier = Modifier.padding(horizontal = AppMargin.dim16),
                         thickness = 1.dp,
-                        color = colorDivider
+                        color = softWhiteColor
                     )
                     ProfileMenuItem(
                         icon = painterResource(id = R.drawable.ic_globe_icon),
@@ -387,7 +383,7 @@ private fun Content(
                     HorizontalDivider(
                         modifier = Modifier.padding(horizontal = AppMargin.dim16),
                         thickness = 1.dp,
-                        color = colorDivider
+                        color = softWhiteColor
                     )
                     ProfileMenuItem(
                         icon = painterResource(id = R.drawable.ic_logout_icon),

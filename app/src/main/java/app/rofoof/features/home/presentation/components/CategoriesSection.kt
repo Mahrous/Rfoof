@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -24,7 +25,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import app.rofoof.core.theme.AppCornerShape
+import app.rofoof.core.theme.AppMargin
+import app.rofoof.core.theme.AppSize
+import app.rofoof.core.theme.colorBlack
+import app.rofoof.core.theme.softWhiteColor
 import app.rofoof.features.categories.domain.model.Category
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
@@ -34,24 +39,24 @@ fun CategoriesSection(
     categories: List<Category>, onCategoryClicked: (Category) -> Unit
 ) {
     LazyRow(
-        contentPadding = PaddingValues(horizontal = 16.dp),
-        horizontalArrangement = Arrangement.spacedBy(16.dp)
+        contentPadding = PaddingValues(horizontal = AppMargin.dim16),
+        horizontalArrangement = Arrangement.spacedBy(AppMargin.dim12)
     ) {
         items(
             items = categories, key = { it.id }) { category ->
             Column(horizontalAlignment = Alignment.CenterHorizontally,
                 modifier = Modifier
-                    .width(60.dp)
+                    .width(AppSize.size60)
                     .clickable { onCategoryClicked(category) }) {
                 Column(
                     modifier = Modifier
-                        .size(60.dp)
-                        .clip(RoundedCornerShape(12.dp))
+                        .size(AppSize.size60)
+                        .clip(RoundedCornerShape(AppCornerShape.corner12))
                         .background(Color.White)
                         .border(
                             width = 1.dp,
-                            color = Color(0xFFF0F0F0),
-                            shape = RoundedCornerShape(12.dp)
+                            color = softWhiteColor,
+                            shape = RoundedCornerShape(AppCornerShape.corner12)
                         ),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center
@@ -64,19 +69,20 @@ fun CategoriesSection(
                             .build(),
                         contentDescription = category.icon,
                         modifier = Modifier
-                            .width(24.dp)
-                            .height(24.dp),
+                            .width(AppSize.size24)
+                            .height(AppSize.size24),
                         contentScale = ContentScale.Crop,
                     )
                 }
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(AppMargin.dim8))
                 Text(
                     text = category.name ?: "",
-                    fontSize = 12.sp,
+
+                    style = MaterialTheme.typography.bodyLarge,
                     textAlign = TextAlign.Center,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
-                    color = Color.Black
+                    color = colorBlack
                 )
             }
         }

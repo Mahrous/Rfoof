@@ -27,7 +27,7 @@ import androidx.compose.ui.layout.ContentScale
 import app.rofoof.core.theme.AppCornerShape
 import app.rofoof.core.theme.AppMargin
 import app.rofoof.core.theme.AppSize
-import app.rofoof.core.theme.colorDivider
+import app.rofoof.core.theme.softWhiteColor
 import app.rofoof.features.stores.domain.model.Store
 import coil.compose.AsyncImage
 
@@ -41,7 +41,7 @@ fun RegisteredShopItem(
         modifier = Modifier
             .fillMaxWidth()
             .background(Color.White, RoundedCornerShape(AppCornerShape.corner16))
-            .border(AppSize.size1, colorDivider, RoundedCornerShape(AppCornerShape.corner16))
+            .border(AppSize.size1, softWhiteColor, RoundedCornerShape(AppCornerShape.corner16))
             .clickable { onShopClick(shop) }
             .padding(horizontal = AppMargin.dim16 , vertical = AppMargin.dim10),
         verticalAlignment = Alignment.CenterVertically)
@@ -51,7 +51,7 @@ fun RegisteredShopItem(
                 .size(AppSize.size55)
                 .clip(CircleShape)
                 .background(Color.White)
-                .border(AppSize.size1, colorDivider, CircleShape),
+                .border(AppSize.size1, softWhiteColor, CircleShape),
             contentAlignment = Alignment.Center
         ) {
             AsyncImage(

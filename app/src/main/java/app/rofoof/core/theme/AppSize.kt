@@ -26,6 +26,7 @@ object AppMargin {
     val dim60 = 60.dp
     val dim70 = 70.dp
     val dim80 = 80.dp
+    val dim140 = 140.dp
 }
 
 object AppText {
@@ -64,17 +65,20 @@ object AppSize {
 
     val size1 = 1.dp
     val size2 = 2.dp
+    val size3 = 3.dp
     val size4 = 4.dp
     val size6 = 6.dp
     val size8 = 8.dp
     val size10 = 10.dp
     val size12 = 12.dp
+    val size14 = 14.dp
     val size15 = 15.dp
     val size16 = 16.dp
     val size20 = 20.dp
     val size22 = 22.dp
     val size24 = 24.dp
     val size25 = 25.dp
+    val size28 = 28.dp
     val size30 = 30.dp
     val size32 = 32.dp
     val size35 = 35.dp
@@ -85,8 +89,10 @@ object AppSize {
     val size55 = 55.dp
     val size60 = 60.dp
     val size65 = 65.dp
-    val size70= 75.dp
+    val size70= 70.dp
+    val size72 = 72.dp
     val size75 = 75.dp
+    val size78 = 78.dp
     val size80 = 80.dp
     val size100 = 100.dp
     val size110 = 110.dp
@@ -101,9 +107,11 @@ object AppSize {
     val size160 = 160.dp
     val size175 = 175.dp
     val size200 = 200.dp
+    val size220 = 220.dp
     val size250 = 250.dp
     val size300 = 300.dp
     val size320 = 320.dp
+    val size350 = 350.dp
 }
 
 object AppElevation {

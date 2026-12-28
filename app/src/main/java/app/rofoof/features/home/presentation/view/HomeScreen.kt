@@ -5,8 +5,8 @@ import android.util.Log
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
@@ -20,12 +20,12 @@ import kotlinx.coroutines.CoroutineScope
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import app.rofoof.core.common.DataState
 import app.rofoof.core.component.error_screen.EmptyData
 import app.rofoof.core.component.error_screen.ErrorScreen
+import app.rofoof.core.component.shimer.AnimatedShimmer
+import app.rofoof.core.component.shimer.HomeShimmer
 import app.rofoof.core.rout.AppScreen
 import app.rofoof.core.theme.AppMargin
 import app.rofoof.core.theme.backgroundColor
@@ -38,9 +38,8 @@ import app.rofoof.features.home.presentation.components.RecommendedStoresSection
 import app.rofoof.features.home.presentation.components.SectionHeader
 import app.rofoof.features.home.presentation.components.StoresSection
 import com.google.firebase.messaging.FirebaseMessaging
-import app.rofoof.features.home.presentation.viewmodel.HomeEvent
 import app.rofoof.features.home.presentation.viewmodel.HomeViewModel
-import app.rofoof.presentation.home.components.OffersSection
+import app.rofoof.features.home.presentation.components.OffersSection
 
 @Composable
 fun HomeScreen(
@@ -101,60 +100,44 @@ private fun Content(
     val getHomeState = viewModel.getHomeState.value
 
 
-    LazyColumn(
+    Column(
         modifier = Modifier
             .fillMaxSize()
             .background(backgroundColor)
+            .verticalScroll(rememberScrollState())
 
     )
     {
-        // 1. Home header
-        item(key = "home_header") {
-            HomeHeader(
-                userName = AppPreferences.getCurrentUser()?.fullName ?: "",
-                userImage = AppPreferences.getCurrentUser()?.avatar ?: "",
-                onNotificationClicked = {
-                    navController.navigate(AppScreen.NotificationsScreen.route)
-                })
-        }
+
+        Spacer(modifier = Modifier.height(AppMargin.dim16))
+
+        HomeHeader(
+            userName = AppPreferences.getCurrentUser()?.fullName ?: "",
+            userImage = AppPreferences.getCurrentUser()?.avatar ?: "",
+            onNotificationClicked = {
+                navController.navigate(AppScreen.NotificationsScreen.route)
+            })
+
+
 
 
         when (getHomeState) {
-            is DataState.Failure -> {
-                item {
-                    ErrorScreen()
-                }
-            }
+            is DataState.Failure -> { ErrorScreen() }
 
-            DataState.Loading -> {
-
-                item {
-                    Box(
-                        modifier = Modifier
-                            .fillParentMaxSize()
-                            .background(backgroundColor),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        CircularProgressIndicator()
-
-                    }
-                }
-            }
+            DataState.Loading -> { HomeShimmer() }
 
             is DataState.Success -> {
                 if (getHomeState.data.isEmpty()) {
-                    item {
-                        EmptyData(
-                            modifier = Modifier
-                                .fillParentMaxSize()
-                        )
-                    }
+
+                    EmptyData(
+                        modifier = Modifier
+                            .fillMaxSize()
+                    )
+
 
                 } else {
-                    itemsIndexed(items = getHomeState.data, key = { index, section ->
-                        "$index-${section}"
-                    })
-                    { _, section ->
+
+                    getHomeState.data.forEachIndexed { index, section ->
                         when (section) {
                             is HomeSection.Banners -> {
                                 HeroBanner(
@@ -230,7 +213,8 @@ private fun Content(
 
                             is HomeSection.GreatOffers -> {
                                 SectionHeader(
-                                    title = section.title, isViewAll = false)
+                                    title = section.title, isViewAll = false
+                                )
 
                                 OffersSection(
                                     offers = section.data, onOfferClicked = {
@@ -242,11 +226,11 @@ private fun Content(
                         }
                     }
 
-                    item(key = "home_bottom_space") {
-                        Spacer(
-                            modifier = Modifier.height(AppMargin.dim70)
-                        )
-                    }
+
+                    Spacer(
+                        modifier = Modifier.height(AppMargin.dim70)
+                    )
+
 
                 }
             }

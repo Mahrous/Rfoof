@@ -1,6 +1,5 @@
 package app.rofoof.features.stores.presentation.stores.component
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -16,10 +15,7 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Star
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -42,7 +38,7 @@ import app.rofoof.R
 import app.rofoof.core.theme.AppCornerShape
 import app.rofoof.core.theme.AppMargin
 import app.rofoof.core.theme.AppSize
-import app.rofoof.core.theme.colorDivider
+import app.rofoof.core.theme.softWhiteColor
 import app.rofoof.core.theme.colorGray
 import app.rofoof.core.theme.colorPrimary
 import app.rofoof.core.theme.colorSilver
@@ -79,7 +75,7 @@ Column(
                 modifier = Modifier
                     .size(AppSize.size60)
                     .clip(CircleShape)
-                    .background(colorDivider),
+                    .background(softWhiteColor),
                 contentScale = ContentScale.Crop,
                 placeholder = painterResource(app.rofoof.R.drawable.ic_shop_icon),
                 error = painterResource(app.rofoof.R.drawable.ic_shop_icon)

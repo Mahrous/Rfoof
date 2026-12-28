@@ -5,14 +5,19 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import app.rofoof.R
+import app.rofoof.core.theme.AppMargin
+import app.rofoof.core.theme.colorPrimary
 
 @Composable
 fun SectionHeader(
@@ -22,18 +27,18 @@ fun SectionHeader(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(start = 16.dp, end = 16.dp, top = 24.dp, bottom = 12.dp),
+            .padding(start = AppMargin.dim16, end = AppMargin.dim16, top = AppMargin.dim24, bottom = AppMargin.dim12),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(
-            text = title, fontSize = 16.sp, fontWeight = FontWeight.Bold, color = Color.Black
+            text = title,  style = MaterialTheme.typography.displaySmall,  color = Color.Black
         )
         if (isViewAll) {
             Text(
-                text = "View all",
-                fontSize = 12.sp,
-                color = Color(0xFF5C00BF),
+                text = stringResource(id = R.string.strViewAll),
+              style = MaterialTheme.typography.titleLarge,
+                color = colorPrimary,
                 fontWeight = FontWeight.SemiBold,
                 modifier = Modifier.clickable {
                     onViewAllClicked()

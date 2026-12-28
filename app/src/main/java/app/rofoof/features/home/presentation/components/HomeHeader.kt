@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -16,6 +17,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -23,9 +25,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import app.rofoof.R
+import app.rofoof.core.theme.AppCornerShape
+import app.rofoof.core.theme.AppMargin
+import app.rofoof.core.theme.AppSize
+import app.rofoof.core.theme.colorPrimary
 import coil.compose.AsyncImage
 
 
@@ -38,37 +44,37 @@ fun HomeHeader(
             .fillMaxWidth()
             .statusBarsPadding()
             .padding(
-                horizontal = 16.dp, vertical = 12.dp
+                horizontal = AppMargin.dim16, vertical = AppMargin.dim12
             ), verticalAlignment = Alignment.CenterVertically
     ) {
         AsyncImage(
             model = userImage,
             contentDescription = userName,
             modifier = Modifier
-                .size(55.dp)
+                .size(AppSize.size55)
                 .clip(CircleShape)
                 .border(
-                    3.dp, Color.White, CircleShape
+                    AppSize.size3, Color.White, CircleShape
                 ),
             contentScale = ContentScale.Crop
         )
 
-        Spacer(Modifier.width(12.dp))
+        Spacer(Modifier.width(AppMargin.dim12))
 
         Column(
             modifier = Modifier.weight(1f)
         ) {
             Text(
-                text = "Good Evening, ${userName.orEmpty()}",
-                fontSize = 16.sp,
-                fontWeight = FontWeight.SemiBold,
+                text = "${stringResource(id = R.string.strGoodEvening)} ${userName.orEmpty()}",
+                style = MaterialTheme.typography.displaySmall,
+                fontWeight = FontWeight.Black,
                 color = Color.Black
             )
+            Spacer(Modifier.height(AppMargin.dim4))
 
             Text(
-                text = "Check out today's hot deals",
-                fontSize = 14.sp,
-                fontWeight = FontWeight.Medium,
+                text = stringResource(id = R.string.strCheckOutTodaySHotDeals),
+                style = MaterialTheme.typography.titleSmall,
                 color = Color.Black
             )
         }
@@ -76,19 +82,19 @@ fun HomeHeader(
         IconButton(
             onClick = onNotificationClicked,
             modifier = Modifier
-                .size(40.dp)
-                .clip(RoundedCornerShape(16.dp))
+                .size(AppSize.size40)
+                .clip(RoundedCornerShape(AppCornerShape.corner12))
                 .background(Color.White)
                 .border(
-                    1.dp, Color(0xFF7A00FF),
-                    RoundedCornerShape(16.dp)
+                    AppSize.size1, colorPrimary,
+                    RoundedCornerShape(AppCornerShape.corner12)
                 )
         ) {
             Icon(
                 imageVector = Icons.Outlined.Notifications,
                 contentDescription = "Notifications",
-                tint = Color(0xFF5C00BF),
-                modifier = Modifier.size(28.dp)
+                tint = colorPrimary,
+                modifier = Modifier.size(AppSize.size24)
             )
         }
     }

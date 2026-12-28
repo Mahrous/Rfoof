@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -30,6 +31,11 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.rofoof.R
+import app.rofoof.core.theme.AppMargin
+import app.rofoof.core.theme.AppSize
+import app.rofoof.core.theme.colorPrimary
+import app.rofoof.core.theme.colorWhite
+import app.rofoof.core.theme.softWhiteColor
 import app.rofoof.features.stores.domain.model.Store
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
@@ -43,8 +49,8 @@ fun StoresSection(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp),
-        verticalArrangement = Arrangement.spacedBy(24.dp)
+            .padding(horizontal = AppMargin.dim16),
+        verticalArrangement = Arrangement.spacedBy(AppMargin.dim24)
     ) {
         val rows = displayedStores.chunked(4)
         rows.forEach { rowItems ->
@@ -57,7 +63,7 @@ fun StoresSection(
                 // Fill empty slots to maintain alignment
                 if (rowItems.size < 4) {
                     repeat(4 - rowItems.size) {
-                        Spacer(modifier = Modifier.width(72.dp))
+                        Spacer(modifier = Modifier.width(AppSize.size70))
                     }
                 }
             }
@@ -72,19 +78,19 @@ fun HomeStoreItem(
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = Modifier
-            .width(72.dp)
+            .width(AppSize.size72)
             .clickable { onClick() }) {
         Box(
-            modifier = Modifier.size(70.dp), contentAlignment = Alignment.Center
+            modifier = Modifier.size(AppSize.size70), contentAlignment = Alignment.Center
         ) {
             // Main Circle with Logo
             Box(
                 modifier = Modifier
-                    .size(78.dp)
+                    .size(AppSize.size78)
                     .clip(CircleShape)
                     .background(Color.White)
                     .border(
-                        width = 1.dp, color = Color(0xFFF0F0F0), shape = CircleShape
+                        width = 1.dp, color = softWhiteColor, shape = CircleShape
                     ), contentAlignment = Alignment.Center
             ) {
                 if (!store.logo.isNullOrBlank()) {
@@ -93,7 +99,6 @@ fun HomeStoreItem(
                             .data(store.logo)
                             .crossfade(true)
                             .build(),
-//                        model = store.logo,
                         contentDescription = store.name,
                         modifier = Modifier
                             .fillMaxSize()
@@ -103,40 +108,40 @@ fun HomeStoreItem(
                 } else {
                     Text(
                         text = store.name?.take(1) ?: "",
-                        color = Color(0xFF5c00BF),
-                        fontSize = 24.sp,
+                        color = colorPrimary,
+                        style = MaterialTheme.typography.displayLarge,
                         fontWeight = FontWeight.Bold
                     )
                 }
             }
 
-            // Discount Badge (Red circle with %)
             if (store.hasDeals == true) {
                 Box(
                     modifier = Modifier
                         .align(Alignment.TopEnd)
-                        .size(24.dp)
+                        .size(AppSize.size24)
                         .clip(CircleShape)
-                        .background(Color.White)
-                        .border(2.dp, Color.White, CircleShape),
+                        .background(colorWhite)
+                        .border(2.dp, colorWhite, CircleShape),
                     contentAlignment = Alignment.Center
                 ) {
                     AsyncImage(
                         model = R.drawable.ic_deals_icon,
                         contentDescription = "Deals",
-                        modifier = Modifier.size(20.dp),
+                        modifier = Modifier.size(AppSize.size20),
                     )
                 }
             }
         }
 
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(AppMargin.dim8))
 
         Text(
             text = store.name ?: "",
-            fontSize = 11.sp,
+            style = MaterialTheme.typography.titleLarge,
             textAlign = TextAlign.Center,
             maxLines = 2,
+            minLines = 2,
             overflow = TextOverflow.Ellipsis,
             fontWeight = FontWeight.Medium,
             lineHeight = 14.sp,

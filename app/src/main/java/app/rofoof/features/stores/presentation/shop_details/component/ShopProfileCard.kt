@@ -15,6 +15,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -24,6 +26,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -137,9 +140,9 @@ import coil.compose.AsyncImage
                 horizontalArrangement = Arrangement.Center
             ) {
               Icon(
-                  painter = androidx.compose.ui.res.painterResource(id = R.drawable.ic_star_icon),
+                  imageVector = Icons.Default.Star,
                   contentDescription = null,
-                  tint = colorGolden,
+                  tint = Color(0xFFFFD700),
                   modifier = Modifier.size(AppSize.size20))
 
                 Spacer(modifier = Modifier.width(AppMargin.dim8))

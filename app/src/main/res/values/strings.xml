@@ -122,6 +122,9 @@
     <string name="strDiscountPercent">Discount Percent</string>
     <string name="strUpdateProduct">Update Product</string>
     <string name="strFeatured">Featured</string>
+    <string name="strGoodEvening">Good Evening,</string>
+    <string name="strCheckOutTodaySHotDeals">Check out today\'s hot deals</string>
+    <string name="strViewAll">View all</string>
 
 
 </resources>

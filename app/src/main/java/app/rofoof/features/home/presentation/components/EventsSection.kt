@@ -18,6 +18,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -26,10 +27,12 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import app.rofoof.core.theme.AppCornerShape
+import app.rofoof.core.theme.AppMargin
+import app.rofoof.core.theme.AppSize
+import app.rofoof.core.theme.colorBlack
+import app.rofoof.core.theme.colorGray
 import app.rofoof.features.search.domain.model.Event
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
@@ -40,8 +43,8 @@ fun EventsSection(
 ) {
     Column {
         LazyRow(
-            contentPadding = PaddingValues(horizontal = 16.dp),
-            horizontalArrangement = Arrangement.spacedBy(16.dp)
+            contentPadding = PaddingValues(horizontal = AppMargin.dim16),
+            horizontalArrangement = Arrangement.spacedBy(AppMargin.dim16)
         ) {
             items(items = events, key = { it.id }) { event ->
                 EventItem(event = event, onClick = { onEventClicked(event) })
@@ -56,9 +59,9 @@ fun EventItem(
 ) {
     Card(
         modifier = Modifier
-            .width(320.dp)
-            .height(220.dp),
-        shape = RoundedCornerShape(20.dp),
+            .width(AppSize.size320)
+            .height(AppSize.size220),
+        shape = RoundedCornerShape(AppCornerShape.corner20),
         colors = CardDefaults.cardColors(containerColor = Color.White),
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
         onClick = onClick
@@ -66,10 +69,8 @@ fun EventItem(
         Column(
             modifier = Modifier.padding(12.dp)
         ) {
-            // 1. الصورة الكبيرة العلوية
-            if (!event.cover.isNullOrBlank()) {
+            if (event.cover.isNotBlank()) {
                 AsyncImage(
-//                    model = event.cover,
                     model = ImageRequest.Builder(LocalContext.current)
                         .data(event.cover)
                         .crossfade(true)
@@ -77,51 +78,53 @@ fun EventItem(
                     contentDescription = "cover",
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(136.dp)
-                        .clip(RoundedCornerShape(16.dp)),
+                        .height(AppSize.size135)
+                        .clip(RoundedCornerShape(AppCornerShape.corner16)),
                     contentScale = ContentScale.Crop
                 )
             } else {
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(136.dp)
-                        .clip(RoundedCornerShape(16.dp))
+                        .height(AppSize.size135)
+                        .clip(RoundedCornerShape(AppCornerShape.corner16))
                         .background(Color.Gray)
                 )
             }
 
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(AppMargin.dim12))
 
             Row(
                 modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically
             ) {
                 Box(
                     modifier = Modifier
-                        .size(48.dp)
-                        .clip(RoundedCornerShape(10.dp))
-                        .border(1.dp, Color(0xFFEEEEEE), RoundedCornerShape(10.dp))
+                        .size(AppSize.size48)
+                        .clip(RoundedCornerShape(AppCornerShape.corner10))
+                        .border(
+                            1.dp,
+                            Color(0xFFEEEEEE),
+                            RoundedCornerShape(AppCornerShape.corner10)
+                        )
                         .background(Color.White), contentAlignment = Alignment.Center
                 ) {
                     AsyncImage(
-                        model = event.logo, // ضيف حقل logo في الـ EventModel لو مش موجود
-                        contentDescription = null, modifier = Modifier.size(35.dp)
+                        model = event.logo,
+                        contentDescription = null, modifier = Modifier.size(AppSize.size35)
                     )
                 }
 
-                Spacer(modifier = Modifier.width(12.dp))
+                Spacer(modifier = Modifier.width(AppMargin.dim12))
 
                 Column {
                     Text(
-                        text = event.name ?: "",
-                        color = Color.Black,
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 16.sp
+                        text = event.name ,
+                        color = colorBlack,
+                        style = MaterialTheme.typography.titleLarge
                     )
                     Text(
-                        text = event.startDate
-                            ?: "",
-                        color = Color.Gray, fontSize = 14.sp
+                        text = event.startDate ,
+                        color = colorGray,   style = MaterialTheme.typography.titleLarge
                     )
                 }
             }
