@@ -103,7 +103,7 @@
     <string name="strDescriptionEn">Description</string>
     <string name="strDescriptionAr">الوصف بالعربي</string>
     <string name="strType">Type</string>
-    <string name="strRequiredField">You should shoose one</string>
+    <string name="strRequiredField">You should choose one</string>
     <string name="strSelect">Select</string>
     <string name="strShopLogo">Shop Logo</string>
     <string name="strCover">Cover</string>

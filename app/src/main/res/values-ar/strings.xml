@@ -106,4 +106,25 @@
     <string name="strDescriptionEn">Description</string>
     <string name="strDescriptionAr">الوصف بالعربي</string>
 
+    <string name="strType">النوع</string>
+    <string name="strRequiredField">يجب عليك اختيار أحد الخيارات</string>
+    <string name="strSelect">اختر</string>
+    <string name="strShopLogo">شعار المتجر</string>
+    <string name="strCover">الغلاف</string>
+    <string name="strUploadImage">رفع صورة</string>
+    <string name="strOnlineAndInStore"><![CDATA[أونلاين وداخل المتجر]]></string>
+    <string name="strShareShop">مشاركة ملف المتجر</string>
+    <string name="strVisitors">الزوار</string>
+    <string name="strConversionRate">معدل التحويل</string>
+    <string name="strAddedProducts">المنتجات المضافة</string>
+    <string name="strPromotion">الترويج</string>
+    <string name="strBranches">الفروع</string>
+    <string name="strUpdateInfo">تحديث المعلومات</string>
+    <string name="strAddProduct">إضافة منتج</string>
+    <string name="strPrice">السعر</string>
+    <string name="strOriginalPrice">السعر الأصلي</string>
+    <string name="strDiscountPercent">نسبة الخصم</string>
+    <string name="strUpdateProduct">تحديث المنتج</string>
+    <string name="strFeatured">مميز</string>
+
 </resources>
