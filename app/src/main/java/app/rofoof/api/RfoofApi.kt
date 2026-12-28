@@ -16,7 +16,10 @@ import app.rofoof.features.profile.data.response.SupportResponseDto
 import app.rofoof.features.profile.data.response.UnreadNotificationCountResponseDTO
 import app.rofoof.features.profile.data.response.UpdateProfileResponseDto
 import app.rofoof.features.search.data.response.SearchResponseDto
-import app.rofoof.features.stores.data.request.CreateStoreRequestDto
+import app.rofoof.features.stores.data.request.AddAndUpdateBranchRequestDto
+import app.rofoof.features.stores.data.response.BranchesResponseDto
+import app.rofoof.features.stores.data.response.ProductResponseDto
+import app.rofoof.features.stores.data.response.ProductsResponseDto
 import app.rofoof.features.stores.data.response.StoreDto
 import app.rofoof.features.stores.data.response.StoresResponseDto
 import okhttp3.MultipartBody
@@ -25,7 +28,6 @@ import okhttp3.RequestBody
 import retrofit2.http.*
 
 interface RfoofApi {
-
 
 
     //Auth
@@ -76,7 +78,6 @@ interface RfoofApi {
     ): ResponseDto<RecentlyViewResponseDto>
 
 
-
 //    @POST("recently-viewed/")
 //    suspend fun addStoreToRecentViewed(
 //        @Header("Authorization") token: String,
@@ -85,9 +86,7 @@ interface RfoofApi {
 //
 
 
-
-
-////Notifications
+    ////Notifications
     @GET("notifications/")
     suspend fun getNotifications(
         @Header("Authorization") token: String,
@@ -160,7 +159,7 @@ interface RfoofApi {
         @Part("is_in_store") isInStore: RequestBody,
         @Part("screen_name") screenName: RequestBody,
         @Part("is_online") isOnline: RequestBody,
-        @Part("categories") categories: Array<RequestBody> ,
+        @Part("categories") categories: Array<RequestBody>,
         @Part("name_en") nameEn: RequestBody,
         @Part("instagram_link") instagramLink: RequestBody,
         @Part("local_delivery_days") localDeliveryDays: RequestBody,
@@ -183,7 +182,7 @@ interface RfoofApi {
         @Part("is_in_store") isInStore: RequestBody,
         @Part("screen_name") screenName: RequestBody,
         @Part("is_online") isOnline: RequestBody,
-        @Part("categories") categories: Array<RequestBody> ,
+        @Part("categories") categories: Array<RequestBody>,
         @Part("name_en") nameEn: RequestBody,
         @Part("instagram_link") instagramLink: RequestBody,
         @Part("local_delivery_days") localDeliveryDays: RequestBody,
@@ -198,10 +197,103 @@ interface RfoofApi {
     ): ResponseDto<Unit>
 
 
+    @DELETE("stores/{id}/")
+    suspend fun deleteStore(
+        @Header("Authorization") token: String,
+        @Path("id") id: String
+    ): ResponseDto<Unit>
 
 
 
-  //Search
+    @Multipart
+    @POST("products/")
+    suspend fun addProduct(
+        @Header("Authorization") token: String,
+        @Part("description_ar") descriptionAr: RequestBody,
+        @Part("category") category: RequestBody,
+        @Part("price") price: RequestBody,
+        @Part("store") store: RequestBody,
+        @Part("discount_percent") discountPercent: RequestBody,
+        @Part("original_price") originalPrice: RequestBody,
+        @Part("name_en") nameEn: RequestBody,
+        @Part("is_featured") isFeatured: RequestBody,
+        @Part("description_en") descriptionEn: RequestBody,
+        @Part("name_ar") nameAr: RequestBody,
+        @Part image: MultipartBody.Part?
+    ): ResponseDto<Unit>
+
+
+    @Multipart
+    @POST("products/{id}")
+    suspend fun updateProduct(
+        @Header("Authorization") token: String,
+        @Path("id") id: String,
+        @Part("description_ar") descriptionAr: RequestBody,
+        @Part("category") category: RequestBody,
+        @Part("price") price: RequestBody,
+        @Part("store") store: RequestBody,
+        @Part("discount_percent") discountPercent: RequestBody,
+        @Part("original_price") originalPrice: RequestBody,
+        @Part("name_en") nameEn: RequestBody,
+        @Part("is_featured") isFeatured: RequestBody,
+        @Part("description_en") descriptionEn: RequestBody,
+        @Part("name_ar") nameAr: RequestBody,
+        @Part image: MultipartBody.Part?
+    ): ResponseDto<Unit>
+
+
+    @GET("products/")
+    suspend fun getProducts(
+        @Header("Authorization") token: String,
+        @Query("store") storeId: String
+    ): ResponseDto<ProductsResponseDto>
+
+
+    @GET("products/{id}/")
+    suspend fun getProduct(
+        @Header("Authorization") token: String,
+        @Path("id") id: String
+    ): ResponseDto<ProductResponseDto>
+
+
+    @DELETE("products/{id}/")
+    suspend fun deleteProduct(
+        @Header("Authorization") token: String,
+
+        @Path("id") id: String
+    ): ResponseDto<Unit>
+
+//
+    @PUT("stores/{storeId}/branches/{branchId}/")
+    suspend fun updateBranch(
+        @Header("Authorization") token: String,
+        @Path("storeId") storeId: Int,
+        @Path("branchId") branchId: Int,
+        @Body request: AddAndUpdateBranchRequestDto
+    ): ResponseDto<Unit>
+
+
+ @POST("stores/{storeId}/branches/")
+    suspend fun addBranch(
+        @Header("Authorization") token: String,
+        @Path("storeId") storeId: Int,
+        @Body request: AddAndUpdateBranchRequestDto
+    ): ResponseDto<Unit>
+
+
+
+ @GET("stores/{storeId}/branches/")
+    suspend fun getBranches(
+     @Header("Authorization") token: String,
+     @Path("storeId") storeId: Int,
+    ): ResponseDto<BranchesResponseDto>
+
+
+
+
+
+
+    //Search
     @GET("search/")
     suspend fun search(
         @Query("q") query: String? = null
@@ -212,7 +304,6 @@ interface RfoofApi {
     suspend fun getHome(
         @Header("Authorization") token: String,
     ): ResponseDto<List<HomeSectionDto>>
-
 
 
 }

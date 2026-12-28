@@ -1,4 +1,4 @@
-package app.rofoof.features.stores.presentation.add_update_shop.component
+package app.rofoof.features.stores.presentation.shop_add_update.component
 
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -24,8 +24,8 @@ import app.rofoof.core.theme.AppSize
 import app.rofoof.core.theme.AppText
 import app.rofoof.core.theme.colorPrimary
 import app.rofoof.core.theme.colorRed
-import app.rofoof.features.stores.presentation.add_update_shop.viewmodel.AddShopEvent
-import app.rofoof.features.stores.presentation.add_update_shop.viewmodel.AddUpdateShopViewModel
+import app.rofoof.features.stores.presentation.shop_add_update.viewmodel.AddShopEvent
+import app.rofoof.features.stores.presentation.shop_add_update.viewmodel.AddUpdateShopViewModel
 
 @Composable
 fun StoreType(viewModel: AddUpdateShopViewModel) {

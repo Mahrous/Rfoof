@@ -1,4 +1,4 @@
-package app.rofoof.features.stores.presentation.add_update_shop.component
+package app.rofoof.features.stores.presentation.shop_add_update.component
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Row

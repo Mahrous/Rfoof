@@ -2,15 +2,22 @@ package app.rofoof.features.stores.data.mapper
 
 import app.rofoof.features.categories.data.mapper.mapFromDomain2
 import app.rofoof.features.categories.data.mapper.mapFromModel2
-import app.rofoof.features.stores.data.request.CreateStoreRequestDto
+import app.rofoof.features.search.data.response.ProductDto
+import app.rofoof.features.stores.data.request.AddAndUpdateProductRequestDto
+import app.rofoof.features.stores.data.request.AddAndUpdateStoreRequestDto
 import app.rofoof.features.stores.data.request.StoresFilterRequestDto
 import app.rofoof.features.stores.data.response.BranchDto
 import app.rofoof.features.stores.data.response.PaymentMethodDto
+import app.rofoof.features.stores.data.response.ProductResponseDto
+import app.rofoof.features.stores.data.response.ProductsResponseDto
 import app.rofoof.features.stores.data.response.StoreDto
 import app.rofoof.features.stores.data.response.StoresResponseDto
 import app.rofoof.features.stores.domain.model.Branch
-import app.rofoof.features.stores.domain.model.CreateStoreRequest
+import app.rofoof.features.stores.domain.model.AddAndUpdateProductRequest
+import app.rofoof.features.stores.domain.model.AddAndUpdateStoreRequest
 import app.rofoof.features.stores.domain.model.PaymentMethod
+import app.rofoof.features.stores.domain.model.Product
+import app.rofoof.features.stores.domain.model.ProductsResponse
 import app.rofoof.features.stores.domain.model.Store
 import app.rofoof.features.stores.domain.model.Stores
 import app.rofoof.features.stores.domain.model.StoresFilter
@@ -34,8 +41,6 @@ fun Branch.mapFromDomain() = BranchDto(
     isOpen = this.isOpen,
     openHours = this.openHours,
 )
-
-
 
 
 //Payment
@@ -167,7 +172,7 @@ fun List<Store>.mapListFromDomain(): List<StoreDto> =
     this.map { it.mapFromDomain4() }
 
 
-fun CreateStoreRequestDto.mapFromModel7() = CreateStoreRequest(
+fun AddAndUpdateStoreRequestDto.mapFromModel7() = AddAndUpdateStoreRequest(
     isInStore = isInStore,
     screenName = screenName,
     isOnline = isOnline,
@@ -186,7 +191,7 @@ fun CreateStoreRequestDto.mapFromModel7() = CreateStoreRequest(
     id = id,
 )
 
-fun CreateStoreRequest.mapFromDomain7() = CreateStoreRequestDto(
+fun AddAndUpdateStoreRequest.mapFromDomain7() = AddAndUpdateStoreRequestDto(
     isInStore = isInStore,
     screenName = screenName,
     isOnline = isOnline,
@@ -204,3 +209,101 @@ fun CreateStoreRequest.mapFromDomain7() = CreateStoreRequestDto(
     cover = cover,
     id = id,
 )
+
+fun AddAndUpdateProductRequestDto.mapFromModel8() = AddAndUpdateProductRequest(
+    descriptionAr = descriptionAr,
+    category = category,
+    price = price,
+    store = store,
+    discountPercent = discountPercent,
+    originalPrice = originalPrice,
+    nameEn = nameEn,
+    isFeatured = isFeatured,
+    descriptionEn = descriptionEn,
+    nameAr = nameAr,
+    logo = logo,
+    id = id
+)
+
+fun AddAndUpdateProductRequest.mapFromDomain8() = AddAndUpdateProductRequestDto(
+    descriptionAr = descriptionAr,
+    category = category,
+    price = price,
+    store = store,
+    discountPercent = discountPercent,
+    originalPrice = originalPrice,
+    nameEn = nameEn,
+    isFeatured = isFeatured,
+    descriptionEn = descriptionEn,
+    nameAr = nameAr,
+    logo = logo,
+    id = id
+)
+
+
+// Store Branch Request
+
+fun BranchDto.mapFromModel9() = Branch(
+    isOpen = isOpen,
+    latitude = latitude,
+    longitude = longitude,
+    openHours = openHours,
+    address = address,
+    id = id
+)
+
+fun Branch.mapFromDomain9() = BranchDto(
+    isOpen = isOpen,
+    latitude = latitude,
+    longitude = longitude,
+    openHours = openHours,
+    address = address,
+    id = id
+)
+
+
+
+
+// Product Response
+
+fun ProductResponseDto.mapFromModel12() = Product(
+    id = id,
+    category = category,
+    storeName = storeName,
+    nameEn = nameEn,
+    description = description,
+    isFeatured = isFeatured,
+    createdAt = createdAt,
+    descriptionEn = descriptionEn,
+    url = url,
+    price = price,
+    image = image ?:"",
+    nameAr = nameAr,
+    descriptionAr = descriptionAr,
+    discountPercent = discountPercent,
+    originalPrice = originalPrice?:"",
+    store = store ?:0,
+    name = name
+)
+
+
+// Products Response (Pagination)
+
+fun ProductsResponseDto.mapFromModel13() = ProductsResponse(
+    previous = previous,
+    results = results.map { it.mapFromModel12() },
+    count = count,
+    next = next
+)
+
+
+
+
+
+
+
+
+
+
+
+

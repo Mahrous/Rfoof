@@ -29,8 +29,8 @@ import app.rofoof.features.profile.presentation.recently_viewed.view.RecentlyVie
 import app.rofoof.features.profile.presentation.support.SupportScreen
 import app.rofoof.features.profile.presentation.terms.view.TermsScreen
 import app.rofoof.features.search.presentation.view.SearchScreen
-import app.rofoof.features.stores.presentation.add_update_shop.view.AddAndUpdateShopScreen
-import app.rofoof.features.stores.presentation.registered_shops.view.RegisteredShopsScreen
+import app.rofoof.features.stores.presentation.shop_add_update.view.AddAndUpdateShopScreen
+import app.rofoof.features.stores.presentation.shops_registered.view.RegisteredShopsScreen
 import app.rofoof.features.stores.presentation.shop_details.view.ShopDetailsScreen
 import app.rofoof.features.stores.presentation.store_details.view.StoreDetailsScreen
 

@@ -1,4 +1,4 @@
-package app.rofoof.features.stores.presentation.registered_shops.viewmodel
+package app.rofoof.features.stores.presentation.shops_registered.viewmodel
 
 import android.util.Log
 import androidx.compose.runtime.State

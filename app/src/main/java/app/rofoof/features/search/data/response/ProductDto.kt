@@ -19,5 +19,6 @@ data class ProductDto(
     @SerializedName("discount_percent") val discountPercent: Int,
     @SerializedName("url") val url: String,
     @SerializedName("is_featured") val isFeatured: Boolean,
-    @SerializedName("created_at") val createdAt: String
+    @SerializedName("created_at") val createdAt: String,
+    @SerializedName("store") val store: Int?,
 )

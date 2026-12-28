@@ -3,7 +3,7 @@ package app.rofoof.features.stores.data.request
 import com.google.gson.annotations.SerializedName
 import okhttp3.MultipartBody
 
-data class CreateStoreRequestDto(
+data class AddAndUpdateStoreRequestDto(
     @SerializedName("id") val id: String? = null,
     @SerializedName("is_in_store") val isInStore: Boolean,
     @SerializedName("screen_name") val screenName: String,

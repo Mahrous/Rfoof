@@ -1,11 +1,12 @@
 package app.rofoof.features.stores.presentation.shop_details.view
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -20,10 +21,8 @@ import kotlinx.coroutines.CoroutineScope
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
-import app.rofoof.R
 import app.rofoof.core.common.DataState
 import app.rofoof.core.component.appbar.MainAppBar
 import app.rofoof.core.rout.AppScreen
@@ -110,7 +109,7 @@ private fun Content(
                             .size(44.dp)
                     ) {
                         Icon(
-                            painter = painterResource(id = R.drawable.ic_edit_icon),
+                            imageVector = Icons.Default.Edit,
                             tint = colorBlack,
                             contentDescription = "Back",
                             modifier = Modifier.size(AppSize.size20),

@@ -1,10 +1,11 @@
 package app.rofoof.features.stores.domain.model
 
 import okhttp3.MultipartBody
-import java.io.File
 
-data class CreateStoreRequest(
+data class AddAndUpdateStoreRequest(
     val id: String? = null,
+    val storeId: String? = null ,
+    val branchId: String? = null,
     val isInStore: Boolean,
     val screenName: String,
     val isOnline: Boolean,

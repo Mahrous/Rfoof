@@ -1,4 +1,4 @@
-package app.rofoof.features.stores.presentation.registered_shops.view
+package app.rofoof.features.stores.presentation.shops_registered.view
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
@@ -47,10 +47,10 @@ import app.rofoof.core.theme.backgroundColor
 import app.rofoof.core.theme.colorPrimary
 import app.rofoof.core.theme.colorWhite
 import app.rofoof.features.stores.domain.model.Store
-import app.rofoof.features.stores.presentation.registered_shops.component.EmptyShopsView
-import app.rofoof.features.stores.presentation.registered_shops.component.RegisteredShopItem
-import app.rofoof.features.stores.presentation.registered_shops.viewmodel.RegisteredShopsEvent
-import app.rofoof.features.stores.presentation.registered_shops.viewmodel.RegisteredShopsViewModel
+import app.rofoof.features.stores.presentation.shops_registered.component.EmptyShopsView
+import app.rofoof.features.stores.presentation.shops_registered.component.RegisteredShopItem
+import app.rofoof.features.stores.presentation.shops_registered.viewmodel.RegisteredShopsEvent
+import app.rofoof.features.stores.presentation.shops_registered.viewmodel.RegisteredShopsViewModel
 
 @Composable
 fun RegisteredShopsScreen(

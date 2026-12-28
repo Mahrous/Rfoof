@@ -1,4 +1,4 @@
-package app.rofoof.features.stores.presentation.add_update_shop.view
+package app.rofoof.features.stores.presentation.shop_add_update.view
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -31,22 +31,21 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import app.rofoof.core.component.appbar.MainAppBar
 import app.rofoof.core.theme.AppMargin
-import app.rofoof.features.stores.presentation.add_update_shop.viewmodel.AddUpdateShopViewModel
+import app.rofoof.features.stores.presentation.shop_add_update.viewmodel.AddUpdateShopViewModel
 import app.rofoof.R
 import app.rofoof.core.common.DataState
 import app.rofoof.core.common.FileUtil
 import app.rofoof.core.component.buttons.CustomRectangleButtonWithText
 import app.rofoof.core.component.image.UploadImage
 import app.rofoof.core.component.textfield.CustomTextFieldWithTitle
-import app.rofoof.core.rout.AppScreen
 import app.rofoof.core.theme.AppCornerShape
 import app.rofoof.core.theme.AppSize
 import app.rofoof.core.theme.AppText
 import app.rofoof.core.theme.backgroundColor
 import app.rofoof.core.theme.colorWhite
-import app.rofoof.features.stores.presentation.add_update_shop.component.CategorySelectionDialog
-import app.rofoof.features.stores.presentation.add_update_shop.component.StoreType
-import app.rofoof.features.stores.presentation.add_update_shop.viewmodel.AddShopEvent
+import app.rofoof.features.stores.presentation.shop_add_update.component.CategorySelectionDialog
+import app.rofoof.features.stores.presentation.shop_add_update.component.StoreType
+import app.rofoof.features.stores.presentation.shop_add_update.viewmodel.AddShopEvent
 
 @Composable
 fun AddAndUpdateShopScreen(

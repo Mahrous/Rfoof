@@ -1,4 +1,4 @@
-package app.rofoof.features.stores.presentation.registered_shops.component
+package app.rofoof.features.stores.presentation.shops_registered.component
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border

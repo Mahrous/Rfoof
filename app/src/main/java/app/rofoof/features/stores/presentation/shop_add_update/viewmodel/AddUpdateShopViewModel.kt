@@ -1,4 +1,4 @@
-package app.rofoof.features.stores.presentation.add_update_shop.viewmodel
+package app.rofoof.features.stores.presentation.shop_add_update.viewmodel
 
 
 import androidx.compose.runtime.State
@@ -14,7 +14,7 @@ import app.rofoof.features.auth.domain.usecase.ValidateAnyFieldUseCase
 import app.rofoof.features.categories.domain.model.Categories
 import app.rofoof.features.categories.domain.model.Category
 import app.rofoof.features.categories.domain.usecase.CategoryUseCase
-import app.rofoof.features.stores.domain.model.CreateStoreRequest
+import app.rofoof.features.stores.domain.model.AddAndUpdateStoreRequest
 import app.rofoof.features.stores.domain.model.Store
 import app.rofoof.features.stores.domain.usecase.CreateStoresUseCase
 import app.rofoof.features.stores.domain.usecase.GetStoreDetailsUseCase
@@ -227,7 +227,7 @@ class AddUpdateShopViewModel @Inject constructor(
     }
 
     private suspend fun createStore() {
-        val request = CreateStoreRequest(
+        val request = AddAndUpdateStoreRequest(
             isInStore = formState.isInStore,
             screenName = formState.screenName,
             isOnline = formState.isOnline,
@@ -253,7 +253,7 @@ class AddUpdateShopViewModel @Inject constructor(
     }
 
     private suspend fun updateStore() {
-        val request = CreateStoreRequest(
+        val request = AddAndUpdateStoreRequest(
             id = formState.shopId,
             isInStore = formState.isInStore,
             screenName = formState.screenName,
