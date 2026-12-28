@@ -1,8 +1,6 @@
 package app.rofoof.features.categories.presentation.category.view
 
-import android.app.Activity
 import android.util.Log
-import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 
@@ -17,11 +15,10 @@ import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
-import androidx.compose.material3.Scaffold
 
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
@@ -33,12 +30,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
-
 import androidx.lifecycle.Lifecycle
 import androidx.navigation.NavController
 import app.rofoof.core.component.ComposableLifecycle
@@ -51,9 +45,17 @@ import coil.compose.AsyncImage
 import kotlinx.coroutines.CoroutineScope
 import app.rofoof.R
 import app.rofoof.core.common.DataState
+import app.rofoof.core.component.shimer.CategoryShimmer
 import app.rofoof.core.rout.AppScreen
+import app.rofoof.core.theme.AppCornerShape
 import app.rofoof.core.theme.AppMargin
+import app.rofoof.core.theme.AppSize
 import app.rofoof.core.theme.backgroundColor
+import app.rofoof.core.theme.colorBlack
+import app.rofoof.core.theme.colorGray
+import app.rofoof.core.theme.colorPrimary
+import app.rofoof.core.theme.colorWhite
+import app.rofoof.core.theme.softWhiteColor
 import app.rofoof.features.categories.presentation.category.viewmodel.CategoryEvent
 import app.rofoof.features.main.MainEvent
 
@@ -125,19 +127,23 @@ private fun Content(
             },
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 16.dp),
-            textStyle = TextStyle(
-                color = Color.Black
-            ),
-            placeholder = { Text("Search categories...", color = Color.Gray) },
+                .padding(AppMargin.dim16),
+            textStyle = MaterialTheme.typography.bodyLarge,
+            placeholder = {
+                Text(
+                    stringResource(R.string.strSearchCategories),
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = colorGray
+                )
+            },
             leadingIcon = {
                 Icon(
                     imageVector = Icons.Default.Search,
                     contentDescription = null,
-                    tint = Color.Black
+                    tint = colorBlack
                 )
             },
-            shape = RoundedCornerShape(16.dp),
+            shape = RoundedCornerShape(AppCornerShape.corner16),
             colors = OutlinedTextFieldDefaults.colors(
                 focusedBorderColor = Color.Transparent,
                 unfocusedBorderColor = Color.Transparent,
@@ -148,15 +154,14 @@ private fun Content(
         )
 
         if (viewModel.categoryState.value is DataState.Loading) {
-            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                CircularProgressIndicator()
-            }
+            CategoryShimmer()
+
         } else {
             LazyVerticalGrid(
                 columns = GridCells.Fixed(2),
-                contentPadding = PaddingValues(16.dp),
-                horizontalArrangement = Arrangement.spacedBy(16.dp),
-                verticalArrangement = Arrangement.spacedBy(16.dp),
+                contentPadding = PaddingValues(AppMargin.dim16),
+                horizontalArrangement = Arrangement.spacedBy(AppMargin.dim16),
+                verticalArrangement = Arrangement.spacedBy(AppMargin.dim16),
                 modifier = Modifier.fillMaxSize()
             ) {
                 items(viewModel.formState.categories) { category ->
@@ -180,28 +185,28 @@ fun CategoryCard(
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .height(180.dp)
+            .height(AppSize.size180)
             .clickable { onClick() },
-        shape = RoundedCornerShape(20.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
-        border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFF0F0F0)),
+        shape = RoundedCornerShape(AppCornerShape.corner20),
+        colors = CardDefaults.cardColors(containerColor = colorWhite),
+        border = androidx.compose.foundation.BorderStroke(1.dp, softWhiteColor),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
     ) {
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(12.dp)
+                .padding(AppMargin.dim12)
         ) {
             Column(
                 modifier = Modifier.fillMaxSize(),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.SpaceBetween
             ) {
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(AppMargin.dim16))
                 AsyncImage(
                     model = category.icon,
                     contentDescription = category.name,
-                    modifier = Modifier.size(40.dp),
+                    modifier = Modifier.size(AppSize.size40),
                     contentScale = ContentScale.Fit
                 )
 
@@ -213,26 +218,30 @@ fun CategoryCard(
                     Column {
                         Text(
                             text = category.name,
-                            fontSize = 15.sp,
+                            style = MaterialTheme.typography.titleLarge,
                             fontWeight = FontWeight.Bold,
-                            color = Color.Black
+                            color = colorBlack
                         )
                         Text(
-                            text = "Store & Deals", fontSize = 11.sp, color = Color.Gray
+                            text = stringResource(id = R.string.strStoresAndDeals),
+                            style = MaterialTheme.typography.bodyLarge,
+                            fontWeight = FontWeight.Black,
+                            color = colorGray
                         )
                     }
+                    Spacer(modifier = Modifier.width(AppMargin.dim6))
 
                     Box(
                         modifier = Modifier
-                            .size(28.dp)
+                            .size(AppSize.size28)
                             .clip(CircleShape)
                             .background(Color(0xFFF2F0FA)), contentAlignment = Alignment.Center
                     ) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
                             contentDescription = null,
-                            modifier = Modifier.size(16.dp),
-                            tint = Color(0xFF5C00BF)
+                            modifier = Modifier.size(AppSize.size16),
+                            tint = colorPrimary
                         )
                     }
                 }

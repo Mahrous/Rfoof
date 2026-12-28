@@ -87,6 +87,7 @@ class StoresByCategoryViewModel @Inject constructor(
                 selectedFilter.isTopRated == true -> store.isTop == true
                 selectedFilter.isOffers == true -> store.hasDeals == true
                 selectedFilter.isTrending == true -> store.isTrending == true
+                selectedFilter.isFavorite == true -> store.isFavorited == true
                 else -> true
             }
 
@@ -104,10 +105,11 @@ data class GetStoresByCategoryState(
     val searchQuery: String = "",
     val stores: List<Store> = emptyList(),
     val categories: List<Category> = listOf(
-        Category(id = 0, name = "all", isSelected = true),
-        Category(id = 1, name = "Top Rated", isSelected = false, isTopRated = true),
-        Category(id = 2, name = "Offers", isSelected = false, isOffers = true),
-        Category(id = 3, name = "Trending", isSelected = false, isTrending = true)
+        Category(id = 4, name = "Favourites", nameAr = "المفضل",isSelected = true , isFavorite = true),
+        Category(id = 0, name = "all", nameAr = "الكل",isSelected = true),
+        Category(id = 1, name = "Top Rated", nameAr = "الأعلى تقييما", isSelected = false, isTopRated = true),
+        Category(id = 2, name = "Offers" , nameAr = "العروض", isSelected = false, isOffers = true),
+        Category(id = 3, name = "Trending" , nameAr = "الأكثر تداولاً", isSelected = false, isTrending = true)
     ),
     val selectedFilter: Category = categories.first(),
 

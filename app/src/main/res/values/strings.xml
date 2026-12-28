@@ -125,6 +125,12 @@
     <string name="strGoodEvening">Good Evening,</string>
     <string name="strCheckOutTodaySHotDeals">Check out today\'s hot deals</string>
     <string name="strViewAll">View all</string>
+    <string name="strStoresAndDeals"><![CDATA[Store & Deals]]></string>
+    <string name="strSearchCategories">Search categories...</string>
+    <string name="strOffline">Offline</string>
+    <string name="strTopStor">Top Store</string>
+    <string name="strRecentlyAdded">Recently Added</string>
+    <string name="strTrending">Trending</string>
 
 
 </resources>

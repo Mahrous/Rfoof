@@ -8,6 +8,7 @@ data class Category(
     val icon: String? = null,
     val isSelected: Boolean? = null,
     val isTrending: Boolean? = null,
+    val isFavorite: Boolean? = null,
     val isRecommended: Boolean? = null,
     val isRecentlyAdded: Boolean? = null,
     val isTopRated: Boolean? = null,

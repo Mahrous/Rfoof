@@ -280,3 +280,14 @@ fun formatTime(time: String): String {
 fun String.toPart(): RequestBody {
     return toRequestBody("text/plain".toMediaType())
 }
+
+fun getLocalizedName(
+    nameAr: String,
+    nameEn: String
+): String {
+    return if (AppPreferences.getLocale() == "ar") {
+        nameAr
+    } else {
+        nameEn
+    }
+}

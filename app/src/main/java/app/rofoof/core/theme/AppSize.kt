@@ -106,6 +106,7 @@ object AppSize {
     val size150 = 150.dp
     val size160 = 160.dp
     val size175 = 175.dp
+    val size180 = 180.dp
     val size200 = 200.dp
     val size220 = 220.dp
     val size250 = 250.dp
@@ -115,6 +116,7 @@ object AppSize {
 }
 
 object AppElevation {
+    val elevation0 = 0.dp
     val elevation1 = 1.dp
     val elevation2 = 2.dp
     val elevation4 = 4.dp
