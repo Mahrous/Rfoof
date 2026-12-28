@@ -25,6 +25,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Demo App"
+rootProject.name = "Rfoof"
 include(":app")
  

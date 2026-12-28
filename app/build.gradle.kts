@@ -23,23 +23,38 @@ android {
         minSdk = 24
         targetSdk = 36
 
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 6
+        versionName = "1.1.3"
 
         testInstrumentationRunner =
             "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    signingConfigs {
+        create("release") {
+            storeFile = rootProject.file(
+                providers.gradleProperty("MYAPP_UPLOAD_STORE_FILE").get()
+            )
+            storePassword = providers.gradleProperty("MYAPP_UPLOAD_STORE_PASSWORD").get()
+            keyAlias = providers.gradleProperty("MYAPP_UPLOAD_KEY_ALIAS").get()
+            keyPassword = providers.gradleProperty("MYAPP_UPLOAD_KEY_PASSWORD").get()
+        }
+    }
     buildTypes {
         release {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
 
             proguardFiles(
-                getDefaultProguardFile(
-                    "proguard-android-optimize.txt"
-                ),
+                getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+        }
+    }
+    buildTypes {
+        release {
+            signingConfig = signingConfigs.getByName("release")
+            isMinifyEnabled = true
         }
     }
 
