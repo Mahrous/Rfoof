@@ -26,7 +26,7 @@ import app.rofoof.features.profile.presentation.about.view.AboutScreen
 import app.rofoof.features.profile.presentation.personal_info.view.PersonalInfoScreen
 import app.rofoof.features.profile.presentation.profile.view.ProfileScreen
 import app.rofoof.features.profile.presentation.recently_viewed.view.RecentlyViewedScreen
-import app.rofoof.features.profile.presentation.support.SupportScreen
+import app.rofoof.features.profile.presentation.support.view.SupportScreen
 import app.rofoof.features.profile.presentation.terms.view.TermsScreen
 import app.rofoof.features.search.presentation.view.SearchScreen
 import app.rofoof.features.stores.presentation.products.view.AddedProductsScreen

@@ -26,6 +26,8 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import app.rofoof.R
 import app.rofoof.core.common.DataState
 import app.rofoof.core.component.appbar.MainAppBar
+import app.rofoof.core.component.error_screen.ErrorScreen
+import app.rofoof.core.component.shimer.AboutShimmer
 import app.rofoof.core.theme.AppMargin
 import app.rofoof.core.theme.AppSize
 import app.rofoof.core.theme.colorBlack
@@ -96,21 +98,33 @@ private fun Content(
         )
 
         Spacer(modifier = Modifier.height(AppMargin.dim32))
-        if (termsState is DataState.Success) {
-            AboutRow(
-                title = stringResource(
-                    id = R.string.strVersion
-                ), text = termsState.data.versionLabel
-            )
-            Spacer(modifier = Modifier.height(AppMargin.dim16))
+        when (termsState) {
+            is DataState.Success -> {
+                AboutRow(
+                    title = stringResource(
+                        id = R.string.strVersion
+                    ), text = termsState.data.versionLabel
+                )
+                Spacer(modifier = Modifier.height(AppMargin.dim16))
 
-            Text(
-                text = termsState.data.content,
-                color = colorBlack,
-                style = MaterialTheme.typography.titleLarge,
-                textAlign = TextAlign.Center
-            )
+                Text(
+                    text = termsState.data.content,
+                    color = colorBlack,
+                    style = MaterialTheme.typography.titleLarge,
+                    textAlign = TextAlign.Center
+                )
+            }
+
+            is DataState.Loading -> {
+                AboutShimmer()
+            }
+
+            is DataState.Failure -> {
+                ErrorScreen()
+            }
+            else -> Unit
         }
+
 
     }
 }

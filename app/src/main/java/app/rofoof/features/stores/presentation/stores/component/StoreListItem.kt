@@ -32,8 +32,6 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import app.rofoof.R
 import app.rofoof.core.theme.AppCornerShape
 import app.rofoof.core.theme.AppMargin
@@ -49,22 +47,25 @@ import coil.request.ImageRequest
 @Composable
 fun StoreListItem(
     store: Store,
+    isLastItem: Boolean = false,
     onClick: () -> Unit,
-    isLastItem: Boolean = false
-) {
-Column(
+    onFavoriteClick: (Int) -> Unit = {},
+
+
+    ) {
+    Column(
         modifier = Modifier
             .fillMaxWidth()
             .clickable { onClick() },
     ) {
 
-    Row(
+        Row(
             modifier = Modifier
                 .padding(AppMargin.dim12)
                 .fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically
         )
-    {
+        {
             // Store Logo
             AsyncImage(
                 model = ImageRequest.Builder(LocalContext.current)
@@ -81,12 +82,12 @@ Column(
                 error = painterResource(app.rofoof.R.drawable.ic_shop_icon)
             )
 
-            Spacer(modifier = Modifier.width(16.dp))
+            Spacer(modifier = Modifier.width(AppMargin.dim16))
 
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = store.name ?: "",
-                  style = MaterialTheme.typography.titleLarge,
+                    style = MaterialTheme.typography.titleLarge,
                     color = Color.Black,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
@@ -111,7 +112,10 @@ Column(
                                 color = Color(0xFFEEF2FF)
                             ) {
                                 Row(
-                                    modifier = Modifier.padding(horizontal = AppMargin.dim8, vertical = AppMargin.dim4),
+                                    modifier = Modifier.padding(
+                                        horizontal = AppMargin.dim8,
+                                        vertical = AppMargin.dim4
+                                    ),
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
                                     Icon(
@@ -123,7 +127,7 @@ Column(
                                     Spacer(modifier = Modifier.width(AppMargin.dim4))
                                     Text(
                                         text = stringResource(R.string.strDeals),
-                                        fontSize = 10.sp,
+                                       style = MaterialTheme.typography.bodyMedium,
                                         color = Color(0xFF4B66EA),
                                         fontWeight = FontWeight.Bold
                                     )
@@ -133,7 +137,7 @@ Column(
                     }
                 }
 
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(AppMargin.dim8))
 
                 // Rating
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -152,9 +156,14 @@ Column(
                     )
                 }
             }
-        Spacer(modifier = Modifier.width(8.dp))
+            Spacer(modifier = Modifier.width(AppMargin.dim8))
 
             Icon(
+                modifier = Modifier
+                    .size(AppSize.size24)
+                    .clickable {
+                        onFavoriteClick(store.id)
+                    },
                 painter = painterResource(
                     if (store.isFavorited == true)
                         R.drawable.ic_favorit
@@ -162,36 +171,34 @@ Column(
                         R.drawable.ic_un_favorit
                 ),
                 contentDescription = null,
-                modifier = Modifier.size(AppSize.size24),
+
                 tint = if (store.isFavorited == true) colorPrimary else colorGray
             )
         }
 
-        }
+    }
 
     Spacer(modifier = Modifier.height(AppMargin.dim8))
 //    if (!isLastItem) {
-        HorizontalDivider(
-            color = colorSilver,
-            thickness = 1.dp,
-        )
-        Spacer(modifier = Modifier.height(AppMargin.dim8))
+    HorizontalDivider(
+        color = colorSilver,
+        thickness = AppMargin.dim1,
+    )
+    Spacer(modifier = Modifier.height(AppMargin.dim8))
 //    }
 }
-
-
 
 
 @Composable
 fun StoreTag(text: String) {
     Surface(
-        shape = RoundedCornerShape(10.dp),
+        shape = RoundedCornerShape(AppCornerShape.corner10),
         color = Color(0xFFF2F0FA)
     ) {
         Text(
             text = text,
-            modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
-            fontSize = 11.sp,
+            modifier = Modifier.padding(horizontal = AppMargin.dim10, vertical = AppMargin.dim4),
+          style = MaterialTheme.typography.bodyLarge,
             color = Color.Black,
             fontWeight = FontWeight.Medium
         )

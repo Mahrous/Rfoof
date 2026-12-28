@@ -1,6 +1,7 @@
 package app.rofoof.features.stores.domain.repository
 
 import app.rofoof.core.common.DataState
+import app.rofoof.features.stores.data.request.AddFavoriteRequestDto
 import app.rofoof.features.stores.data.response.BranchesResponseDto
 import app.rofoof.features.stores.data.response.ProductResponseDto
 import app.rofoof.features.stores.domain.model.AddAndUpdateBranchRequest
@@ -21,6 +22,8 @@ interface StoresRepository {
     suspend fun getRegisteredStores(): Flow<DataState<List<Store>>>
     suspend fun updateStore( model: AddAndUpdateStoreRequest): Flow<DataState<Unit>>
     suspend fun deleteStore( id: String): Flow<DataState<Unit>>
+    suspend fun addFavorite( model: AddFavoriteRequestDto): Flow<DataState<Unit>>
+
     suspend fun createStore( model: AddAndUpdateStoreRequest): Flow<DataState<Unit>>
     suspend fun addProduct( model: AddAndUpdateProductRequest): Flow<DataState<Unit>>
     suspend fun updateProduct( model: AddAndUpdateProductRequest): Flow<DataState<Unit>>

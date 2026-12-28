@@ -39,6 +39,7 @@ import app.rofoof.core.common.DataState
 import app.rofoof.core.component.appbar.MainAppBar
 import app.rofoof.core.component.buttons.CustomRectangleButtonWithText
 import app.rofoof.core.component.error_screen.ErrorScreen
+import app.rofoof.core.component.shimer.RegisteredShopsShimmer
 import app.rofoof.core.rout.AppScreen
 import app.rofoof.core.theme.AppCornerShape
 import app.rofoof.core.theme.AppMargin
@@ -189,7 +190,8 @@ private fun Content(
             Spacer(modifier = Modifier.height(AppMargin.dim16))
 
             if (registeredStoresState is DataState.Loading) {
-//Shimmer ToDO
+                RegisteredShopsShimmer()
+
             } else if (registeredStoresState is DataState.Success) {
                 if (registeredStoresState.data.isEmpty()) {
                     EmptyShopsView()

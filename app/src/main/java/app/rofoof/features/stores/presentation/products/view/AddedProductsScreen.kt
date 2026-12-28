@@ -33,6 +33,8 @@ import app.rofoof.core.common.DataState
 import app.rofoof.core.component.ComposableLifecycle
 import app.rofoof.core.component.appbar.MainAppBar
 import app.rofoof.core.component.buttons.CustomRectangleButtonWithText
+import app.rofoof.core.component.error_screen.ErrorScreen
+import app.rofoof.core.component.shimer.ProductListShimmer
 import app.rofoof.core.rout.AppScreen
 import app.rofoof.core.theme.AppMargin
 import app.rofoof.core.theme.AppSize
@@ -119,11 +121,11 @@ private fun Content(
 
                 when (getProductsState) {
                     is DataState.Failure -> {
-
+                        ErrorScreen()
                     }
 
                     is DataState.Loading -> {
-
+                        ProductListShimmer()
 
                     }
 

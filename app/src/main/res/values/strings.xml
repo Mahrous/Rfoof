@@ -131,6 +131,20 @@
     <string name="strTopStor">Top Store</string>
     <string name="strRecentlyAdded">Recently Added</string>
     <string name="strTrending">Trending</string>
+    <string name="strVisitOnlineStore">Visit Online Store</string>
+    <string name="strViews">views</string>
+    <string name="strNA">N/A</string>
+    <string name="strInternationalDelivery">International Delivery</string>
+    <string name="strNo">No</string>
+    <string name="strOpenHours">Open Hours</string>
+    <string name="strLocalDelivery">Local Delivery</string>
+    <string name="strAboutStore">About Store</string>
+    <string name="strBranch">Branch</string>
+    <string name="strOpenNow">Open now</string>
+    <string name="strClosed">Closed</string>
+    <string name="strPaymentMethods">Payment Methods</string>
+    <string name="strProductImage">Image</string>
+    <string name="strProductName">Product Name</string>
 
 
 </resources>

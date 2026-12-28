@@ -8,6 +8,8 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.Lifecycle
@@ -19,19 +21,23 @@ import kotlinx.coroutines.CoroutineScope
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import app.rofoof.R
 import app.rofoof.core.common.DataState
 import app.rofoof.core.component.appbar.MainAppBar
+import app.rofoof.core.component.error_screen.ErrorScreen
+import app.rofoof.core.component.shimer.StoreListShimmer
 import app.rofoof.core.rout.AppScreen
+import app.rofoof.core.theme.AppCornerShape
 import app.rofoof.core.theme.AppMargin
+import app.rofoof.core.theme.AppSize
 import app.rofoof.core.theme.backgroundColor
+import app.rofoof.core.theme.colorPrimary
 import app.rofoof.features.stores.presentation.stores.component.StoreListItem
 import app.rofoof.features.stores.presentation.stores.viewmodel.StoresViewModel
 import app.rofoof.features.stores.presentation.stores.viewmodel.StoresEvent
@@ -69,7 +75,7 @@ fun StoresScreen(
         navController = navController,
         viewModel = viewModel,
 
-    )
+        )
 }
 
 
@@ -79,14 +85,15 @@ private fun Content(
     viewModel: StoresViewModel
 ) {
 
-
+    Box(modifier = Modifier.fillMaxSize()) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .statusBarsPadding()
                 .background(backgroundColor)
                 .padding(bottom = AppMargin.dim60)
-        ) {
+        )
+        {
             val getStoresState = viewModel.getStoresState.value
 
             Spacer(modifier = Modifier.height(AppMargin.dim24))
@@ -95,25 +102,31 @@ private fun Content(
             // Filter Section
             if (viewModel.formState.filters.isNotEmpty()) {
                 LazyRow(
-                    contentPadding = PaddingValues(horizontal = 16.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    contentPadding = PaddingValues(horizontal = AppMargin.dim16),
+                    horizontalArrangement = Arrangement.spacedBy(AppMargin.dim8),
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     items(viewModel.formState.filters) { category ->
                         val isSelected = category.id == viewModel.formState.selectedFilter.id
                         Surface(
                             onClick = {
-                                viewModel.formState = viewModel.formState.copy(selectedFilter = category)
+
                                 viewModel.onEvent(StoresEvent.ChangeFilter(category))
                             },
-                            shape = RoundedCornerShape(12.dp),
-                            border = if (isSelected) null else BorderStroke(1.dp, Color(0xFFEEEEEE)),
-                            color = if (isSelected) Color(0xFF5C00BF) else Color.White
+                            shape = RoundedCornerShape(AppCornerShape.corner12),
+                            border = if (isSelected) null else BorderStroke(
+                                AppSize.size1,
+                                Color(0xFFEEEEEE)
+                            ),
+                            color = if (isSelected) colorPrimary else Color.White
                         ) {
                             Text(
                                 text = category.name,
-                                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
-                                fontSize = 14.sp,
+                                modifier = Modifier.padding(
+                                    horizontal = AppMargin.dim16,
+                                    vertical = AppMargin.dim8
+                                ),
+                               style = MaterialTheme.typography.titleLarge,
                                 color = if (isSelected) Color.White else Color.Gray,
                                 fontWeight = if (isSelected) FontWeight.Medium else FontWeight.Normal
                             )
@@ -121,31 +134,54 @@ private fun Content(
                     }
                 }
 
-                Spacer(modifier = Modifier.height(12.dp))
+                Spacer(modifier = Modifier.height(AppMargin.dim12))
             }
 
 
-            if (getStoresState is DataState.Success) {
-            // Stores List
-            LazyColumn(
-                modifier = Modifier.fillMaxSize(),
-                contentPadding = PaddingValues(horizontal = 16.dp),
+            when (getStoresState) {
 
-            ) {
-                itemsIndexed(getStoresState.data.results) { index, store ->
-                    StoreListItem(
-                        store = store,
-                        isLastItem = index == getStoresState.data.results.size - 1,
-                        onClick = {
-                            navController.navigate(AppScreen.StoreDetailsScreen.route + "/${store.id}")
+                is DataState.Success -> {
+                    // Stores List
+                    LazyColumn(
+                        modifier = Modifier.fillMaxSize(),
+                        contentPadding = PaddingValues(horizontal =AppMargin.dim16),
+
+                        ) {
+                        itemsIndexed(getStoresState.data.results) { index, store ->
+                            StoreListItem(
+                                store = store,
+                                isLastItem = index == getStoresState.data.results.size - 1,
+                                onClick = {
+                                    navController.navigate(AppScreen.StoreDetailsScreen.route + "/${store.id}")
+                                },
+                                onFavoriteClick = {
+                                    viewModel.onEvent(StoresEvent.AddFavorite(it))
+                                }
+                            )
                         }
-                    )
+                        item {
+                            Spacer(modifier = Modifier.height(AppMargin.dim16))
+                        }
+                    }
                 }
-                item {
-                    Spacer(modifier = Modifier.height(16.dp))
+
+                is DataState.Failure -> {
+                    ErrorScreen()
                 }
+
+                is DataState.Loading -> {
+                    StoreListShimmer()
+                }
+
+                else -> Unit
             }
         }
+
+
+        if (viewModel.addFavoriteState.value is DataState.Loading) {
+            CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
+        }
+
     }
 }
 

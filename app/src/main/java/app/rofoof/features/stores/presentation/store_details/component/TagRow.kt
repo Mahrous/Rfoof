@@ -14,15 +14,18 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import app.rofoof.R
+import app.rofoof.core.theme.AppCornerShape
+import app.rofoof.core.theme.AppMargin
 import app.rofoof.core.theme.colorPrimary
 import app.rofoof.features.stores.domain.model.Store
 
@@ -30,12 +33,12 @@ import app.rofoof.features.stores.domain.model.Store
 @Composable
 fun TagRow(storeDetails: Store?) {
     val tags = mutableListOf<String>().apply {
-        if (storeDetails?.isOnline == true) add("Online")
-        if (storeDetails?.isInStore == true) add("In Store")
-        if (storeDetails?.isRecommended == true) add("Recommended")
-        if (storeDetails?.isTrending == true) add("Trending")
-        if (storeDetails?.isRecentlyAdded == true) add("Recently")
-        if (storeDetails?.hasDeals == true) add("Deals")
+        if (storeDetails?.isOnline == true) add(stringResource(R.string.strOnline))
+        if (storeDetails?.isInStore == true) add(stringResource(R.string.strInStore))
+        if (storeDetails?.isRecommended == true) add(stringResource(R.string.strRecommended))
+        if (storeDetails?.isTrending == true) add(stringResource(R.string.strTrending))
+        if (storeDetails?.isRecentlyAdded == true) add(stringResource(R.string.strRecentlyAdded))
+        if (storeDetails?.hasDeals == true) add(stringResource(R.string.strDeals))
     }
 
     if (tags.isEmpty()) return
@@ -44,28 +47,28 @@ fun TagRow(storeDetails: Store?) {
         modifier = Modifier
             .fillMaxWidth()
             .horizontalScroll(rememberScrollState()),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(AppMargin.dim8),
         verticalAlignment = Alignment.CenterVertically
     ) {
         tags.forEach { tag ->
             Surface(
-                shape = RoundedCornerShape(16.dp),
+                shape = RoundedCornerShape(AppCornerShape.corner16),
                 color = Color(0xFFF5F5FA),
-                border = BorderStroke(1.dp, Color(0xFFEBEBF0))
+                border = BorderStroke(AppMargin.dim1, Color(0xFFEBEBF0))
             ) {
                 Row(
-                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                    modifier = Modifier.padding(horizontal =AppMargin.dim12, vertical = AppMargin.dim6),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Box(
                         modifier = Modifier
-                            .size(6.dp)
+                            .size(AppMargin.dim6)
                             .background(colorPrimary, CircleShape)
                     )
-                    Spacer(modifier = Modifier.width(6.dp))
+                    Spacer(modifier = Modifier.width(AppMargin.dim6))
                     Text(
                         text = tag,
-                        fontSize = 12.sp,
+                        style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Medium,
                         color = Color.DarkGray
                     )

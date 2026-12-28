@@ -16,6 +16,7 @@ import app.rofoof.features.stores.data.mapper.mapFromModel13
 import app.rofoof.features.stores.data.mapper.mapFromModel4
 import app.rofoof.features.stores.data.mapper.mapFromModel5
 import app.rofoof.features.stores.data.mapper.mapListFromModel
+import app.rofoof.features.stores.data.request.AddFavoriteRequestDto
 import app.rofoof.features.stores.data.response.BranchesResponseDto
 import app.rofoof.features.stores.data.response.ProductResponseDto
 import app.rofoof.features.stores.domain.model.AddAndUpdateBranchRequest
@@ -230,6 +231,42 @@ class StoresRepositoryImpl @Inject constructor(
                     val response = storesRemoteDataSource.deleteStore(
                         token = AppPreferences.getAccessToken(),
                         id = id
+                    )
+
+                    if (response.code == Constants.SUCCESS || response.code == Constants.SUCCESS_BUT_PENDING) {
+                        emit(DataState.Success(Unit))
+                        Log.e("TAG", "login:response.data ${response.data}", )
+
+                    } else {
+                        emit(DataState.Failure(message = response.message))
+                        Log.e("TAG", "login: response ${response.message}")
+                    }
+                } catch (exception: HttpException) {
+
+                    val errorBody = exception.response()?.errorBody()
+                    if (errorBody != null) {
+                        val errorMessage =   JSONObject(errorBody.string())
+                            .optString("message", "Unknown error")
+
+                        emit(DataState.Failure(message = errorMessage))
+                    } else {
+                        emit(DataState.Failure(uiText = handleError(ConstantsErrorHandler.EXCEPTION_MESSAGE)))
+                    }
+                }
+            } else {
+                emit(DataState.Failure(uiText = handleError(ConstantsErrorHandler.EXCEPTION_MESSAGE)))
+            }
+
+        }
+
+    override suspend fun addFavorite(model: AddFavoriteRequestDto): Flow<DataState<Unit>>  =
+        flow{
+            emit(DataState.Loading)
+            if (checkInternet.isCheck()) {
+                try {
+                    val response = storesRemoteDataSource.addFavorite(
+                        token = AppPreferences.getAccessToken(),
+                        model = model
                     )
 
                     if (response.code == Constants.SUCCESS || response.code == Constants.SUCCESS_BUT_PENDING) {

@@ -7,6 +7,7 @@ import app.rofoof.core.generic.dto.ResponseDto
 import app.rofoof.features.stores.data.request.AddAndUpdateBranchRequestDto
 import app.rofoof.features.stores.data.request.AddAndUpdateProductRequestDto
 import app.rofoof.features.stores.data.request.AddAndUpdateStoreRequestDto
+import app.rofoof.features.stores.data.request.AddFavoriteRequestDto
 import app.rofoof.features.stores.data.request.StoresFilterRequestDto
 import app.rofoof.features.stores.data.response.BranchesResponseDto
 import app.rofoof.features.stores.data.response.ProductResponseDto
@@ -164,6 +165,13 @@ class StoresRemoteDataSourceImpl @Inject constructor(
         id: String
     ): ResponseDto<Unit> {
         return api.deleteStore(token = token, id = id)
+    }
+
+    override suspend fun addFavorite(
+        token: String,
+        model: AddFavoriteRequestDto
+    ): ResponseDto<Unit> {
+        return api.addFavorite(token = token, model = model)
     }
 
 //    override suspend fun updateBranch(

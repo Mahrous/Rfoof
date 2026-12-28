@@ -25,6 +25,8 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import app.rofoof.core.common.DataState
 import app.rofoof.core.component.appbar.MainAppBar
+import app.rofoof.core.component.error_screen.ErrorScreen
+import app.rofoof.core.component.shimer.ShopDetailsShimmer
 import app.rofoof.core.rout.AppScreen
 import app.rofoof.core.theme.AppCornerShape
 import app.rofoof.core.theme.AppMargin
@@ -153,16 +155,11 @@ private fun Content(
                 }
 
                 is DataState.Loading -> {
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(400.dp),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        CircularProgressIndicator(color = colorPrimary)
-                    }
+                    ShopDetailsShimmer()
                 }
-
+                is DataState.Failure -> {
+                    ErrorScreen()
+                }
                 else -> Unit
             }
         }

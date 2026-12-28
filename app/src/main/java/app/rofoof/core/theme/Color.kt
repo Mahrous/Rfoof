@@ -5,23 +5,20 @@ import androidx.compose.ui.graphics.Color
 
 //Primary color
 val colorPrimary = Color(0xFF5C00BF)
-val colorPrimaryBold = Color(0xFF025A07)
 val colorSecondary = Color(0xFF5C00BF) // Golden - Yellow
-val colorGolden = Color(0xFFFFAC59) // GoldenBold - YellowBold
-val RfoofDarkGray = Color(0xD3535353)
 val colorMainGray = Color(0xFF77707D)
 val backgroundColor = Color(0xFFF8F7FF)
 val colorOnBoardingBackground = Color(0xFFE8D4FB)
 val softWhiteColor = Color(0xFFF0F0F0)
+val colorGreen = Color(0xFF4CAF50)
 
 
 //TextColors
-val colorRedDiscount = Color(0xFFE42C2C)
-val colorTextAbovePrimaryBold = Color(0xFFCCFAFF)
 val colorHint = Color(0xFF9DA0A4)
 val colorHintLight = Color(0xFFB3B1C8)
 val colorGrayTitleBold = Color(0xFF696790)
-
+val colorMineShaft = Color(0XFF383838) // dark mode
+val colorEmperor = Color(0xFF535353)  // dark mode
 
 
 //General
@@ -37,13 +34,8 @@ val colorRed = Color(0xFFFF0000)
 //Background
 val colorBackGroundLight = Color(0xFFEFF6FF)
 val noColorBackGround = Color(0xFFF6F8FA)
-val noColorBackGroundALittleDark = Color(0xFFF5F7F9)
-val colorSilverBackground = Color(0xFFF6F6F9)
-val colorContainer = Color(0xFFF3F9EE)
-val colorPrimaryWithAlpha = Color(0xFFF0FFF6)
-val colorSecondaryWithAlpha = Color(0xFFFFECDC)
-val colorMineShaft = Color(0XFF383838) // dark mode
-val colorEmperor = Color(0xFF535353)  // dark mode
+
+
 
 
 

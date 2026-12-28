@@ -79,17 +79,17 @@ fun ShopDetailsMenu(
             )
 
 
-            HorizontalDivider(
-                color = Color(0xFFEAEAEA),
-                thickness = 1.dp
-            )
-
-
-            ShopDetailsMenuItem(
-                title = stringResource(id = R.string.strPromotion),
-                icon = painterResource(id = R.drawable.ic_promotion),
-                onClick = onPromotionClick
-            )
+//            HorizontalDivider(
+//                color = Color(0xFFEAEAEA),
+//                thickness = 1.dp
+//            )
+//
+//
+//            ShopDetailsMenuItem(
+//                title = stringResource(id = R.string.strPromotion),
+//                icon = painterResource(id = R.drawable.ic_promotion),
+//                onClick = onPromotionClick
+//            )
 
 //
 //            HorizontalDivider(

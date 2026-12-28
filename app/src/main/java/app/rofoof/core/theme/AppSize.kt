@@ -21,6 +21,7 @@ object AppMargin {
     val dim24 = 24.dp
     val dim28 = 28.dp
     val dim32 = 32.dp
+    val dim36 = 36.dp
     val dim42 = 42.dp
     val dim50 = 50.dp
     val dim60 = 60.dp
@@ -74,14 +75,17 @@ object AppSize {
     val size14 = 14.dp
     val size15 = 15.dp
     val size16 = 16.dp
+    val size18 = 18.dp
     val size20 = 20.dp
     val size22 = 22.dp
     val size24 = 24.dp
     val size25 = 25.dp
+    val size26 = 26.dp
     val size28 = 28.dp
     val size30 = 30.dp
     val size32 = 32.dp
     val size35 = 35.dp
+    val size36 = 36.dp
     val size40 = 40.dp
     val size46 = 46.dp
     val size48 = 48.dp

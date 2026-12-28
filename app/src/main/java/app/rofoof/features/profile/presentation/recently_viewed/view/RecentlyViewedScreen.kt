@@ -23,6 +23,8 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import app.rofoof.R
 import app.rofoof.core.common.DataState
 import app.rofoof.core.component.appbar.MainAppBar
+import app.rofoof.core.component.error_screen.ErrorScreen
+import app.rofoof.core.component.shimer.StoreListShimmer
 import app.rofoof.core.theme.AppMargin
 import app.rofoof.core.theme.backgroundColor
 import app.rofoof.features.profile.presentation.recently_viewed.viewmodel.RecentlyViewedViewModel
@@ -93,27 +95,37 @@ private fun Content(
         )
         Spacer(modifier = Modifier.height(AppMargin.dim16))
 
-        if (getStoresState is DataState.Success) {
-            // Stores List
-            LazyColumn(
-                modifier = Modifier.fillMaxSize(),
-                contentPadding = PaddingValues(horizontal = 16.dp),
+        when (getStoresState) {
+            is DataState.Success -> {
+                // Stores List
+                LazyColumn(
+                    modifier = Modifier.fillMaxSize(),
+                    contentPadding = PaddingValues(horizontal = 16.dp),
 
-                ) {
-                Log.e("TAG", "Content: ${getStoresState.data}")
-                itemsIndexed(getStoresState.data.results) { index, store ->
-                    StoreListItem(
-                        store = store.store,
-                        isLastItem = index == getStoresState.data.results.size - 1,
-                        onClick = {
+                    ) {
+                    Log.e("TAG", "Content: ${getStoresState.data}")
+                    itemsIndexed(getStoresState.data.results) { index, store ->
+                        StoreListItem(
+                            store = store.store,
+                            isLastItem = index == getStoresState.data.results.size - 1,
+                            onClick = {
 
-                        }
-                    )
-                }
-                item {
-                    Spacer(modifier = Modifier.height(16.dp))
+                            }
+                        )
+                    }
+                    item {
+                        Spacer(modifier = Modifier.height(16.dp))
+                    }
                 }
             }
+
+            is DataState.Failure -> {
+                ErrorScreen()
+            }
+            is DataState.Loading -> {
+                StoreListShimmer()
+            }
+            else -> Unit
         }
 
     }

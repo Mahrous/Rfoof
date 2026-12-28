@@ -47,7 +47,6 @@ fun Product.mapFromDomain() = ProductDto(
     url = url,
     isFeatured = isFeatured,
     createdAt = createdAt,
-    store = 0,
 )
 
 fun EventDto.mapFromModel3() = Event(

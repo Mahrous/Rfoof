@@ -155,7 +155,7 @@ private fun Content(
                     onBackClick = {
                         navController.popBackStack()
                     },
-                    withTrailingView = shopId != "0",
+                    withTrailingView = /*shopId != "0"*/ false,
                     trailingView = {
                         IconButton(
                             onClick = {

@@ -17,6 +17,7 @@ import app.rofoof.features.profile.data.response.UnreadNotificationCountResponse
 import app.rofoof.features.profile.data.response.UpdateProfileResponseDto
 import app.rofoof.features.search.data.response.SearchResponseDto
 import app.rofoof.features.stores.data.request.AddAndUpdateBranchRequestDto
+import app.rofoof.features.stores.data.request.AddFavoriteRequestDto
 import app.rofoof.features.stores.data.response.BranchesResponseDto
 import app.rofoof.features.stores.data.response.ProductResponseDto
 import app.rofoof.features.stores.data.response.ProductsResponseDto
@@ -220,6 +221,13 @@ interface RfoofApi {
         @Part("description_en") descriptionEn: RequestBody,
         @Part("name_ar") nameAr: RequestBody,
         @Part image: MultipartBody.Part?
+    ): ResponseDto<Unit>
+
+
+    @POST("favorites/")
+    suspend fun addFavorite(
+        @Header("Authorization") token: String,
+        @Body model: AddFavoriteRequestDto
     ): ResponseDto<Unit>
 
 

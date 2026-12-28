@@ -2,7 +2,6 @@ package app.rofoof.features.stores.data.mapper
 
 import app.rofoof.features.categories.data.mapper.mapFromDomain2
 import app.rofoof.features.categories.data.mapper.mapFromModel2
-import app.rofoof.features.search.data.response.ProductDto
 import app.rofoof.features.stores.data.request.AddAndUpdateProductRequestDto
 import app.rofoof.features.stores.data.request.AddAndUpdateStoreRequestDto
 import app.rofoof.features.stores.data.request.StoresFilterRequestDto

@@ -11,6 +11,7 @@ import androidx.annotation.RequiresApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import android.graphics.BitmapFactory
+import android.net.Uri
 import android.util.Base64
 import android.util.Log
 import androidx.compose.ui.draw.drawWithContent
@@ -122,6 +123,11 @@ fun Context.shareText(text: String, title: String = "Share via") {
     }
 
     startActivity(Intent.createChooser(intent, title))
+}
+
+fun Context.openBrowser(url: String) {
+    val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+    startActivity(intent)
 }
 
 @RequiresApi(Build.VERSION_CODES.O)

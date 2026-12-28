@@ -33,7 +33,7 @@ fun FilterRowSection(
     viewModel: StoresByCategoryViewModel
 ) {
     var selectedFilter by remember(viewModel.formState.categories) {
-        mutableStateOf(viewModel.formState.categories.firstOrNull())
+        mutableStateOf(viewModel.formState.selectedFilter)
     }
     val filters = viewModel.formState.categories
 

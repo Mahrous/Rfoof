@@ -26,6 +26,8 @@ import app.rofoof.R
 import app.rofoof.core.app.AppPreferences
 import app.rofoof.core.common.DataState
 import app.rofoof.core.component.appbar.MainAppBar
+import app.rofoof.core.component.error_screen.ErrorScreen
+import app.rofoof.core.component.shimer.AboutShimmer
 import app.rofoof.core.theme.AppMargin
 import app.rofoof.core.theme.AppSize
 import app.rofoof.core.theme.colorBlack
@@ -103,30 +105,41 @@ private fun Content(
         )
 
         Spacer(modifier = Modifier.height(AppMargin.dim32))
-        if (aboutState is DataState.Success) {
-            AboutRow(
-                title = "", text = aboutState.data.versionLabel
-            )
-            Spacer(modifier = Modifier.height(AppMargin.dim16))
+        when (aboutState) {
+            is DataState.Success -> {
+                AboutRow(
+                    title = "", text = aboutState.data.versionLabel
+                )
+                Spacer(modifier = Modifier.height(AppMargin.dim16))
 
-            Text(
-                text = if (AppPreferences.getLocale() == "ar") aboutState.data.contentAr else aboutState.data.content,
-                color = colorGray,
-                style = MaterialTheme.typography.titleLarge,
-                textAlign = TextAlign.Center
-            )
+                Text(
+                    text = if (AppPreferences.getLocale() == "ar") aboutState.data.contentAr else aboutState.data.content,
+                    color = colorGray,
+                    style = MaterialTheme.typography.titleLarge,
+                    textAlign = TextAlign.Center
+                )
 
-            Spacer(modifier = Modifier.weight(1f))
-            Spacer(modifier = Modifier.height(AppMargin.dim16))
+                Spacer(modifier = Modifier.weight(1f))
+                Spacer(modifier = Modifier.height(AppMargin.dim16))
 
-            Text(
-                text = aboutState.data.copyrightText,
-                color = colorGray,
-                style = MaterialTheme.typography.titleLarge,
-                textAlign = TextAlign.Center
-            )
-            Spacer(modifier = Modifier.height(AppMargin.dim24))
+                Text(
+                    text = aboutState.data.copyrightText,
+                    color = colorGray,
+                    style = MaterialTheme.typography.titleLarge,
+                    textAlign = TextAlign.Center
+                )
+                Spacer(modifier = Modifier.height(AppMargin.dim24))
 
+            }
+
+            is DataState.Failure -> {
+                ErrorScreen()
+
+            }
+
+            is DataState.Loading -> {
+                AboutShimmer()
+            } else -> Unit
         }
 
 

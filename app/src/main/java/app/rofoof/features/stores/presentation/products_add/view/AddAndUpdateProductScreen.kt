@@ -156,7 +156,7 @@ private fun Content(
                     onBackClick = {
                         navController.popBackStack()
                     },
-                    withTrailingView = productId != "0",
+                    withTrailingView = /*productId != "0"*/ false,
                     trailingView = {
                         IconButton(
                             onClick = {
@@ -180,7 +180,7 @@ private fun Content(
                 Spacer(modifier = Modifier.height(AppMargin.dim24))
 
                 Text(
-                    text = stringResource(id = R.string.strShopLogo),
+                    text = stringResource(id = R.string.strProductImage),
                     style = MaterialTheme.typography.bodySmall.copy(fontSize = AppText.dim14),
                     fontWeight = FontWeight.W900,
                     color = Color.Black
@@ -210,7 +210,7 @@ private fun Content(
 
                 // Shop Name (English)
                 CustomTextFieldWithTitle(
-                    placeholder = stringResource(id = R.string.strShopName),
+                    placeholder = stringResource(id = R.string.strProductName),
                     onValueChange = {
                         viewModel.onEvent(AddAndUpdateEvent.ChangeNameEn(it))
                     },

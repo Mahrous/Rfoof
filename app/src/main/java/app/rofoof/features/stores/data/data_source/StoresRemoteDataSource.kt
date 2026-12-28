@@ -4,6 +4,7 @@ import app.rofoof.core.generic.dto.ResponseDto
 import app.rofoof.features.stores.data.request.AddAndUpdateBranchRequestDto
 import app.rofoof.features.stores.data.request.AddAndUpdateProductRequestDto
 import app.rofoof.features.stores.data.request.AddAndUpdateStoreRequestDto
+import app.rofoof.features.stores.data.request.AddFavoriteRequestDto
 import app.rofoof.features.stores.data.request.StoresFilterRequestDto
 import app.rofoof.features.stores.data.response.BranchesResponseDto
 import app.rofoof.features.stores.data.response.ProductResponseDto
@@ -24,6 +25,7 @@ interface StoresRemoteDataSource {
     suspend fun createStore(token: String, model: AddAndUpdateStoreRequestDto, ): ResponseDto<Unit>
     suspend fun updateStore(token: String, model: AddAndUpdateStoreRequestDto, ): ResponseDto<Unit>
     suspend fun deleteStore(token: String, id: String): ResponseDto<Unit>
+    suspend fun addFavorite(token: String, model: AddFavoriteRequestDto): ResponseDto<Unit>
 
 
     suspend fun addProduct(token: String, model: AddAndUpdateProductRequestDto): ResponseDto<Unit>
@@ -31,6 +33,23 @@ interface StoresRemoteDataSource {
     suspend fun getProducts(token: String, storeId: String): ResponseDto<List<ProductResponseDto>>
     suspend fun getProduct(token: String, id: String): ResponseDto<ProductResponseDto>
     suspend fun deleteProduct(token: String, id: String): ResponseDto<Unit>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 //
 //    suspend fun updateBranch(token: String, storeId: Int, branchId: Int, request: AddAndUpdateBranchRequestDto): ResponseDto<Unit>

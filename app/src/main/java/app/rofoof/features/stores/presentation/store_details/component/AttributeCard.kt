@@ -1,6 +1,7 @@
 package app.rofoof.features.stores.presentation.store_details.component
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -13,6 +14,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -21,8 +23,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import app.rofoof.core.theme.AppCornerShape
+import app.rofoof.core.theme.AppMargin
+import app.rofoof.core.theme.AppSize
+
 import app.rofoof.core.theme.colorBlack
 import app.rofoof.core.theme.colorMineShaft
 
@@ -35,19 +39,19 @@ fun AttributeCard(
 ) {
     Card(
         modifier = modifier,
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(AppCornerShape.corner16),
         colors = CardDefaults.cardColors(containerColor = Color.White),
-        border = BorderStroke(1.dp, Color(0xFFF0F0F0)),
+        border = BorderStroke(AppMargin.dim1, Color(0xFFF0F0F0)),
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(8.dp),
+                .padding(AppMargin.dim8),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Box(
                 modifier = Modifier
-                    .size(26.dp),
+                    .size(AppSize.size26),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
@@ -57,17 +61,19 @@ fun AttributeCard(
                     tint = colorMineShaft
                 )
             }
-            Spacer(modifier = Modifier.height(10.dp))
+            Spacer(modifier = Modifier.height(AppMargin.dim10))
             Text(
                 text = title,
-                fontSize = 12.sp,
+                maxLines = 1,
+                modifier = Modifier.basicMarquee(Int.MAX_VALUE),
+                style = MaterialTheme.typography.titleMedium,
                 color = Color.Gray,
                 textAlign = TextAlign.Center
             )
-            Spacer(modifier = Modifier.height(2.dp))
+            Spacer(modifier = Modifier.height(AppMargin.dim2))
             Text(
                 text = value,
-                fontSize = 14.sp,
+                style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold,
                 color = colorBlack,
                 textAlign = TextAlign.Center

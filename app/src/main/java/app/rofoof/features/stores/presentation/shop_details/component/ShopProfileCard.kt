@@ -37,7 +37,6 @@ import app.rofoof.core.theme.AppElevation
 import app.rofoof.core.theme.AppMargin
 import app.rofoof.core.theme.AppSize
 import app.rofoof.core.theme.colorBlack
-import app.rofoof.core.theme.colorGolden
 import app.rofoof.core.theme.colorGray
 import app.rofoof.core.theme.colorPrimary
 import app.rofoof.core.theme.colorWhite
