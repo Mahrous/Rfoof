@@ -61,6 +61,7 @@ import app.rofoof.features.main.MainEvent
 import app.rofoof.features.main.MainViewModel
 
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.launch
 
 
 @Composable
@@ -78,6 +79,7 @@ fun OnBoardingScreen(
     BackHandler(true) {
         (context as Activity).finish()
     }
+    val error by viewModel.error.collectAsStateWithLifecycle()
 
     ComposableLifecycle { source, event ->
         when (event) {
@@ -88,6 +90,15 @@ fun OnBoardingScreen(
 
             else -> {}
 
+        }
+    }
+
+    LaunchedEffect(error)
+    {
+        if (error != null) {
+            coroutineScope.launch {
+                snackbarHostState.showSnackbar(error!!)
+            }
         }
     }
 

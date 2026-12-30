@@ -140,6 +140,25 @@ fun ProfileScreen(
             }
         }
     }
+    LaunchedEffect(logoutState) {
+        when (logoutState) {
+            is DataState.Success -> {
+                AppPreferences.logout()
+                navController.navigate(AppScreen.OnBoardingScreen.route)
+            }
+
+            is DataState.Failure -> {
+                snackbarHostState.showSnackbar(
+                    message = logoutState.message ?: "Unknown error",
+                    withDismissAction = true
+                )
+            }
+
+            else -> {
+
+            }
+        }
+    }
 
 
 

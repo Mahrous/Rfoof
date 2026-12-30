@@ -30,11 +30,27 @@
           }
         },
         {
+          "client_id": "307842729495-neu84qh9vfnphsg4nnacdkv2fn43j82o.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "app.rofoof",
+            "certificate_hash": "9c5a7258aebb062b496ba3e41f6b2282e9530ae1"
+          }
+        },
+        {
           "client_id": "307842729495-s8qnkaj1ihqf3e7a8nmb5983u2kae1vf.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
             "package_name": "app.rofoof",
             "certificate_hash": "ba2b48686010fe4d4c413b5c5beef9e8ab41eaa0"
+          }
+        },
+        {
+          "client_id": "307842729495-v1h8lmj5m4ueir1mhk84p78eqb924anh.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "app.rofoof",
+            "certificate_hash": "04087b215787fa214af833159a6c67abb780c5c3"
           }
         },
         {
